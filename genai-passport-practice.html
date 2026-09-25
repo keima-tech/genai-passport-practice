@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>生成AIパスポート 試験対策 | 非公式問題集</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23E2402C'/><path d='M17 34l11 11L47 21' fill='none' stroke='%23FFF' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Yusei+Magic&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2F4F1; --ink:#1B2B3A; --ink-soft:rgba(27,43,58,.6);
+  --line:rgba(27,43,58,.16);
+  --red:#E2402C; --red-deep:#B92D1C;
+  --green:#0E8A6A; --yellow:#FFD449; --blue:#2E6FE0; --purple:#7B4FD8; --amber:#D98E00;
+  --shadow:6px 6px 0 rgba(27,43,58,.14);
+  --r:10px;
+  --disp:"Shippori Mincho B1","Shippori Mincho",serif;
+  --hand:"Yusei Magic",sans-serif;
+  --body:"Zen Kaku Gothic New",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);min-height:100vh;line-height:1.7;overflow-x:hidden}
+.bg-grid{position:fixed;inset:0;z-index:-3;pointer-events:none;
+  background-image:linear-gradient(rgba(27,43,58,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(27,43,58,.05) 1px,transparent 1px);
+  background-size:26px 26px}
+.bg-margin{position:fixed;top:0;bottom:0;left:64px;width:2px;background:rgba(226,64,44,.22);z-index:-2;pointer-events:none}
+.floater{position:fixed;z-index:-1;font-family:var(--hand);color:var(--ink);opacity:.12;font-size:15px;letter-spacing:.08em;pointer-events:none;white-space:nowrap;animation:drift 16s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-26px) rotate(2deg)}}
+/* ヘッダー */
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px clamp(16px,4vw,56px);border-bottom:2px solid var(--ink);background:rgba(242,244,241,.92);position:sticky;top:0;z-index:20}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-mark{font-family:var(--disp);font-weight:800;background:var(--red);color:#fff;padding:5px 11px 7px;font-size:22px;transform:rotate(-4deg);border-radius:6px;box-shadow:3px 3px 0 rgba(27,43,58,.28);transition:transform .3s;line-height:1.2}
+.logo:hover .logo-mark{transform:rotate(3deg) scale(1.06)}
+.logo h1{font-family:var(--disp);font-size:19px;line-height:1.25;letter-spacing:.04em}
+.logo small{display:block;font-size:12px;color:var(--ink-soft);letter-spacing:.14em;font-family:var(--hand)}
+.head-right{display:flex;align-items:center;gap:10px;font-size:13px}
+#muteBtn{font-family:var(--hand);font-size:14px;background:#fff;border:2px solid var(--ink);border-radius:6px;padding:3px 10px;cursor:pointer;box-shadow:2px 2px 0 rgba(27,43,58,.2);transition:transform .15s,box-shadow .15s}
+#muteBtn:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 rgba(27,43,58,.2)}
+#muteBtn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 rgba(27,43,58,.2)}
+/* メイン */
+main{max-width:1100px;margin:0 auto;padding:clamp(24px,4vw,48px) clamp(16px,4vw,40px) 64px}
+.screen{display:none}
+.screen.active{display:block}
+.screen.active>*{animation:rise .5s cubic-bezier(.2,.8,.3,1) both}
+.screen.active>*:nth-child(2){animation-delay:.07s}
+.screen.active>*:nth-child(3){animation-delay:.14s}
+.screen.active>*:nth-child(4){animation-delay:.21s}
+.screen.active>*:nth-child(5){animation-delay:.28s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+/* スタート */
+.start-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,56px);align-items:start}
+.kicker{display:inline-block;font-family:var(--hand);font-size:14px;letter-spacing:.2em;border:1.5px solid var(--red);color:var(--red);padding:3px 14px;border-radius:4px;margin-bottom:16px;transform:rotate(-1deg)}
+.hero-title{font-family:var(--disp);font-weight:800;font-size:clamp(32px,5vw,54px);line-height:1.3;letter-spacing:.02em;margin-bottom:14px}
+.hl{background:linear-gradient(180deg,transparent 42%,var(--yellow) 42%,var(--yellow) 94%,transparent 94%);padding:0 .12em}
+.hero-sub{font-size:15px;color:var(--ink-soft);max-width:46em;margin-bottom:22px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.fact{border:2px solid var(--ink);background:#fff;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:700;box-shadow:3px 3px 0 rgba(27,43,58,.14);display:flex;align-items:baseline;gap:4px;transition:transform .18s}
+.fact:hover{transform:translateY(-3px) rotate(-1deg)}
+.fact b{font-family:var(--disp);font-size:22px;color:var(--red)}
+.field-list{border-top:2px dashed var(--line);padding-top:18px;margin-bottom:20px}
+.field-list h3,.history h3{font-family:var(--hand);font-size:15px;letter-spacing:.14em;color:var(--ink-soft);margin-bottom:10px}
+.field-row{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;padding:4px 0}
+.dot{width:12px;height:12px;border-radius:3px;flex:none}
+.field-row .cnt{margin-left:auto;font-family:var(--disp);color:var(--ink-soft);font-size:14px}
+.history{border-top:2px dashed var(--line);padding-top:16px}
+.wrong-chip{display:inline-block;font-family:var(--hand);font-size:14px;background:#FDECEA;border:1.5px solid var(--red);color:var(--red);padding:2px 12px;border-radius:99px;margin-bottom:10px}
+.h-bars{display:flex;gap:6px;align-items:flex-end;height:52px}
+.h-bar{width:16px;border-radius:3px 3px 0 0;animation:grow .6s both;transform-origin:bottom}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.h-empty{font-size:13px;color:var(--ink-soft)}
+.disclaimer{font-size:12px;color:var(--ink-soft);border-left:3px solid var(--yellow);padding-left:10px;margin-top:22px}
+/* ナビカード(受験票風) */
+.sheet{background:#fff;border:2px solid var(--ink);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 22px 24px;position:relative}
+.sheet::before{content:"";position:absolute;top:10px;left:0;right:0;border-top:2px dashed var(--line)}
+.sheet-head{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--hand);margin:6px 0 16px}
+.sheet-head b{font-family:var(--disp);font-size:21px;letter-spacing:.2em}
+.sheet-head span:last-child{font-size:13px;color:var(--ink-soft)}
+.sheet-sec{margin-bottom:18px}
+.sec-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1.5px solid var(--line);padding-bottom:6px;margin-bottom:4px;gap:8px}
+.sec-head h3{font-family:var(--hand);font-size:15px;letter-spacing:.1em;color:var(--ink);margin-bottom:0;display:flex;align-items:center;gap:8px}
+.step-num{font-family:var(--disp);font-weight:700;font-size:13px;background:var(--ink);color:#fff;width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;flex:none;letter-spacing:0}
+.sec-head.step1 h3 .step-num{background:var(--red)}
+.sec-head.step2 h3 .step-num{background:var(--blue)}
+.sec-hint{font-family:var(--hand);font-size:12px;color:var(--ink-soft);letter-spacing:.04em;margin:6px 2px 10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sec-hint .on-off{display:inline-block;background:var(--yellow);border:1px solid var(--ink);border-radius:4px;padding:0 8px;font-size:12px;color:var(--ink)}
+#catSelCount{font-weight:700;color:var(--blue)}
+.link-btn{background:#fff;border:1.5px solid var(--blue);font-family:var(--hand);font-size:12px;color:var(--blue);cursor:pointer;border-radius:99px;padding:2px 12px;text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
+.link-btn:hover{background:var(--blue);color:#fff}
+.link-btn.on{background:var(--blue);color:#fff}
+.count-row{display:flex;gap:8px;align-items:center;margin:12px 2px 0;font-family:var(--hand);font-size:13px;color:var(--ink-soft);flex-wrap:wrap}
+.count-block{margin:12px 2px 0}
+.count-label{font-family:var(--hand);font-size:14px;color:var(--ink);letter-spacing:.08em;display:block;margin-bottom:6px}
+.count-seg{display:flex;background:rgba(27,43,58,.08);border:2px solid var(--ink);border-radius:10px;padding:3px;gap:3px}
+.count-btn2{flex:1;border:none;background:transparent;border-radius:7px;font-family:var(--disp);font-weight:700;font-size:16px;padding:9px 4px;cursor:pointer;color:var(--ink-soft);transition:background .15s,color .15s}
+.count-btn2.on{background:var(--blue);color:#fff;box-shadow:2px 2px 0 rgba(27,43,58,.25)}
+.fold-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:#fff;border:2px dashed rgba(46,111,224,.6);border-radius:8px;padding:9px 10px;font-family:var(--hand);font-size:15px;color:var(--blue);cursor:pointer;margin-top:10px;transition:background .15s;letter-spacing:.06em}
+.fold-btn:hover{background:#EAF1FF}
+.fold-btn .arrow{display:inline-block;transition:transform .2s;font-size:13px}
+.fold-btn.open .arrow{transform:rotate(180deg)}
+#catList{display:flex;flex-direction:column;gap:8px;margin-bottom:4px}
+#subList{margin-top:12px;border-top:2px dashed var(--line);padding-top:10px}
+.sub-group{margin-bottom:10px}
+.sub-group:last-child{margin-bottom:0}
+.sub-group-head{display:flex;align-items:center;gap:8px;font-family:var(--hand);font-size:13px;color:var(--ink-soft);margin-bottom:6px;letter-spacing:.06em}
+.pick.sub{padding:5px 8px;font-size:13px;border-width:1.5px}
+.pick.sub .bubble{width:20px;height:20px}
+.mini-go{font-family:var(--disp);font-weight:700;font-size:12px;background:#fff;border:2px solid var(--ink);border-radius:50%;width:28px;height:28px;flex:none;display:grid;place-items:center;cursor:pointer;box-shadow:2px 2px 0 rgba(27,43,58,.2);transition:transform .15s,box-shadow .15s,background .15s;color:var(--ink)}
+.mini-go:hover{background:var(--yellow);transform:translate(-1px,-1px);box-shadow:3px 3px 0 rgba(27,43,58,.2)}
+.opt-label{font-family:var(--hand);font-size:11px;letter-spacing:.06em;background:#fff;border:1.5px solid var(--line);color:var(--ink-soft);border-radius:99px;padding:1px 10px;white-space:nowrap}
+.pick{display:flex;align-items:center;gap:10px;padding:8px 10px;cursor:pointer;font-size:14px;font-weight:700;border-radius:8px;transition:transform .15s,box-shadow .15s,background .15s,border-color .15s,opacity .15s;user-select:none;border:2px solid var(--ink);background:#fff;position:relative}
+.pick:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 rgba(27,43,58,.18)}
+.pick:has(input:checked){background:#FFFBEA;border-color:var(--ink);box-shadow:2px 2px 0 rgba(27,43,58,.14)}
+.pick:has(input:not(:checked)){background:#F2F4F1;border-style:dashed;border-color:rgba(27,43,58,.35);box-shadow:none;color:var(--ink-soft)}
+.pick:has(input:not(:checked)) .dot{opacity:.4;filter:grayscale(1)}
+.pick:has(input:focus-visible){outline:3px solid var(--yellow);outline-offset:2px}
+.pick input{position:absolute;opacity:0;pointer-events:none}
+.bubble{width:24px;height:24px;border:2px solid var(--ink);border-radius:6px;flex:none;display:grid;place-items:center;transition:background .15s,border-color .15s;font-size:15px;line-height:1;background:#fff}
+.pick input:checked+.bubble{background:var(--green);border-color:var(--green);color:#fff}
+.pick input:checked+.bubble::after{content:"✓";font-weight:900;font-size:15px}
+.pick input:not(:checked)+.bubble{border-color:rgba(27,43,58,.4);color:transparent}
+.pick input:not(:checked)+.bubble::after{content:"✓";font-weight:900;font-size:15px;color:transparent}
+.pick-label{flex:1;line-height:1.4}
+.pick .cnt{margin-left:auto;font-family:var(--disp);font-size:13px;color:var(--ink-soft);background:rgba(27,43,58,.08);border-radius:99px;padding:1px 10px;flex:none}
+.pick:has(input:checked) .cnt{background:var(--ink);color:#fff}
+/* モードカード */
+.mode-card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:2px solid var(--ink);border-radius:8px;padding:11px 14px;margin-bottom:10px;cursor:pointer;font-family:var(--body);transition:transform .15s,box-shadow .15s,background .2s}
+.mode-card:hover:not(:disabled){transform:translate(-3px,-3px);box-shadow:5px 5px 0 rgba(27,43,58,.25);background:#FFFBEA}
+.mode-card:active:not(:disabled){transform:translate(0,0);box-shadow:1px 1px 0 rgba(27,43,58,.25)}
+.mode-card:disabled{opacity:.45;cursor:not-allowed}
+.mode-ico{font-family:var(--hand);font-size:15px;color:#fff;padding:6px 9px;border-radius:6px;flex:none;line-height:1.2;text-align:center}
+.mi-mock{background:var(--red)} .mi-cat{background:var(--blue)} .mi-quick{background:var(--amber)} .mi-mix{background:var(--green)} .mi-review{background:var(--purple)} .mi-bm{background:var(--ink)}
+.mode-name{font-family:var(--disp);font-weight:700;font-size:16px;display:block;line-height:1.35}
+.mode-desc{font-size:12px;color:var(--ink-soft);display:block;line-height:1.5}
+.mode-cnt{margin-left:auto;font-family:var(--disp);font-size:15px;color:var(--red);flex:none}
+.scope{font-family:var(--hand);font-size:11px;letter-spacing:.06em;border-radius:99px;padding:1px 9px;margin-left:8px;vertical-align:2px;white-space:nowrap;border:1.5px solid var(--line)}
+.scope.sel{background:var(--blue);border-color:var(--blue);color:#fff}
+.scope.all{background:#fff;border-color:rgba(27,43,58,.3);color:var(--ink-soft)}
+.scope.miss{background:var(--purple);border-color:var(--purple);color:#fff}
+.sheet-sec.cats{background:#F5F8FF;border:2px dashed rgba(46,111,224,.55);border-radius:8px;padding:10px 12px 12px}
+.for-cat{font-family:var(--hand);font-size:11px;letter-spacing:.06em;background:var(--blue);color:#fff;border-radius:99px;padding:1px 10px;white-space:nowrap}
+.link-note{font-family:var(--hand);font-size:12px;color:var(--blue);letter-spacing:.04em;margin:8px 2px 0}
+.mode-card[data-mode="cat"]{border-color:var(--blue);background:#F5F8FF}
+.mode-card[data-mode="cat"]:hover:not(:disabled){background:#EAF1FF}
+.mode-card.armed{outline:3px solid var(--blue);outline-offset:2px;box-shadow:5px 5px 0 rgba(46,111,224,.35)}
+#startCatBtn{width:100%;margin-top:12px}
+.sheet-sec.cats.flash{animation:catFlash 1s}
+@keyframes catFlash{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 6px rgba(46,111,224,.5)}}
+#scr-quiz,.qcard{scroll-margin-top:84px}
+.sheet-note{text-align:center;font-family:var(--hand);font-size:13px;color:var(--ink-soft);margin-top:10px;letter-spacing:.06em}
+/* クイズ */
+.quiz-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.qno{font-family:var(--disp);font-size:28px;line-height:1}
+.qno b{color:var(--red);font-size:40px}
+.qno span{font-size:16px;color:var(--ink-soft)}
+.segs{display:flex;gap:3px;flex:1;min-width:150px;flex-wrap:wrap}
+.seg{flex:1;min-width:5px;height:10px;background:rgba(27,43,58,.13);border-radius:2px;transition:background .3s,transform .3s}
+.seg.cur{background:var(--yellow);animation:pulse 1s ease-in-out infinite}
+.seg.ok{background:var(--green)} .seg.ng{background:var(--red)}
+.seg.flag{background:var(--amber)}
+.seg.clickable{cursor:pointer}
+.seg.clickable:hover{transform:scaleY(1.6)}
+@keyframes pulse{50%{transform:scaleY(1.5)}}
+.quiz-meta{display:flex;gap:12px;align-items:center;font-family:var(--hand);font-size:15px}
+#clock{color:var(--ink-soft)} #liveScore{color:var(--green)}
+#clock.danger{color:var(--red);font-weight:900;animation:pulse 1s ease-in-out infinite}
+#quitBtn{font-family:var(--hand);font-size:13px;background:none;border:none;color:var(--ink-soft);cursor:pointer;text-decoration:underline}
+#quitBtn:hover{color:var(--red)}
+.qcard{background:#fff;border:2px solid var(--ink);border-radius:var(--r);box-shadow:var(--shadow);padding:clamp(20px,3vw,34px)}
+.q-head{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.q-head .spacer{flex:1}
+.mini-btn{font-family:var(--hand);font-size:13px;background:#fff;border:2px solid var(--ink);border-radius:6px;padding:2px 10px;cursor:pointer;box-shadow:2px 2px 0 rgba(27,43,58,.2);transition:transform .15s,box-shadow .15s,background .15s;white-space:nowrap}
+.mini-btn:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 rgba(27,43,58,.2)}
+.mini-btn.on{background:var(--ink);color:#fff}
+.mini-btn.flag-on{background:var(--yellow)}
+.streak-chip{font-family:var(--hand);font-size:14px;background:#FFF7D6;border:1.5px solid var(--amber);color:var(--ink);padding:3px 10px;border-radius:6px}
+.wrong-chip.bm{background:#F1EAFE;border-color:var(--purple);color:var(--purple);margin-left:6px}
+.modal-bg{position:fixed;inset:0;background:rgba(27,43,58,.45);display:grid;place-items:center;z-index:50;padding:16px}
+.modal-bg[hidden]{display:none}
+.modal-card{background:#fff;border:2px solid var(--ink);border-radius:10px;box-shadow:6px 6px 0 rgba(27,43,58,.3);padding:24px;max-width:430px;width:100%;animation:popIn .3s both}
+.modal-card h3{font-family:var(--disp);font-size:20px;margin-bottom:10px}
+.modal-card p{font-size:14px;margin-bottom:18px}
+.modal-card .cnt-line{font-family:var(--disp);font-weight:700;color:var(--red)}
+.modal-btns{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}
+.cat-chip{font-family:var(--hand);font-size:13px;padding:2px 12px;border-radius:4px;color:#fff;letter-spacing:.06em}
+.cat-kiso{background:var(--blue)} .cat-prompt{background:var(--amber)} .cat-risk{background:var(--red)} .cat-law{background:var(--purple)} .cat-biz{background:var(--green)}
+.mode-tag{font-family:var(--hand);font-size:12px;color:var(--ink-soft);border:1px solid var(--line);padding:1px 9px;border-radius:4px}
+.q-text{font-family:var(--disp);font-weight:700;font-size:clamp(17px,2.2vw,21px);line-height:1.8;margin-bottom:22px}
+.opts{display:flex;flex-direction:column;gap:12px}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;width:100%;background:#fff;border:2px solid var(--ink);border-radius:8px;padding:12px 16px;font-family:var(--body);font-size:15px;font-weight:500;color:var(--ink);cursor:pointer;transition:transform .15s,box-shadow .15s,background .2s,opacity .3s}
+.opt:not(:disabled):hover{transform:translate(-3px,-3px);box-shadow:4px 4px 0 rgba(27,43,58,.25);background:#FFFBEA}
+.opt:disabled{cursor:default}
+.opt .mark{font-family:var(--disp);font-weight:700;width:32px;height:32px;flex:none;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:16px;transition:background .2s,color .2s}
+.opt.correct{background:#E8F7F1;border-color:var(--green);border-width:3px;box-shadow:0 0 0 3px rgba(14,138,106,.28)}
+.opt.correct .mark{background:var(--green);border-color:var(--green);color:#fff}
+.opt.wrong{background:#FDECEA;border-color:var(--red);border-width:3px;box-shadow:0 0 0 3px rgba(226,64,44,.22);animation:shake .4s}
+.opt.wrong .mark{background:var(--red);border-color:var(--red);color:#fff}
+.opt.dim{opacity:.45}
+.opt.picked{background:#FFF7D6;border-color:var(--amber)}
+.opt.picked .mark{background:var(--amber);border-color:var(--amber);color:#fff}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+.opt .fb{margin-left:auto;font-family:var(--body);font-weight:900;font-size:14px;white-space:nowrap;animation:popIn .35s both;border-radius:99px;padding:4px 12px;flex:none}
+.opt.correct .fb{background:var(--green);color:#fff}
+.opt.wrong .fb{background:var(--red);color:#fff}
+@keyframes popIn{from{transform:scale(0) rotate(-30deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.judge{display:flex;align-items:center;gap:12px;border-radius:8px;padding:12px 16px;margin-bottom:14px;font-family:var(--disp);font-weight:800;font-size:22px;line-height:1.2;animation:popIn .35s both;border:2px solid var(--ink)}
+.judge .j-mark{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:28px;background:#fff;border:2px solid currentColor}
+.judge .j-sub{font-family:var(--hand);font-weight:400;font-size:13px;display:block;letter-spacing:.04em;opacity:.85}
+.judge.ok{background:#E8F7F1;border-color:var(--green);color:var(--green)}
+.judge.ng{background:#FDECEA;border-color:var(--red);color:var(--red-deep)}
+.exp{margin-top:20px;border-top:2px dashed var(--line);padding-top:16px;animation:rise .4s both}
+.exp-head{display:flex;align-items:center;gap:12px;margin-bottom:8px;flex-wrap:wrap}
+.tape{font-family:var(--hand);font-size:16px;background:var(--yellow);padding:2px 16px;transform:rotate(-1.5deg);letter-spacing:.14em}
+.term{font-family:var(--hand);font-size:13px;border:1.5px solid var(--ink);padding:1px 12px;border-radius:99px;letter-spacing:.05em}
+.exp p{font-size:14px;color:rgba(27,43,58,.88)}
+.q-foot{display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:12px;flex-wrap:wrap}
+.kb-hint{font-family:var(--hand);font-size:12px;color:var(--ink-soft);letter-spacing:.05em}
+.btn{font-family:var(--disp);font-weight:700;font-size:16px;letter-spacing:.12em;border:2px solid var(--ink);border-radius:8px;padding:11px 26px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s,opacity .2s}
+.btn:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.btn:active:not(:disabled){transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+.btn:disabled{opacity:.35;cursor:not-allowed;box-shadow:2px 2px 0 rgba(27,43,58,.4)}
+.btn.primary{background:var(--red);color:#fff}
+.btn.ghost{background:#fff;color:var(--ink)}
+.btn.green{background:var(--green);color:#fff}
+/* 結果 */
+.result-grid{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,56px);align-items:center;margin-bottom:28px}
+.stamp{font-family:var(--hand);font-size:clamp(42px,6vw,62px);letter-spacing:.14em;border:6px double currentColor;border-radius:14px;padding:10px 30px;transform:rotate(-8deg);animation:stampIn .55s cubic-bezier(.2,1.6,.4,1) both;position:relative}
+.stamp.pass{color:var(--green)} .stamp.fail{color:var(--red)}
+.stamp::after{content:"";position:absolute;inset:-7px;border-radius:18px;border:1.5px solid currentColor;opacity:.4}
+@keyframes stampIn{0%{opacity:0;transform:scale(2.4) rotate(10deg)}62%{opacity:1;transform:scale(.93) rotate(-10deg)}100%{transform:scale(1) rotate(-8deg)}}
+.score-big{font-family:var(--disp);font-weight:800;font-size:clamp(48px,7vw,78px);line-height:1;color:var(--ink)}
+.score-big .den{font-size:.4em;color:var(--ink-soft)}
+.score-pct{font-family:var(--disp);font-size:24px;color:var(--red);margin:4px 0 8px}
+#resultMsg{font-weight:700;margin-bottom:4px}
+.result-meta{font-family:var(--hand);font-size:13px;color:var(--ink-soft);letter-spacing:.06em}
+#boxNote{font-family:var(--hand);font-size:14px;color:var(--purple);margin-top:4px}
+.bars{background:#fff;border:2px solid var(--ink);border-radius:var(--r);box-shadow:var(--shadow);padding:22px;margin-bottom:26px}
+.bars h3{font-family:var(--hand);font-size:15px;letter-spacing:.16em;color:var(--ink-soft);margin-bottom:14px}
+.bar-row{display:grid;grid-template-columns:120px 1fr 54px;gap:12px;align-items:center;padding:6px 0;font-size:13px;font-weight:700}
+.bar{height:14px;background:rgba(27,43,58,.1);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;transition:width .9s cubic-bezier(.2,.8,.3,1)}
+.bar-num{font-family:var(--disp);text-align:right;color:var(--ink-soft)}
+.result-actions{display:flex;gap:12px;flex-wrap:wrap}
+/* レビュー */
+.rv-intro{margin-bottom:20px}
+.rv-intro h2{font-family:var(--disp);font-weight:800;font-size:clamp(24px,3.4vw,32px);letter-spacing:.05em;margin-bottom:6px}
+.rv-intro p{font-size:14px;color:var(--ink-soft)}
+.rv-card{background:#fff;border:2px solid var(--ink);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;margin-bottom:20px}
+.rv-card .q-text{font-size:16px;margin-bottom:14px}
+.rv-opt{display:flex;gap:10px;align-items:center;padding:7px 12px;border-radius:6px;font-size:14px;border:1.5px solid transparent;margin-bottom:5px;flex-wrap:wrap}
+.rv-opt.ok{background:#E8F7F1;border-color:var(--green);font-weight:700}
+.rv-opt.my{background:#FDECEA;border-color:var(--red)}
+.rv-opt .tag{font-family:var(--hand);font-size:11px;padding:0 8px;border-radius:3px;color:#fff;flex:none}
+.rv-opt.ok .tag{background:var(--green)} .rv-opt.my .tag{background:var(--red)}
+.rv-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+footer{border-top:2px solid var(--ink);padding:20px clamp(16px,4vw,56px);font-size:12px;color:var(--ink-soft);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer b{font-family:var(--disp);letter-spacing:.06em}
+@media (max-width:920px){
+  .start-grid{grid-template-columns:1fr}
+  .result-grid{grid-template-columns:1fr;justify-items:start}
+  .bg-margin,.floater{display:none}
+  .opt{gap:10px;padding:14px 12px;font-size:14px}
+  .opt .fb{font-size:13px;padding:5px 10px}
+  .judge{font-size:20px;padding:10px 12px;position:sticky;top:72px;z-index:5;box-shadow:3px 3px 0 rgba(27,43,58,.2)}
+  .kb-hint{display:none}
+  .qcard{padding-bottom:12px}
+  .q-foot{position:sticky;bottom:0;z-index:6;background:rgba(255,255,255,.97);border-top:2px dashed var(--line);margin:16px -12px -12px;padding:12px 12px calc(12px + env(safe-area-inset-bottom));}
+  .q-foot .btn{width:100%;text-align:center;font-size:17px;padding:14px 10px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="bg-margin"></div>
+<div class="floater" style="top:14%;left:5%">アテンション機構</div>
+<div class="floater" style="top:36%;left:88%;animation-delay:-4s">拡散モデル</div>
+<div class="floater" style="top:64%;left:4%;animation-delay:-8s;font-size:17px">トークン</div>
+<div class="floater" style="top:80%;left:80%;animation-delay:-2s">RAG</div>
+<div class="floater" style="top:8%;left:52%;animation-delay:-11s">Transformer</div>
+<div class="floater" style="top:88%;left:38%;animation-delay:-6s;font-size:13px">RLHF</div>
+<div class="floater" style="top:52%;left:94%;animation-delay:-9s;font-size:13px">マルチモーダル</div>
+<div class="floater" style="top:26%;left:2%;animation-delay:-13s;font-size:13px">埋め込みベクトル</div>
+
+<header>
+  <div class="logo">
+    <span class="logo-mark">対</span>
+    <h1>生成AIパスポート 試験対策<small>非公式問題集 & 模試スタジオ</small></h1>
+  </div>
+  <div class="head-right">
+    <span class="streak-chip" id="streakChip" hidden></span>
+    <button id="muteBtn" title="効果音の切り替え">♪ あり</button>
+  </div>
+</header>
+
+<main>
+<!-- スタート -->
+<section class="screen active" id="scr-start">
+  <div class="start-grid">
+    <div>
+      <span class="kicker">UNOFFICIAL / 出題傾向を再現した模擬問題</span>
+      <h2 class="hero-title">生成AIパスポート<br><span class="hl">合格への問題集</span></h2>
+      <p class="hero-sub">出題傾向を分析して独自作成した全613問のサンプル問題。模試・分野別・一問一答・間違い復習・ブックマークと、自分のペースに合わせて演習モードを選べます。</p>
+      <div class="facts">
+        <span class="fact"><b>613</b>問収録</span>
+        <span class="fact">4択マーク式</span>
+        <span class="fact">合格ライン <b>80</b>%</span>
+        <span class="fact">間違い自動記録</span>
+      </div>
+      <div class="field-list">
+        <h3>出題分野の内訳</h3>
+        <div id="fieldList"></div>
+      </div>
+      <div class="history">
+        <h3>学習の記録</h3>
+        <span class="wrong-chip" id="wrongChip"></span><span class="wrong-chip bm" id="bmChip"></span>
+        <div class="h-bars" id="histBars"></div>
+      </div>
+      <p class="disclaimer">※本アプリは非公式の学習用サンプルです。試験主催団体とは無関係であり、実際の過去問は含まれていません。最新の出題範囲は公式情報をご確認ください。</p>
+    </div>
+    <aside class="sheet">
+      <div class="sheet-head"><b>演 習 ナ ビ</b></div>
+      <div class="sheet-sec">
+        <div class="sec-head step1"><h3><span class="step-num">1</span>演習モードを選ぶ</h3></div>
+        <button class="mode-card" data-mode="mock"><span class="mode-ico mi-mock">模試</span><span><span class="mode-name">本番模試<span class="scope all">全分野</span></span><span class="mode-desc">5分野×12問の60問・制限時間60分。残り時間のカウントダウン付き。最後にまとめて採点します</span></span><span class="mode-cnt" id="cnt-mock"></span></button>
+        <button class="mode-card" data-mode="cat"><span class="mode-ico mi-cat">分野</span><span><span class="mode-name">分野別演習<span class="scope sel">要分野選択</span></span><span class="mode-desc">下のStep2で分野を選んで開始します。解説付きで解きます</span></span><span class="mode-cnt" id="cnt-cat"></span></button>
+        <button class="mode-card" data-mode="quick"><span class="mode-ico mi-quick">即答</span><span><span class="mode-name">一問一答クイック<span class="scope all">全分野</span></span><span class="mode-desc">全分野からランダム10問をテンポよく</span></span><span class="mode-cnt" id="cnt-quick"></span></button>
+        <button class="mode-card" data-mode="mix"><span class="mode-ico mi-mix">万遍</span><span><span class="mode-name">ランダム演習<span class="scope all">全分野</span></span><span class="mode-desc">全分野からバランスよく20問を解きます</span></span><span class="mode-cnt" id="cnt-mix"></span></button>
+        <button class="mode-card" data-mode="review" id="reviewCard"><span class="mode-ico mi-review">復習</span><span><span class="mode-name">間違えた問題の復習<span class="scope miss">ミス箱</span></span><span class="mode-desc">ミス箱にたまった問題だけを解き直します</span></span><span class="mode-cnt" id="cnt-review"></span></button>
+        <button class="mode-card" data-mode="bm" id="bmCard"><span class="mode-ico mi-bm">📌</span><span><span class="mode-name">ブックマークの復習<span class="scope miss">保存済み</span></span><span class="mode-desc">ブックマークした問題だけを解き直します</span></span><span class="mode-cnt" id="cnt-bm"></span></button>
+      </div>
+      <div class="sheet-sec cats" id="secCats">
+        <div class="sec-head step2"><h3><span class="step-num">2</span>出題分野を選ぶ <span class="for-cat">分野別専用</span></h3><button class="link-btn" id="toggleCats">全解除</button></div>
+        <p class="sec-hint"><span class="on-off">タップで ON/OFF</span><span id="catSelCount"></span></p>
+        <div id="catList"></div>
+        <p class="link-note">▲「分野別演習」を選んだ場合に使われます。他モードは全分野対象です</p>
+        <div id="subList"></div>
+        <div class="count-block"><span class="count-label">出題数</span>
+          <div class="count-seg">
+            <button class="count-btn2" data-n="10">10問</button>
+            <button class="count-btn2 on" data-n="20">20問</button>
+            <button class="count-btn2" data-n="30">30問</button>
+            <button class="count-btn2" data-n="all">全問</button>
+          </div>
+        </div>
+        <button class="btn primary" id="startCatBtn">選択した分野で開始 ▶</button>
+      </div>
+      <p class="sheet-note">正解率80%で合格 / 成績はブラウザに保存されます</p>
+    </aside>
+  </div>
+</section>
+
+<!-- クイズ -->
+<section class="screen" id="scr-quiz">
+  <div class="quiz-top">
+    <div class="qno">Q.<b id="qIdx">01</b><span id="qTotal">/50</span></div>
+    <div class="segs" id="segs"></div>
+    <div class="quiz-meta">
+      <span id="clock">00:00</span>
+      <span id="liveScore">正解 0</span>
+      <button id="quitBtn">中止する</button>
+    </div>
+  </div>
+  <div class="qcard">
+    <div class="q-head">
+      <span class="cat-chip" id="qCat"></span>
+      <span class="mode-tag" id="qModeTag"></span>
+      <span class="spacer"></span>
+      <button class="mini-btn" id="bmBtn" title="ブックマーク (B)">🔖</button>
+      <button class="mini-btn" id="flagBtn" title="見直しフラグ (F)" hidden>🚩 見直し</button>
+    </div>
+    <h2 class="q-text" id="qText"></h2>
+    <div class="opts" id="opts"></div>
+    <div class="exp" id="expBox" hidden></div>
+    <div class="q-foot">
+      <span class="kb-hint" id="kbHint">キーボード: 1〜4 で解答 / Enter で次へ</span>
+      <button class="btn primary" id="nextBtn" disabled>次の問題へ ▶</button>
+    </div>
+  </div>
+</section>
+
+<!-- 結果 -->
+<section class="screen" id="scr-result">
+  <div class="result-grid">
+    <div class="stamp" id="stamp">合格</div>
+    <div>
+      <div class="score-big"><span id="scoreNum">0</span><span class="den" id="scoreDen">/50問</span></div>
+      <div class="score-pct" id="pctNum">0%</div>
+      <p id="resultMsg"></p>
+      <p class="result-meta" id="resultMeta"></p>
+      <p id="boxNote"></p>
+    </div>
+  </div>
+  <div class="bars">
+    <h3>分野別正答率</h3>
+    <div id="barList"></div>
+  </div>
+  <div class="result-actions">
+    <button class="btn green" id="retryWrongBtn"></button>
+    <button class="btn ghost" id="reviewBtn">間違えた問題を確認</button>
+    <button class="btn ghost" id="homeBtn">ホームへ戻る</button>
+  </div>
+</section>
+
+<!-- 答案レビュー -->
+<section class="screen" id="scr-review">
+  <div class="rv-intro">
+    <h2>答案レビュー</h2>
+    <p>間違えた問題(未回答を含む)と解説を一覧で確認できます。</p>
+  </div>
+  <div id="rvList"></div>
+  <div class="rv-actions">
+    <button class="btn green" id="rvRetryBtn"></button>
+    <button class="btn ghost" id="rvBackBtn">結果画面へ戻る</button>
+  </div>
+</section>
+<!-- 採点前確認モーダル -->
+<div class="modal-bg" id="confirmBg" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <h3 id="confirmTitle">採点して結果を見る</h3>
+    <p id="confirmText"></p>
+    <div class="modal-btns">
+      <button class="btn ghost" id="confirmBack">戻る</button>
+      <button class="btn primary" id="confirmGo">結果を見る ★</button>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <span><b>生成AIパスポート 試験対策</b> — 単一HTML / データはブラウザ内にのみ保存</span>
+  <span>非公式サンプル問題集。本試験の問題ではありません。</span>
+</footer>
+
+<script>
+/* ================= 問題データ(全120問) ================= */
+const CATS = {
+  kiso:{name:"生成AI基礎知識",color:"kiso"},
+  prompt:{name:"プロンプト設計",color:"prompt"},
+  risk:{name:"リスク・倫理",color:"risk"},
+  law:{name:"法規・ガバナンス",color:"law"},
+  biz:{name:"ビジネス活用",color:"biz"},
+};
+const CAT_COLOR={kiso:"blue",prompt:"amber",risk:"red",law:"purple",biz:"green"};
+const MODE_INFO={mock:"本番模試",cat:"分野別演習",quick:"一問一答クイック",mix:"ランダム演習",review:"間違えた問題の復習",bm:"ブックマーク復習"};
+/* ================= 中項目マスタ(分野別演習の絞り込み用) ================= */
+const SUBCATS=[
+ {id:"k1",c:"kiso",name:"AIの定義と歴史",terms:["AI包含関係","第一次ブーム","エキスパートシステム","AIの冬","第三次ブーム背景","シンギュラリティ","チューリングテスト","強いAI・弱いAI","ダートマス会議","AIとロボット","第二次ブーム"]},
+ {id:"k2",c:"kiso",name:"機械学習の基礎",terms:["教師あり学習","クラスタリング","強化学習","回帰","過学習","過学習対策","汎化評価","再現率","再現率重視","前処理","転移学習","RLHF目的","勾配降下法","学習率","エポック・バッチ","損失関数","最適化手法","正則化","交差検証","混同行列","教師なし学習","NFL定理","BLEU・ROUGE","人間評価","ベンチマーク","ルールベース","コサイン類似度","データ拡張","正規化"]},
+ {id:"k3",c:"kiso",name:"深層学習の仕組み",terms:["逆誤差伝播","特徴量自動獲得","CNN","RNN","Transformer","Attention","Transformer並列化","GAN","オートエンコーダ","勾配消失","活性化関数","ドロップアウト","ニューロン","RBM","LSTM","BERT","位置エンコーディング","特徴量"]},
+ {id:"k4",c:"kiso",name:"AIの応用と課題",terms:["分散表現","形態素解析","エッジAI","連合学習","物体検出","音声認識","推薦システム","予知保全","アノテーション","RPA","デプロイ","MLOps","フレーム問題","グラウンディング問題","ブラックボックス問題","XAI","アルゴリズムバイアス","データドリフト","PoC止まり","AI任せる範囲","AI限界","AI環境負荷","AI誤り前提設計","OCR","セグメンテーション","姿勢推定","画像分類"]},
+ {id:"k5",c:"kiso",name:"生成AIの全体像",terms:["生成AI定義","識別系と生成系","基盤モデル","AIエージェント","SLM","API","オープン運用の利点","オンプレミス選択","モデル比較観点","規模と性能の誤解","提供形態","開発構成","出力種別による分類","LLM","GPT","ChatGPT","検索との違い","オープンとクローズド","エージェント基礎"]},
+ {id:"k6",c:"kiso",name:"言語モデルの仕組み",terms:["LLMの仕組み","トークン","コンテキスト長","会話忘却の理由","Temperature","Temperature設定方針","パラメータ","量子化","課金単位","学習データの正確性","出力変動の理由","日本語のトークン消費","逐次生成","安全方針の優先","長文と処理時間","推論","Top-p","Top-k","ビームサーチ","貪欲法","繰り返しペナルティ","最大トークン・停止","役割分担","ストリーミング生成","レイテンシ","パープレキシティ","トークナイゼーション","GPT世代史","アライメント","SFT","指示チューニング"]},
+ {id:"k7",c:"kiso",name:"精度向上と拡張",terms:["事前学習","ファインチューニング","ツール連携","コード生成方針","翻訳利用の注意","非公開データ入力","社内文書AIの現実解","RAGの限界","精度向上コスト順","統制外利用","蒸留","枝刈り","GPU","チェックポイント","Hugging Face"]},
+ {id:"k8",c:"kiso",name:"マルチモーダル生成",terms:["マルチモーダル定義","拡散モデル","Text-to-Image","話者分離","画像理解入力","画像プロンプト役割","画像商用利用確認","TTS活用例","画像読取の誤用","マルチモーダル出力","音声合成","VAE","CLIP","潜在拡散","Sora","音楽生成AI","ImageGen","画像前処理"]},
+ {id:"k9",c:"kiso",name:"特性・限界と最新動向",terms:["ハルシネーション","ハルシネーション原因","ハルシネーション対策","知らないと答えて","最新誤答の原因","出典URL確認","苦手作業","社外公開リスク","断定口調の罠","専門質問の受止め","出力の偏り","意図乖離の原因","カットオフ対応","誤り繰返し対応","たたき台利用","GPT-4o","推論モデル","最新動向","Operator","Codex","Gemini","Claude","Copilot","GPTs","ナレッジカットオフ"]},
+ {id:"p1",c:"prompt",name:"基本構造と原則",terms:["4要素","システムプロンプト","プロンプト設計","出力形式指定","反復改善","読み手指定","制約条件","改善の進め方","表形式指定","文字数制御","プロンプトの限界","前提条件の変更","目的の明示","デリミタ","要件の箇条書き","平易化の指示","出力例の効果","良いプロンプトの条件","出力言語指定","Temperature","プロンプトテンプレート","逆質問","LLM-as-a-Judge","バージョン管理","プロンプト評価","指示階層","Markdown活用","手順の番号付け","トーン制御","n-gram","ガードレール","不得意・芸術批評"]},
+ {id:"p2",c:"prompt",name:"技法",terms:["Zero-shot","Few-shot","Few-shotの注意点","One-shot","Chain-of-Thought","CoTの注意点","CoTの有効場面","ロールプロンプト","ロールの限界","プロンプトチェーン","逐次実行","Self-Consistency","分岐と統合","参考情報の限定","禁止指示","自己レビュー指示","技法の選び方","分類指示","根拠の可視化","不得意・最新情報","Least-to-most","ReAct","計画と実行","生成知識","並列生成","タスク分解","作り込み防止","要約引き継ぎ"]},
+ {id:"p3",c:"prompt",name:"実例と運用",terms:["議事録プロンプト","長文要約の分割","ブレスト指示","メール下書き","校正確認","翻訳指示","要約プロンプト","議題作成","アンケート活用","氏名分離","英文作成","ディベート","ドキュメント生成","コード生成指示","デバッグ指示","テスト生成指示","数字の変換","正確な文字数","5W1H","PREP法","起承転結","抽出的要約"]},
+ {id:"p4",c:"prompt",name:"画像生成の指示",terms:["ネガティブプロンプト","ガイダンススケール","シード値","画像プロンプトの構造","アスペクト比","スタイル指定","ライティング指定","カメラアングル","色調指定","構図指定","インペインティング","アウトペインティング","アップスケール","ControlNet","LoRAトリガー","品質キーワード","サンプラー","img2img"]},
+ {id:"r1",c:"risk",name:"真偽とメディアリテラシー",terms:["ディープフェイク","偽情報への備え","自動化バイアス","確証バイアス","社内教育の要点","統計数値の確認","信頼性評価の観点","ディスインフォメーション","フィルターバブル","AI利用の明示","なりすまし指示対策","出力検証の重点","調べ物の進め方","ハルシネーション","偽情報拡散","架空引用","選挙偽情報","ネットリテラシー","コンテンツ真正性","来歴情報","検出の限界","透かしの頑健性"]},
+ {id:"r2",c:"risk",name:"機密管理とプライバシー",terms:["入力データの学習利用","オプトアウト設定","営業秘密とAI入力","営業秘密の3要件","マスキング実務","情報セキュリティ3要素","情報漏洩の場面","プロンプトインジェクション","間接プロンプトインジェクション","ジェイルブレイク","導入前の確認事項","NDA資料の取扱い","利用ログの保全","問い合わせメールの要約","プライバシー・バイ・デザイン","人事情報のAI分析","出力に含まれる個人情報","プライバシー配慮情報","匿名化の目的","オプトアウト","オプトアウト実務","学習データの同意","APIキー漏えい","再委託","海外移転","プライバシー設定","子どもの安全","年齢制限","利用規約","シャドーAI","訓練データの記憶","メンバーシップ推論","モデル逆転","モデル抽出","機械の忘却","最小権限の原則"]},
+ {id:"r3",c:"risk",name:"倫理・社会と安全",terms:["AI倫理の原則","アカウンタビリティ","透明性の原則","人間中心の原則","Human in the Loop","出力バイアスの原因","高リスク用途の公平性","出力誤りの責任","責任あるAI","公平性の確保","安全性の原則","利用者の倫理","人間の統制","原則の継続的見直し","雇用影響","環境負荷","持続可能性報告","水使用","電子廃棄物","モデルカード","システムカード","デュアルユース","兵器利用","監視社会","教育依存","剽窃・カンニング","研究不正","金融助言","医療助言","法務助言"]},
+ {id:"r4",c:"risk",name:"攻撃・悪用への対応",terms:["データ汚染","バックドア","敵対的サンプル","声の無断利用","実在人物画像","発信者責任","ハラスメント","DF事件","フィッシング","マルウェア","QRとWi-Fi","ソーシャルエンジニアリング","フェアユース","自傷行為","利用ポリシー違反","レッドチーミング","安全性評価","インシデント開示","脆弱性報告","責任ある開示","インシデント初動","AIエージェントの権限"]},
+ {id:"l1",c:"law",name:"個人情報保護",terms:["第三者提供の留意点","要配慮個人情報","個人情報の定義","利用目的の特定","越境移転","匿名加工情報と仮名加工情報","委託先の監督","漏洩時の報告通知","開示等の請求権","GDPR","GDPR適法根拠","GDPRの権利","GDPR制裁金","DPIA","保護委員会等"]},
+ {id:"l2",c:"law",name:"著作権と知財",terms:["著作権法30条の4","30条の4ただし書","AI生成物の著作物性","類似性と依拠性","依拠性","アイデアと表現","保護期間","商標と生成物","肖像権・パブリシティ権","作風模倣の法的評価","生成物公開前の確認","広告利用前の確認","著作物の要約利用","生成物の権利帰属","特許権","著作物の要件","名誉毀損","著作者人格権","翻案権","引用の要件","複製権・公衆送信権","職務著作","EUのTDM例外","フェアユース4要素","商標","OSSライセンス","RAIL","AI発明と特許","意匠権","限定提供データ","生成物の事実確認"]},
+ {id:"l3",c:"law",name:"法規制とガイドライン",terms:["EU AI Actの考え方","高リスクの例","日EUの規制比較","利用規約の確認点","社内ルールの内容","ログ保全の意義","全面禁止の問題点","国際原則の共通要素","AI利用者の責務","法規制への対応","域外適用の確認","AI事業者ガイドライン","広島AIプロセス","国際行動規範","AI推進法","ソフトロー","透明性義務","GPAI","AISI","中国の暫定弁法","EU禁止行為","高リスク義務","システミックリスク","米大統領令","AI権利章典","NIST AI RMF","ISO42001","ISO23894","ユネスコ勧告","欧州評議会条約","製造物責任","不法行為責任","規約違反の効果","人事とAI","文科省指針","景表法とAI広告","フリーランス法","AI社会の基本理念","共通指針","3つの主体","ガバナンス構築","影響評価"]},
+ {id:"b1",c:"biz",name:"普及と成熟",terms:["活用現状","規模間格差","成熟段階","導入課題","利用領域","社内格差","企業利用の観点","調査引用","導入率と活用度"]},
+ {id:"b2",c:"biz",name:"業務での活用",terms:["成果領域","事例共有","サポート導入","定着阻害","業務組込","エージェント権限","製造業活用","営業活用","人事利用","情シス活用","効果報告","カスタマーサポート","マーケティング","議事録自動化","帳票デジタル化","営業提案","製造検査","需要予測","個別指導","コーディング支援","翻訳 workflow","法務レビュー","経理業務","市民開発","動画の業務利用","テンプレート標準化","社外文書のたたき台","機密情報の入力判断","FAQ作成とRAG","不得意・計算","プロンプト共有","企画書のたたき台","問い合わせ返信案","テンプレートの必須要素","仕上げ工程","時短しない時の確認","手順書作成","利用者の最終責任"]},
+ {id:"b3",c:"biz",name:"導入とガバナンス",terms:["導入手順","定着施策","効果測定","指針の優先度","シャドーAI対策","幻覚対策","費用対効果","管理体制","規則策定","実証実験","利用監視","社内ガイドライン","法人プラン","運用体制","セキュリティ設計","変革管理","リテラシー研修","CoE","ガバナンス委員会","リスク台帳","モデル台帳","LLMOps","KPI例","ROI/TCO","チャージバック","トークン料金","コスト管理","データカタログ","ナレッジ運用","フィードバックループ","A/Bテスト","ドリフト監視","シャドー配置","カナリア","ロールバック","ベンダー選定","障害対応"]},
+ {id:"b4",c:"biz",name:"社会・雇用と政策",terms:["人材課題","リスキリング","AI推進法","社員教育","開発支援策","教育影響","情報格差","創作と権利","研修意義"]},
+ {id:"b5",c:"biz",name:"RAGと技術基盤",terms:["RAG","埋め込みベクトル","ベクトルDB","LoRA","AIエージェント","ファンクションコーリング","API利用","RAGの整備","使い分け","チャンク戦略","ハイブリッド検索","リランキング","クエリ書き換え","メタデータ","RAG評価","プロンプトキャッシュ","セマンティックキャッシュ","マスキング","DLP連携","SSO/SAML","監査ログ","VPC配置","推論最適化","バッチ推論","オートスケール","SLA/SLO","RAGの歴史","エージェント事例","MCP"]},
+];
+const TERM_SUB={}; SUBCATS.forEach(s=>s.terms.forEach(t=>{TERM_SUB[s.c+":"+t]=s.id;}));
+const SUB_BY_ID={}; SUBCATS.forEach(s=>{SUB_BY_ID[s.id]=s;});
+function qSub(q){ return TERM_SUB[q.c+":"+q.t]||null; }
+const RAW=[
+/* ---- 生成AI基礎知識(193) ---- */
+{c:"kiso",t:"LLM",q:"LLMは何の略か、最も適切なものはどれか。",o:["Large Language Model(大規模言語モデル)","Long Learning Machine(長時間学習装置)","Linear Logic Module(線形論理モジュール)","Latent Layer Memory(潜在層メモリ)"],a:0,exp:"LLMはLarge Language Model(大規模言語モデル)の略。大量のテキストで学習し、文章の統計的なパターンをもとに応答を生成するモデルで、GPTシリーズなどが代表例です。"},
+{c:"kiso",t:"GPT",q:"GPTは何の略か、最も適切なものはどれか。",o:["Generative Pre-trained Transformer","General Purpose Technology","Graph Processing Terminal","Global Prediction Tool"],a:0,exp:"GPTはGenerative Pre-trained Transformerの略。大量テキストでの事前学習(Pre-trained)をベースに、様々なタスクへ適応していくアーキテクチャです。"},
+{c:"kiso",t:"推論",q:"AIにおける「推論(インフェレンス)」とは何を指すか。",o:["学習済みモデルに入力を与え、出力を得ること","モデルをゼロから再学習させること","学習データのバックアップ","モデルの圧縮処理"],a:0,exp:"学習=知識を身につける段階、推論=知識を使って答えを出す段階です。推論コストはトークン量に比例するため、利用料はトークン単位で課金されます。"},
+{c:"kiso",t:"VAE",q:"VAE(変分オートエンコーダ)の説明として最も適切なものはどれか。",o:["入力を潜在変数に符号化し、そこから再構成・生成を行う生成モデルの一種","音声認識専用のモデル","表形式データ専用の分析手法","動画の非圧縮形式"],a:0,exp:"オートエンコーダでデータの圧縮表現(潜在空間)を学び、そこから生成します。拡散モデルに先行する代表的な生成モデルです。"},
+{c:"kiso",t:"CLIP",q:"OpenAIのCLIPが学習していることは何か。",o:["画像とテキストのペアを学習し、両方を同じベクトル空間で対応づける","音声と字幕のみを対応づける","チェスの定石を覚える","データベースのクエリを最適化する"],a:0,exp:"CLIPは対比学習で画像とテキストを対応づけます。拡散モデルではテキストで画像を誘導する部品としても使われています。"},
+{c:"kiso",t:"潜在拡散",q:"Stable Diffusionなどが「潜在空間」で拡散処理を行う理由はどれか。",o:["ピクセル空間より大幅に計算量を減らせるから","著作権の問題を避けるため","画像の色数を増やすため","テキストにノイズを足すため"],a:0,exp:"画像を一度圧縮した潜在空間でノイズ除去を学習することで、少ない計算資源でも高品質な画像生成が可能になります。"},
+{c:"kiso",t:"指示チューニング",q:"「インストラクション・チューニング(指示チューニング)」とは何か。",o:["指示や質問形式に対して適切に応答できるよう行う学習","マイクの音量調整","画像の明るさ補正","データベースの索引最適化"],a:0,exp:"事前学習済みモデルに「指示と回答」のペアを学習させ、アシスタントとして振る舞えるようにします。RLHFと組み合わされるのが一般的です。"},
+{c:"kiso",t:"SFT",q:"SFTとは何か。",o:["質問と模範回答のペアを使った、監督付きファインチューニング","公開前の秘密テスト","スマートフォンの機種名","人手を介さない学習手法の略称"],a:0,exp:"Supervised Fine-Tuningの略。高品質な質疑応答データで学習させ、一般的にはその後でRLHFが行われます。"},
+{c:"kiso",t:"Top-p",q:"Top-p(ヌークレウスサンプリング)が制御しているものはどれか。",o:["累積確率がp以上になるまで、確率の高いトークンの集合から選ぶ仕組み","同時に生成する画像の数","モデルのパラメータ数","サポートする言語の数"],a:0,exp:"次のトークンを「累積確率の上位集合」からサンプリングします。Temperatureと同様、出力の多様性と安定性のバランスを調整します。"},
+{c:"kiso",t:"蒸留",q:"「知識蒸留(ナレッジディスティレーション)」とは何か。",o:["大きな教師モデルの振る舞いを小さな学生モデルに学習させる技術","訓練データのクリーニング","モデルのメモリ消去","データの暗号化手法"],a:0,exp:"大規模モデルの出力分布を小さなモデルへ移し、品質を保ちつつ軽量化します。推論コスト削減の代表的な手法です。"},
+{c:"kiso",t:"GPU",q:"AIモデルの学習にGPUが広く使われる理由はどれか。",o:["単純な計算の大量並列処理が得意で、ディープラーニングの行列演算に向くから","CPUより必ず安いから","USBメモリより低消費電力だから","画像をきれいに表示できるから"],a:0,exp:"ディープラーニングの計算は行列積が中心で、多数のコアを持つGPUの並列計算と相性が良いです。近年はAI専用アクセラレータも普及しています。"},
+{c:"kiso",t:"トークナイゼーション",q:"トークナイゼーション(トークン化)の説明として正しいものはどれか。",o:["言語やモデルによって分割方法が異なり、日本語は概ね1文字≒1トークンが目安","常に1単語=1トークンになる","日本語はアルファベット単位に分割される","どのモデルでも分割方法は同じである"],a:0,exp:"トークンの切り方はモデルごとに異なります。英語は1トークン≒4文字、日本語は1〜2文字≒1トークンが目安で、コストや文脈長に影響します。"},
+{c:"kiso",t:"ナレッジカットオフ",q:"LLMの「ナレッジカットオフ(学習データの基準日)」の説明として正しいものはどれか。",o:["学習データの取得時点より後の出来事は、モデルは知らない","知識は毎日自動で更新される","直近24時間の情報だけが学習される","モデルサイズの上限のことである"],a:0,exp:"モデルは学習時点の知識で固定されます。最新情報にはウェブ検索機能やRAGの併用が有効です。"},
+{c:"kiso",t:"ベンチマーク",q:"LLMの評価に「ベンチマーク」が使われる理由はどれか。",o:["標準化された課題でモデルの性能を客観比較するため","消費電力を測定するため","ユーザー満足度を調べるため","パラメータ数を集計するため"],a:0,exp:"MMLUなどの標準テストで分野ごとの性能を比較します。ただし訓練データへの混入(汚染)といった限界もあるため、実タスクでの検証も重要です。"},
+{c:"kiso",t:"検索との違い",q:"生成AIと検索エンジンの違いとして最も適切なものはどれか。",o:["生成AIは学習したパターンから回答を作り出し、検索エンジンは既存ページの一覧を返す","両者は完全に同じ機能","検索エンジンは文章を書くこともできる","生成AIは画像内の検索しかできない"],a:0,exp:"検索は「既存の情報を見つける」もの、LLMは「回答を作り出す」ものです。LLMはもっともらしく作り話ができてしまうため、違いを理解して使い分けます。"},
+{c:"kiso",t:"ChatGPT",q:"2022年末から生成AIが世界的に爆発普及するきっかけになった出来事はどれか。",o:["ChatGPTの公開","画像認識コンテストでのAlexNetの登場","初代iPhoneの発売","ワールドワイドウェブの発明"],a:0,exp:"OpenAIが2022年11月に公開したChatGPTは、対話形式の手軽さから約2ヶ月で1億ユーザーに達し、生成AIブームの引き金になりました。"},
+{c:"kiso",t:"勾配降下法",q:"ディープラーニングの学習で行われる「勾配降下法」とは何か。",o:["損失が減る方向にパラメータを少しずつ更新する手法","勾配を参照せず毎回ランダムな方向へ更新する手法","誤差の大きいデータから順に取り除いて学習する手法","推論時の計算を間引いて応答を高速化する手法"],a:0,exp:"損失関数の勾配(傾き)の逆向きに進むことで最適値を探します。学習率が大きすぎると発散、小さすぎると停滞します。"},
+{c:"kiso",t:"学習率",q:"学習率(ラーニングレート)に関する説明として正しいものはどれか。",o:["一度の更新幅を決める値で、大きすぎると発散し小さすぎると学習が進まない","データの件数を表す値","モデルの層の数を表す値","推論時の温度のこと"],a:0,exp:"重要なハイパーパラメータの一つです。途中で減衰させるスケジューラや、Adam等の適応的手法で調整します。"},
+{c:"kiso",t:"エポック・バッチ",q:"「エポック」と「バッチ(ミニバッチ)」の説明として正しいものはどれか。",o:["エポックは全データ1周、バッチは一度に処理する小分け単位","エポックは層の数、バッチはモデルの数","どちらも推論時の用語","どちらも著作権の用語"],a:0,exp:"全データを1周するのが1エポックです。メモリに載るよう小分け(ミニバッチ)して勾配を計算するのが一般的です。"},
+{c:"kiso",t:"損失関数",q:"学習における「損失関数(ロス)」の役割はどれか。",o:["予測と正解のズレを数値化し、最小化の目標とする","推論速度を測定する","データの著作権を判定する","モデルの層数を決める"],a:0,exp:"分類なら交差エントロピー、回帰なら二乗誤差などが使われます。損失が下がるほど予測が正解に近づきます。"},
+{c:"kiso",t:"最適化手法",q:"Adamなどの最適化手法(オプティマイザ)の役割はどれか。",o:["勾配情報をもとにパラメータの更新幅を自動調整して学習を効率化する","データを暗号化する","推論結果を翻訳する","モデルを圧縮する"],a:0,exp:"Adamは勾配の平均と分散の推定を使う代表的手法です。学習率の自動調整により収束が速く安定します。"},
+{c:"kiso",t:"正則化",q:"「正則化(レギュラリゼーション)」の目的はどれか。",o:["パラメータが大きくなりすぎるのを抑え、過学習を防ぐ","データを削除すること","推論を有料化すること","モデルを大きくすること"],a:0,exp:"L1・L2正則化などが損失に罰則項を加えます。過学習対策の基本で、ドロップアウト等と併用されます。"},
+{c:"kiso",t:"交差検証",q:"「交差検証(クロスバリデーション)」の目的はどれか。",o:["データを分割し直しながら性能を複数回測り、評価の偏りを減らす","データを海外に送ること","モデルを交差させること","推論を2回行うこと"],a:0,exp:"k分割交差検証などが使われます。データ量が少ない場合の性能評価やハイパーパラメータ選定に有効です。"},
+{c:"kiso",t:"混同行列",q:"「混同行列(コンフュージョンマトリクス)」とは何か。",o:["予測と正解の組み合わせを表に集計し、誤りの傾向を見る表","行列計算の高速化手法","データの暗号化表","推論サーバーの構成図"],a:0,exp:"真陽性・偽陽性・真陰性・偽陰性の4マスで整理します。どの誤りが多いかで改善方針が変わります。"},
+{c:"kiso",t:"BLEU・ROUGE",q:"BLEUやROUGEは何を測る指標か。",o:["生成文と参照文の重なりで翻訳・要約の品質を自動評価する指標","推論速度を測る指標","消費電力を測る指標","データ件数を数える指標"],a:0,exp:"n-gramの一致率に基づく古典的な自動評価です。人間の評価とのズレがあるため、近年はLLMによる評価も併用されます。"},
+{c:"kiso",t:"人間評価",q:"生成AIの評価で人間による評価が重視される理由はどれか。",o:["有用性や自然さなど自動指標では測れない質を判断できるから","人間評価は自動評価より安く速く実施できるから","自動評価は法律で禁じられ人間評価が義務だから","人間評価は一度の実施で永続的に有効だから"],a:0,exp:"流暢さ・正確性・安全性・好み等を人が直接判定します。コストは高いため、自動評価と組み合わせます。"},
+{c:"kiso",t:"Top-k",q:"Top-kサンプリングとは何か。",o:["確率上位k個のトークンに絞って次トークンを選ぶ手法","上位k件の文書を検索する手法","k回学習を繰り返す手法","k台のGPUを使う手法"],a:0,exp:"候補を絞ることで破綻した出力を防ぎつつ多様性を保ちます。Top-pと組み合わせて使われます。"},
+{c:"kiso",t:"ビームサーチ",q:"「ビームサーチ」とは何か。",o:["有望な生成経路を複数保持しながら最も良い系列を探す探索法","光を使った通信技術","データの圧縮法","学習データの検索法"],a:0,exp:"翻訳等の系列生成で使われる古典的手法です。幅を広げると品質は上がりますが計算量も増えます。"},
+{c:"kiso",t:"貪欲法",q:"文章生成の「貪欲法(グリーディデコーディング)」とは何か。",o:["毎回最も確率の高いトークンを選び続ける方法","ランダムに選ぶ方法","人間が選ぶ方法","生成を途中で止める方法"],a:0,exp:"再現性は高いですが、単調・繰り返しの出力になりがちです。サンプリング手法と使い分けます。"},
+{c:"kiso",t:"繰り返しペナルティ",q:"「繰り返しペナルティ」の目的はどれか。",o:["同じ語句の反復を抑え、単調な出力を防ぐ","学習を繰り返すこと","推論を有料化すること","データを繰り返し使うこと"],a:0,exp:"出現済みトークンの確率を下げて多様性を保ちます。強すぎると不自然な言い回しになるため調整が必要です。"},
+{c:"kiso",t:"最大トークン・停止",q:"「最大トークン数」や「停止シーケンス」の役割はどれか。",o:["生成の長さや終了条件を制御し、コストと出力の暴走を抑える","学習に使うデータ量を増やして精度を高める","モデルの層数や規模を拡大して性能を高める","推論機能の利用を全面的に停止させる措置"],a:0,exp:"上限を設けることで無限生成や高額請求を防ぎます。「###」等の停止文字列で区切りを制御します。"},
+{c:"kiso",t:"役割分担",q:"チャットAPIのsystem・user・assistantの3役割の説明として正しいものはどれか。",o:["systemは全体指示、userは利用者の発話、assistantはAIの応答を表す","3つの役割は名称が違うだけで意味は同じである","userは開発者、systemとassistantは利用者を表す","役割の区別はなく自由に呼び分ける慣習である"],a:0,exp:"会話履歴はこの3役割のメッセージ列として管理されます。systemで振る舞いを固定するのが定石です。"},
+{c:"kiso",t:"ストリーミング生成",q:"「ストリーミング生成」とは何か。",o:["トークンを生成し次第逐次表示し、体感待ち時間を短くする方式","動画配信サービスのこと","学習を分割する手法","データを圧縮する手法"],a:0,exp:"全生成を待たずに逐次表示するため体験が向上します。APIのストリームモードで利用できます。"},
+{c:"kiso",t:"レイテンシ",q:"推論の「レイテンシ」と「スループット」の説明として正しいものはどれか。",o:["レイテンシは応答までの時間、スループットは単位時間の処理量","どちらも学習率のこと","レイテンシは電気代、スループットは水使用量","どちらも著作権の用語"],a:0,exp:"対話用途では初トークンまでの速さ、大量処理では全体の捌き量が重要です。要件で最適化先が変わります。"},
+{c:"kiso",t:"枝刈り",q:"モデルの「枝刈り(プルーニング)」とは何か。",o:["重要度の低い重みや構造を取り除いて軽量化する技術","学習データの古い部分を削除して軽量化する技術","推論の実行を制限して安全性を高める技術","学習成果の公開を放棄して権利を保護する技術"],a:0,exp:"蒸留・量子化と並ぶ軽量化の代表手法です。精度維持のため再学習と組み合わせます。"},
+{c:"kiso",t:"チェックポイント",q:"学習の「チェックポイント」とは何か。",o:["学習途中の重みを保存したもので、中断再開や最良版の選択に使う","データの検問所","推論結果の報告書","著作権の登録証"],a:0,exp:"定期保存により最良エポックの復元や追加学習が可能になります。実験管理の基本です。"},
+{c:"kiso",t:"Hugging Face",q:"Hugging Faceの説明として正しいものはどれか。",o:["モデルやデータセットを共有・利用できるAI開発のプラットフォーム","画像編集ソフト","クラウドストレージ専業","SNSサービス"],a:0,exp:"Transformers等のライブラリとHubで、公開モデルの試用・導入が容易になっています。"},
+{c:"kiso",t:"オープンとクローズド",q:"オープンウェイトモデルとプロプライエタリAPIの一般的な違いはどれか。",o:["前者は自前運用・改変がしやすく、後者は手軽に最新性能を使える","前者は常に無料で後者は常に有料の関係にある","前者は精度が保証され後者は保証がない仕組みである","両者に実質的な違いはなく呼び名だけが違う"],a:0,exp:"秘匿性・カスタマイズ性と、手軽さ・運用負荷のトレードオフです。要件で選びます。"},
+{c:"kiso",t:"音声合成",q:"音声合成(TTS)モデルの説明として正しいものはどれか。",o:["テキストから自然な音声を作り出す","音声から画像を作る","音声を圧縮するだけ","音声を削除する"],a:0,exp:"ナレーションやアシスタント応答に使われます。声の無断利用は権利侵害になり得るため注意が必要です。"},
+{c:"kiso",t:"OCR",q:"OCRの説明として正しいものはどれか。",o:["画像中の文字を読み取りテキスト化する技術","音声を合成する技術","動画を圧縮する技術","文字を画像化する技術"],a:0,exp:"帳票デジタル化の入口です。AI-OCRはレイアウト理解が進み、LLMと組み合わせて項目抽出します。"},
+{c:"kiso",t:"セグメンテーション",q:"画像の「セマンティックセグメンテーション」とは何か。",o:["画素ごとに何が写っているかを分類する技術","画像を圧縮する技術","画像を回転させる技術","画像を削除する技術"],a:0,exp:"領域単位の精密な理解が可能で、医療画像や自動運転等で使われます。"},
+{c:"kiso",t:"姿勢推定",q:"姿勢推定(ポーズ推定)とは何か。",o:["人物の関節位置を検出して姿勢を推定する技術","文章の姿勢を判定する技術","音声の高さを測る技術","データの姿勢を正す技術"],a:0,exp:"スポーツ解析や作業姿勢の評価、モーション生成等に応用されます。"},
+{c:"kiso",t:"コサイン類似度",q:"埋め込みベクトルの「コサイン類似度」とは何か。",o:["ベクトルの向きの近さを表し、意味の類似検索に使う指標","ベクトルの長さのこと","学習率のこと","著作権の指標"],a:0,exp:"値が1に近いほど意味が近いとみなします。RAGの類似検索の中核です。"},
+{c:"kiso",t:"パープレキシティ",q:"言語モデルの「パープレキシティ」とは何か。",o:["次の単語の予測のしやすさを表す指標で、低いほど予測が当たっている","推論速度の指標","消費電力の指標","データ件数の指標"],a:0,exp:"言語モデルの基礎性能の目安です。低いほど良いですが、下流タスクの性能と完全一致はしません。"},
+{c:"kiso",t:"データ拡張",q:"「データ拡張(オーグメンテーション)」とは何か。",o:["既存データを変形・加工して学習例を増やす手法","不要なデータを削除して件数を調整する手法","データを暗号化して外部から保護する手法","外部からデータを購入して件数を増やす手法"],a:0,exp:"画像の回転・反転、テキストの言い換え等で多様性を補います。過学習の抑制に有効です。"},
+{c:"kiso",t:"正規化",q:"機械学習の前処理で行う「正規化」とは何か。",o:["値の範囲や分布を揃えて学習を安定させる処理","データを暗号化して安全に保管すること","不要なデータを削除して整理すること","推論の実行を全面的に禁止すること"],a:0,exp:"平均0・分散1化や最小最大正規化等があります。勾配法の収束を大きく改善します。"},
+{c:"kiso",t:"画像分類",q:"画像分類モデルの説明として正しいものはどれか。",o:["画像全体が何であるかを判定するモデル","画像を生成するモデル","音声を認識するモデル","文章を翻訳するモデル"],a:0,exp:"ImageNet等で学習し、犬種判定や製品判別等に使われます。物体検出より粗い理解です。"},
+{c:"kiso",t:"マルチモーダル出力",q:"「マルチモーダル出力」の例として正しいものはどれか。",o:["質問への回答文と説明図を同時に生成すること","テキストのみを出力すること","学習を停止すること","データを削除すること"],a:0,exp:"文章・画像・音声を組み合わせた出力で、説明資料の自動作成等に使われます。"},
+{c:"kiso",t:"エージェント基礎",q:"LLMが「ツールを使う」ことの意味として正しいものはどれか。",o:["検索・計算・予約等の外部機能を呼び出して能力を拡張すること","電動工具などの物理的な道具を操作すること","追加の学習を放棄して現状のまま使うこと","モデルの推論機能を停止して使わないこと"],a:0,exp:"ファンクションコーリング等で実現します。最新情報の取得や社内システム連携の要です。"},
+{c:"kiso",t:"AIとロボット",q:"AIとロボットの区別として正しいものはどれか。",o:["AIは知能を担うソフトウェア、ロボットは身体を持つハードウェアを指すことが多い","両者は全く同じ意味である","AIは必ずロボットの形をしている","ロボットは必ずAIを搭載している"],a:0,exp:"AIは目に見えない推論・判断の仕組み、ロボットは動く機械です。組合せも単体利用もあります。"},
+{c:"kiso",t:"教師なし学習",q:"「教師なし学習」の説明として正しいものはどれか。",o:["正解ラベルなしで、クラスタリングや次元削減により構造を探す手法","正解ラベル付きデータで分類境界を学ぶ手法","試行錯誤の報酬をもとに行動方針を学ぶ手法","推論の実行を制限して誤用を防ぐ管理手法"],a:0,exp:"顧客 segmentation や異常検知の前処理等に使われます。半教師あり学習は両者の中間です。"},
+{c:"kiso",t:"ニューロン",q:"脳のニューロンと人工ニューロン(ノード)の対応として正しいものはどれか。",o:["シナプスの結合強さが人工ニューラルネットの重みに相当する","脳の仕組みと人工ネットは全く無関係である","ニューロンは計算せず信号を素通しするだけ","人工ネットには重みに当たる概念は存在しない"],a:0,exp:"入力に重み付けして合計し、活性化関数で出力します。この着想がディープラーニングの源です。"},
+{c:"kiso",t:"ルールベース",q:"「ルールベース」のAIの説明として正しいものはどれか。",o:["人間が定めたif-then等の規則で動作する仕組み","データから自動で学ぶ仕組み","報酬で学ぶ仕組み","推論しない仕組み"],a:0,exp:"エキスパートシステムが代表例です。規則化できる業務には堅実ですが、例外対応が苦手です。"},
+{c:"kiso",t:"第二次ブーム",q:"第二次AIブーム(1980年代)の特徴はどれか。",o:["専門知識を規則化したエキスパートシステムが流行した","生成AIが爆発的に普及した","スマートフォンが登場した","インターネットが発明された"],a:0,exp:"知識の記述・保守コストの高さ等から再び停滞し「AIの冬」と呼ばれました。"},
+{c:"kiso",t:"特徴量",q:"機械学習の「特徴量」とは何か。",o:["モデルが注目する入力の属性や変数","モデルの重みの総数","学習データの件数","推論の回数"],a:0,exp:"どの特徴量を使うかが性能を左右します。特徴量設計は実務の腕の見せ所です。"},
+{c:"kiso",t:"NFL定理",q:"「ノーフリーランチ定理」の要点はどれか。",o:["全ての課題に万能な手法はなく、向き不向きがある","条件を満たせば無料で精度が上がることを示す定理","学習データが一切不要であることを示す定理","手法を選べば精度が常に100%になるという定理"],a:0,exp:"課題に応じた手法選択が重要という示唆です。ベンチマークの見方の基本にもなります。"},
+{c:"kiso",t:"RBM",q:"ボルツマンマシンやRBM(制約付きボルツマンマシン)の位置づけはどれか。",o:["生成モデルの源流となった確率的なモデル","最新の画像生成モデル","音声認識専用モデル","翻訳専用モデル"],a:0,exp:"2000年代のディープラーニング再興の立役者です。VAE・GAN等へとつながります。"},
+{c:"kiso",t:"LSTM",q:"LSTM(長・短期記憶)の特徴はどれか。",o:["ゲート機構で長期の依存関係を保持できるRNNの発展形","画像の認識だけに使う専用の技術である","記憶確保のため古いデータを削除する技術","推論の実行を制限して誤用を防ぐ管理技術"],a:0,exp:"Transformer以前の文章処理の主役でした。時系列予測等に使われます。"},
+{c:"kiso",t:"BERT",q:"BERTモデルの特徴として正しいものはどれか。",o:["穴埋め(MLM)等で双方向の文脈を学ぶ言語モデル","画像生成モデル","音声合成モデル","翻訳専用ハード"],a:0,exp:"MLMとNSPで学習し、分類等の下流課題に転用します。RoBERTa・ALBERTは改良版です。"},
+{c:"kiso",t:"位置エンコーディング",q:"Transformerの「位置エンコーディング」の役割はどれか。",o:["語順の情報を数値として付与する","画像を圧縮する","音声を合成する","データを削除する"],a:0,exp:"Attention自体は順序を見ないため、位置情報を足します。エンコーダ・デコーダ構成と併せた基本です。"},
+{c:"kiso",t:"アライメント",q:"「アライメント」とは何か。",o:["モデルの振る舞いを人間の意図や価値観に沿わせる調整","文字揃えの機能","画像の位置合わせ","データの削除"],a:0,exp:"InstructGPT以降の重要概念で、指示チューニングやRLHFで実現します。"},
+{c:"kiso",t:"GPT世代史",q:"GPTモデルの変遷として正しいものはどれか。",o:["GPT-1→GPT-2→GPT-3→GPT-3.5→GPT-4と規模と能力が拡大した","GPT-4が最初のモデルでそこから小型化した","GPT-1が最新のモデルで他は旧式である","世代の区別はなく単一のモデルが続いている"],a:0,exp:"パラメータ増と指示チューニングの進化が鍵でした。各世代の特徴を押さえます。"},
+{c:"kiso",t:"GPT-4o",q:"GPT-4oの特徴として正しいものはどれか。",o:["テキスト・画像・音声を統合した高速なマルチモーダルモデル","画像専用モデル","音声専用モデル","オフライン専用モデル"],a:0,exp:"oはomniの意です。応答速度と multimodal 対応が進みました。"},
+{c:"kiso",t:"推論モデル",q:"GPT-o1やo3のような「推論モデル」の特徴はどれか。",o:["回答前に思考時間をかけて段階的に推論し、難問に強い","思考せず即答する","画像専用である","学習専用である"],a:0,exp:"計算時間と精度のトレードオフが特徴です。数学・コード等の難所に向きます。"},
+{c:"kiso",t:"最新動向",q:"GPT-4.1やGPT-5等の最新モデルに向き合う姿勢として適切なものはどれか。",o:["性能や仕様は変わるため、公式発表で最新を確認する","一度覚えた内容は将来も通用し続ける","公式発表より噂や憶測を優先して判断する","仕様の確認は不要で常に同じとみなす"],a:0,exp:"進化が速い分野です。試験対策も版・時点の確認が重要です。"},
+{c:"kiso",t:"Sora",q:"Soraとは何か。",o:["テキスト等から動画を生成する動画生成AI","画像圧縮ソフト","音声認識モデル","表計算ソフト"],a:0,exp:"OpenAIの動画生成モデルです。Veo3等と並ぶ動向として押さえます。"},
+{c:"kiso",t:"音楽生成AI",q:"音楽生成AIの説明として正しいものはどれか。",o:["テキストや鼻歌等から楽曲を作り出すAI","楽器そのもの","録音機材の総称","楽譜の印刷機"],a:0,exp:"作曲支援や効果音生成に使われます。権利処理の確認が重要です。"},
+{c:"kiso",t:"画像前処理",q:"画像系AIの前処理で行われることはどれか。",o:["リサイズ・正規化・水増し(拡張)で学習と推論を安定させる","画像を削除する","画像を暗号化する","画像を印刷する"],a:0,exp:"サイズ統一や反転・回転による水増しが定番です。精度の土台になります。"},
+{c:"kiso",t:"Operator",q:"Operatorの説明として正しいものはどれか。",o:["指示に応じてブラウザ等を操作するエージェント的機能","OSの名称","画像生成モデル","表計算関数"],a:0,exp:"エージェント化の具体例として押さえます。権限設計が重要です。"},
+{c:"kiso",t:"Codex",q:"Codexの説明として正しいものはどれか。",o:["コード生成・実行支援に特化したAI機能・モデル","画像生成モデル","音楽生成モデル","表計算ソフト"],a:0,exp:"コーディング支援の動向として押さえます。レビュー体制と併用します。"},
+{c:"kiso",t:"ImageGen",q:"ChatGPTの「Image Generation」とは何か。",o:["対話の中で画像を生成・編集できる機能","画像を削除する機能","画像を圧縮する機能","画像を印刷する機能"],a:0,exp:"指示の反復で仕上げる使い方が基本です。権利確認も忘れずに行います。"},
+{c:"kiso",t:"Gemini",q:"Geminiとは何か。",o:["Googleのマルチモーダル生成AI","画像圧縮ソフト","表計算ソフト","OSの名称"],a:0,exp:"主要生成AIの一角です。各社の特徴と使い分けを押さえます。"},
+{c:"kiso",t:"Claude",q:"Claudeとは何か。",o:["Anthropicの対話型生成AI","画像圧縮ソフト","表計算ソフト","OSの名称"],a:0,exp:"長文処理や慎重な応答で知られます。主要生成AIとして押さえます。"},
+{c:"kiso",t:"Copilot",q:"Microsoft Copilotとは何か。",o:["Office製品等に統合されたAIアシスタント","OSの名称","画像生成モデル","表計算関数"],a:0,exp:"業務アプリ統合型の代表例です。社内データ連携時の権限に注意します。"},
+{c:"kiso",t:"AI包含関係",q:"人工知能（AI）、機械学習、ディープラーニングの関係を正しく表しているものはどれか。",o:["AI ⊃ 機械学習 ⊃ ディープラーニング","機械学習 ⊃ AI ⊃ ディープラーニング","ディープラーニング ⊃ AI ⊃ 機械学習","三者はそれぞれ独立した技術であり包含関係はない"],a:0,exp:"最も広い概念がAIであり、その一手法が機械学習、さらにその一手法（ニューラルネットワークを多層化したもの）がディープラーニングです。生成AIはディープラーニングを基盤としています。"},
+{c:"kiso",t:"第一次ブーム",q:"AIの歴史における「第1次AIブーム」の中心的なテーマとして適切なものはどれか。",o:["探索と推論による迷路やパズルの解法","エキスパートシステムによる専門知識の活用","ディープラーニングによる画像認識","大規模言語モデルによる文章生成"],a:0,exp:"1950〜60年代の第1次ブームは探索・推論が中心でした。第2次（1980年代）はエキスパートシステム、第3次（2000年代後半〜）は機械学習・ディープラーニングが牽引しています。"},
+{c:"kiso",t:"エキスパートシステム",q:"第2次AIブームを牽引した「エキスパートシステム」の説明として適切なものはどれか。",o:["専門家の知識をルールとして記述し、推論によって判断を行うシステム","大量のデータから自動的に特徴を学習するシステム","人間と自然な対話を行う生成AIシステム","画像を自動で分類するニューラルネットワーク"],a:0,exp:"知識をif-thenルールで人手記述する方式です。知識の記述・保守コストが膨大になる「知識獲得のボトルネック」により限界を迎えました。"},
+{c:"kiso",t:"AIの冬",q:"AIブームの間に訪れた停滞期を指す表現として適切なものはどれか。",o:["AIの冬","AIの春","シンギュラリティ","ムーアの法則"],a:0,exp:"期待が先行し成果が伴わなかった結果、研究資金が縮小した時期を指します。第1次・第2次ブームのいずれの後にも訪れました。"},
+{c:"kiso",t:"第三次ブーム背景",q:"第3次AIブームが到来した背景として、最も適切な組み合わせはどれか。",o:["計算資源の向上、大量データの蓄積、ディープラーニングの発展","法規制の緩和、人口減少、通信料金の低下","エキスパートシステムの普及、記号処理の発展、探索手法の改良","量子コンピュータの実用化、ブロックチェーンの普及"],a:0,exp:"GPUによる計算能力の向上、インターネット普及によるビッグデータの蓄積、そして2012年の画像認識コンペでのディープラーニングの成果が転換点となりました。"},
+{c:"kiso",t:"シンギュラリティ",q:"「シンギュラリティ（技術的特異点）」の説明として最も適切なものはどれか。",o:["AIが人間の知能を超え、社会に不可逆的な変化をもたらすとされる転換点","AIの学習が収束して精度が頭打ちになる状態","AIの計算資源が限界に達する時点","AIが特定のタスクのみで人間を上回った時点"],a:0,exp:"あくまで将来予測の概念であり、到来時期や実現可能性については専門家の間でも見解が分かれます。特定タスクで人間を超えることはシンギュラリティとは呼びません。"},
+{c:"kiso",t:"チューリングテスト",q:"機械が人間と区別がつかない応答を返せるかを判定する、AI黎明期に提案された試験はどれか。",o:["チューリングテスト","ベンチマークテスト","負荷テスト","回帰テスト"],a:0,exp:"1950年にアラン・チューリングが提案しました。知能の定義に関する議論の出発点となった一方、知能の本質を測れているかについては批判もあります。"},
+{c:"kiso",t:"強いAI・弱いAI",q:"「強いAI」「弱いAI」の区分に関する説明として最も適切なものはどれか。",o:["強いAIは人間と同等の意識や理解を持つAI、弱いAIは特定タスクを処理する道具としてのAIを指す","強いAIは処理速度が速いAI、弱いAIは遅いAIを指す","強いAIは有料、弱いAIは無料のAIを指す","強いAIは国産、弱いAIは海外製のAIを指す"],a:0,exp:"哲学者サールによる区分です。現在実用化されているものはすべて弱いAIに分類され、意識や理解を持つわけではありません。"},
+{c:"kiso",t:"ダートマス会議",q:"「AI」という言葉が初めて公式に用いられたとされる1956年の会議はどれか。",o:["ダートマス会議","ジュネーブ会議","ブレトンウッズ会議","ポツダム会議"],a:0,exp:"ジョン・マッカーシーらが主催したこの会議で「Artificial Intelligence」という用語が提唱され、AI研究の出発点とされています。"},
+{c:"kiso",t:"教師あり学習",q:"機械学習において、正解ラベル付きデータを用いて学習する方式はどれか。",o:["教師あり学習","教師なし学習","強化学習","転移学習"],a:0,exp:"教師なし学習はラベルなしデータからパターンを見つけるもの（クラスタリング等）、強化学習は報酬を最大化する行動を学ぶものです。転移学習は学習済みの知識を別タスクへ応用する考え方です。"},
+{c:"kiso",t:"クラスタリング",q:"教師なし学習に分類される手法はどれか。",o:["クラスタリング","線形回帰","ロジスティック回帰","分類（クラシフィケーション）"],a:0,exp:"クラスタリングはラベルなしデータを類似性に基づいてグループ分けする代表的な教師なし学習です。回帰・分類はいずれも教師あり学習に属します。"},
+{c:"kiso",t:"強化学習",q:"強化学習の仕組みの説明として最も適切なものはどれか。",o:["エージェントが環境との試行錯誤を通じ、報酬を最大化する行動方針を学習する","正解データとの誤差を最小化するようにパラメータを調整する","データの分布から特徴を抽出してグループ化する","既存モデルの重みを別タスクへ流用する"],a:0,exp:"囲碁AIやロボット制御で成果を上げた手法です。生成AIではRLHF（人間のフィードバックによる強化学習）として応用されています。"},
+{c:"kiso",t:"回帰",q:"教師あり学習のうち、連続値を予測するタスクを指す用語はどれか。",o:["回帰","分類","クラスタリング","次元削減"],a:0,exp:"売上金額や気温の予測が回帰、スパムか否かの判定のようにカテゴリを当てるのが分類です。目的に応じて評価指標も異なります。"},
+{c:"kiso",t:"過学習",q:"機械学習における「過学習（オーバーフィッティング）」の説明として適切なものはどれか。",o:["学習データに適合しすぎて、未知のデータへの性能が低下する状態","学習データが少なすぎて精度が上がらない状態","学習が途中で停止してしまう状態","モデルの計算量が大きすぎる状態"],a:0,exp:"訓練データの正答率は高いのに検証データで性能が落ちるのが典型的な兆候です。データ量の増加、正則化、ドロップアウトなどが対策となります。"},
+{c:"kiso",t:"過学習対策",q:"過学習を抑制する手法として適切でないものはどれか。",o:["学習データを訓練用のみとし、検証用データを用意しない","ドロップアウトを適用する","正則化を行う","学習データを増やす"],a:0,exp:"検証用データを分離しないと過学習を検知できません。ホールドアウト法や交差検証によって汎化性能を確認することが前提となります。"},
+{c:"kiso",t:"汎化評価",q:"AIの精度を評価する際、学習に使っていないデータを用いる理由として最も適切なものはどれか。",o:["未知のデータに対する汎化性能を確認するため","学習時間を短縮するため","モデルのサイズを小さくするため","学習データの量を増やすため"],a:0,exp:"学習データで評価すると過学習を見逃します。ホールドアウト法や交差検証により、実運用に近い条件での性能を測ります。"},
+{c:"kiso",t:"再現率",q:"AIモデルの性能評価において、「実際に正であるもののうち、正しく正と予測できた割合」を示す指標はどれか。",o:["再現率（リコール）","適合率（プレシジョン）","正解率（アキュラシー）","F値"],a:0,exp:"適合率は「正と予測したもののうち実際に正だった割合」で、再現率とはトレードオフの関係にあります。両者の調和平均がF値です。"},
+{c:"kiso",t:"再現率重視",q:"病気の見落としを極力避けたい検査AIにおいて、特に重視すべき指標はどれか。",o:["再現率（リコール）","適合率（プレシジョン）","処理速度","モデルサイズ"],a:0,exp:"見落とし（偽陰性）を減らすには再現率を高めます。一方で誤検知が増えるため、業務上どちらの誤りが重大かを踏まえた設計が必要です。"},
+{c:"kiso",t:"前処理",q:"AIの学習に用いるデータについて、前処理として行われる作業に含まれないものはどれか。",o:["モデルのパラメータ数を決定する","欠損値の補完や除去を行う","表記ゆれを統一する","外れ値を確認して処理する"],a:0,exp:"パラメータ数の決定はモデル設計の工程です。データ前処理は品質を左右する重要な工程で、「Garbage In, Garbage Out」と言われます。"},
+{c:"kiso",t:"転移学習",q:"学習済みモデルの知識を別の関連タスクに応用する手法を指す用語はどれか。",o:["転移学習","強化学習","クラスタリング","次元削減"],a:0,exp:"少ないデータでも高い精度が得られるため、実務では一から学習するより転移学習が選ばれることが一般的です。"},
+{c:"kiso",t:"RLHF目的",q:"RLHF（人間のフィードバックによる強化学習）の目的として最も適切なものはどれか。",o:["人間の評価を報酬としてモデルを調整し、より有用で安全な応答に近づける","学習データの量を自動的に増やす","モデルの推論速度を高速化する","複数言語への対応を拡張する"],a:0,exp:"RLHFはChatGPTなどの対話性能・安全性向上に大きく貢献した手法です。人間の選好を学習することで、有害・不適切な出力を抑制します。"},
+{c:"kiso",t:"逆誤差伝播",q:"ニューラルネットワークにおいて、出力と正解の誤差を逆方向に伝播させて重みを更新する手法はどれか。",o:["誤差逆伝播法（バックプロパゲーション）","アンサンブル学習","主成分分析","k近傍法"],a:0,exp:"誤差逆伝播法はディープラーニングの学習を支える基本アルゴリズムです。層が深くなると勾配消失問題が生じやすくなります。"},
+{c:"kiso",t:"特徴量自動獲得",q:"ディープラーニングが従来の機械学習と比べて優れている点として、最も適切なものはどれか。",o:["特徴量をデータから自動的に獲得できる","学習に必要なデータ量が少なくて済む","計算資源をほとんど必要としない","判断根拠が常に明確に説明できる"],a:0,exp:"従来は人間が特徴量を設計（特徴量エンジニアリング）する必要がありました。一方でデータ量・計算資源を多く要し、判断根拠が不透明になる点は課題です。"},
+{c:"kiso",t:"CNN",q:"主に画像認識で高い性能を発揮するニューラルネットワークはどれか。",o:["畳み込みニューラルネットワーク（CNN）","再帰型ニューラルネットワーク（RNN）","自己組織化マップ","単純パーセプトロン"],a:0,exp:"CNNは畳み込み層とプーリング層により画像の局所的な特徴を抽出します。RNNは時系列・系列データの処理に用いられてきました。"},
+{c:"kiso",t:"RNN",q:"時系列データや文章など、順序のあるデータの処理に用いられてきたニューラルネットワークはどれか。",o:["再帰型ニューラルネットワーク（RNN）","畳み込みニューラルネットワーク（CNN）","オートエンコーダ","GAN"],a:0,exp:"RNNやその発展形のLSTMが長く使われてきましたが、長距離の依存関係の扱いや並列処理に弱く、現在はTransformerが主流となっています。"},
+{c:"kiso",t:"Transformer",q:"2017年に発表され、現在の大規模言語モデルの基盤となっているアーキテクチャはどれか。",o:["Transformer","LSTM","CNN","サポートベクターマシン"],a:0,exp:"論文「Attention Is All You Need」で提案されました。再帰構造を排して並列計算を可能にしたことが、大規模化を実現した要因です。"},
+{c:"kiso",t:"Attention",q:"Transformerにおいて、入力された単語同士の関連の強さを計算し、文脈を捉える中核的な仕組みはどれか。",o:["Attention（注意機構）","プーリング","ドロップアウト","バッチ正規化"],a:0,exp:"特に自己注意機構（Self-Attention）により、文中の離れた語同士の関係も並列に評価できます。これがTransformerの最大の特徴です。"},
+{c:"kiso",t:"Transformer並列化",q:"TransformerがRNNに対して優れている点として、最も適切なものはどれか。",o:["系列全体を並列に処理でき、学習の大規模化が容易である","必要なメモリ量が常に少ない","学習データが不要である","計算量が入力長に依存しない"],a:0,exp:"並列化により大規模学習が現実的になりました。一方で自己注意の計算量は入力長の二乗に比例するため、長文処理には工夫が必要です。"},
+{c:"kiso",t:"GAN",q:"GAN（敵対的生成ネットワーク）の仕組みとして正しいものはどれか。",o:["生成器と識別器を競わせながら学習させ、生成精度を高める","複数のモデルの出力を多数決で統合する","人間の評価を報酬として強化学習を行う","文章を段階的にノイズ除去して生成する"],a:0,exp:"GANはGenerator（生成器）とDiscriminator（識別器）が互いに競い合う構造です。選択肢3はRLHF、選択肢4は拡散モデルの説明です。"},
+{c:"kiso",t:"オートエンコーダ",q:"入力データを一度低次元に圧縮し、再び復元するように学習するニューラルネットワークはどれか。",o:["オートエンコーダ","パーセプトロン","決定木","ランダムフォレスト"],a:0,exp:"次元削減や異常検知に用いられ、生成モデルの基礎技術のひとつでもあります。発展形のVAE（変分オートエンコーダ）は画像生成にも利用されます。"},
+{c:"kiso",t:"勾配消失",q:"層が深くなるほど学習が進みにくくなる、ディープラーニングの代表的な問題はどれか。",o:["勾配消失問題","フレーム問題","停止性問題","シンボルグラウンディング問題"],a:0,exp:"誤差を逆伝播する過程で勾配が小さくなり、入力層側の重みが更新されにくくなる現象です。活性化関数の改良やスキップ接続などで緩和されました。"},
+{c:"kiso",t:"活性化関数",q:"ニューラルネットワークの各ノードで、入力の総和を非線形に変換する関数を指す用語はどれか。",o:["活性化関数","損失関数","目的関数","確率密度関数"],a:0,exp:"ReLUやシグモイド関数などがあります。非線形性を導入することで、複雑なパターンの表現が可能になります。"},
+{c:"kiso",t:"ドロップアウト",q:"学習時に一部のノードを無効化して過学習を防ぐ手法はどれか。",o:["ドロップアウト","バッチ処理","アンサンブル","スケーリング"],a:0,exp:"毎回異なるノードを無効化することで、特定のノードへの依存を防ぎ、汎化性能を高めます。"},
+{c:"kiso",t:"分散表現",q:"自然言語処理（NLP）において、単語を意味的な関係を保った数値ベクトルに変換する技術を指す用語はどれか。",o:["単語の分散表現（埋め込み／Embedding）","形態素解析","構文解析","正規表現"],a:0,exp:"意味の近い語がベクトル空間上で近くに配置されます。RAGにおける類似文書検索も、この埋め込みベクトルの近さを利用しています。"},
+{c:"kiso",t:"形態素解析",q:"日本語の文章を単語単位に分割し、品詞などを判定する処理を指す用語はどれか。",o:["形態素解析","クラスタリング","次元削減","アンサンブル"],a:0,exp:"日本語は英語と異なり単語が空白で区切られないため、形態素解析が前処理として重要でした。現在のLLMではサブワード単位のトークン化が用いられます。"},
+{c:"kiso",t:"エッジAI",q:"AIの推論処理をクラウドではなく端末側で実行する方式を指す用語はどれか。",o:["エッジAI","フェデレーテッドラーニング","クラウドネイティブ","サーバーレス"],a:0,exp:"通信遅延の低減、通信コストの削減、データを外部に出さないことによるプライバシー保護といった利点があります。"},
+{c:"kiso",t:"連合学習",q:"データを各拠点から集約せず、学習結果のみを共有してモデルを更新する手法はどれか。",o:["フェデレーテッドラーニング（連合学習）","転移学習","アンサンブル学習","半教師あり学習"],a:0,exp:"生データを持ち出さずに学習できるため、医療や金融などプライバシー要件の厳しい領域で注目されています。"},
+{c:"kiso",t:"物体検出",q:"画像内の物体の位置と種類を同時に特定する処理を指す用語はどれか。",o:["物体検出","画像分類","セグメンテーション","画像圧縮"],a:0,exp:"画像分類は画像全体に1つのラベルを与えるのに対し、物体検出は複数対象の位置（矩形）と種類を出力します。製造現場の外観検査などで用いられます。"},
+{c:"kiso",t:"音声認識",q:"音声を文字に変換する技術を指す用語はどれか。",o:["音声認識（Speech-to-Text）","音声合成（Text-to-Speech）","話者分離","ノイズキャンセリング"],a:0,exp:"会議の議事録作成では、音声認識で文字起こしを行い、その結果をLLMで要約するという組み合わせが一般的です。"},
+{c:"kiso",t:"推薦システム",q:"過去の購買履歴などから利用者の好みに合う商品を提示する仕組みを指す用語はどれか。",o:["レコメンデーション（推薦システム）","スクレイピング","アノテーション","キャッシング"],a:0,exp:"協調フィルタリングや内容ベースフィルタリングが代表的手法です。利用者の行動履歴を扱うため、プライバシーへの配慮が求められます。"},
+{c:"kiso",t:"予知保全",q:"設備の稼働データから故障の兆候を検知し、事前に保守を行う取り組みを指す用語はどれか。",o:["予知保全","事後保全","目視点検","定期交換"],a:0,exp:"センサーデータの異常検知にAIを用いることで、突発的な停止を防ぎ保守コストを最適化します。製造業でのAI活用の代表例です。"},
+{c:"kiso",t:"アノテーション",q:"学習データに正解ラベルを付与する作業を指す用語はどれか。",o:["アノテーション","デプロイ","チューニング","マイグレーション"],a:0,exp:"教師あり学習の精度はアノテーションの品質に大きく左右されます。基準のばらつきを抑えるため、作業ガイドラインの整備が重要です。"},
+{c:"kiso",t:"RPA",q:"定型的なPC操作を自動化するソフトウェアを指す用語はどれか。",o:["RPA","CRM","ERP","BI"],a:0,exp:"RPAはルールに従った定型処理の自動化に強みがあります。判断を要する部分をAIが担い、実行をRPAが担うという組み合わせも進んでいます。"},
+{c:"kiso",t:"デプロイ",q:"AIモデルを実際の業務システムに組み込んで稼働させる工程を指す用語はどれか。",o:["デプロイ（実装・展開）","アノテーション","スクレイピング","バリデーション"],a:0,exp:"精度検証を終えたモデルを本番環境で動かす工程です。運用開始後も精度監視と再学習の仕組みが必要になります。"},
+{c:"kiso",t:"MLOps",q:"AIの開発から運用までを継続的に回す考え方や仕組みを指す用語はどれか。",o:["MLOps","DevSecOps のみ","ITIL","SLA"],a:0,exp:"データ収集・学習・評価・デプロイ・監視・再学習のサイクルを自動化・標準化する取り組みです。データドリフトへの対応にも不可欠です。"},
+{c:"kiso",t:"フレーム問題",q:"AIが「その課題に関係のある事柄だけを適切に選び出すことが難しい」という問題を指す用語はどれか。",o:["フレーム問題","シンボルグラウンディング問題","勾配消失問題","次元の呪い"],a:0,exp:"フレーム問題は、無限にある事象の中から今考慮すべき範囲を切り出せないという古典的なAIの難問です。シンボルグラウンディング問題は、記号と実世界の意味を結び付けられない問題を指します。"},
+{c:"kiso",t:"グラウンディング問題",q:"記号と、それが指し示す実世界の意味を結び付けられないという問題を指す用語はどれか。",o:["シンボルグラウンディング問題","フレーム問題","停止性問題","P≠NP問題"],a:0,exp:"「シマウマ」という語を知っていても実物と結び付けられない、という例で説明されます。AIが真に「理解」しているかという議論につながります。"},
+{c:"kiso",t:"ブラックボックス問題",q:"AIの判断根拠が人間に理解しにくい問題を指す用語として適切なものはどれか。",o:["ブラックボックス問題","コールドスタート問題","フレーム問題","停止性問題"],a:0,exp:"この課題に対応する考え方が「説明可能なAI（XAI）」です。AI事業者ガイドラインでも透明性・説明可能性は重要な原則として位置づけられています。"},
+{c:"kiso",t:"XAI",q:"「XAI（説明可能なAI）」が目指すものとして最も適切なものはどれか。",o:["AIの判断根拠を人間が理解できる形で提示すること","AIの計算速度を最大化すること","AIの学習データ量を削減すること","AIを完全に自律化すること"],a:0,exp:"医療・与信・採用など人の権利に影響する領域では、結果だけでなく理由の提示が求められます。説明可能性は信頼性確保の基盤となります。"},
+{c:"kiso",t:"アルゴリズムバイアス",q:"学習データの偏りによってAIの出力が不公平になる問題を指す用語として適切なものはどれか。",o:["アルゴリズムバイアス","オーバーフィッティング","勾配消失","データリーク"],a:0,exp:"過去の採用データに性別の偏りがあれば、AIもその偏りを再生産します。学習データの構成確認と出力の継続的な監視が不可欠です。"},
+{c:"kiso",t:"データドリフト",q:"運用開始後、実世界のデータ傾向が変化してAIの精度が低下する現象を指す用語はどれか。",o:["データドリフト（概念ドリフト）","過学習","勾配爆発","バッチ正規化"],a:0,exp:"学習時と運用時でデータの分布がずれることで精度が劣化します。定期的な精度モニタリングと再学習の仕組みが運用上必要です。"},
+{c:"kiso",t:"PoC止まり",q:"AIの社会実装において、限定的な環境での実証実験から本格導入へ進めない状況を指す表現はどれか。",o:["PoC（実証実験）疲れ／PoC止まり","シンギュラリティ","フレーム問題","データドリフト"],a:0,exp:"効果検証の指標や運用体制を事前に設計しないまま試行を繰り返すと、成果が実務に接続されません。本番運用を前提とした設計が重要です。"},
+{c:"kiso",t:"AI任せる範囲",q:"AIを業務に導入する際、「AIに任せる範囲」の考え方として最も適切なものはどれか。",o:["AIの得意・不得意を踏まえ、人が判断すべき範囲を明確に定義する","精度が高いほど人の確認は不要になるため、すべて委ねる","AIは信頼できないため、一切業務には使わない","導入部署の判断に完全に委ね、全社的な整理は行わない"],a:0,exp:"AIは確率的に出力を返す道具であり、100%の正確性は保証されません。責任の所在と確認プロセスを設計したうえで活用することが前提です。"},
+{c:"kiso",t:"AI限界",q:"AIに関する説明として、誤っているものはどれか。",o:["AIは与えられたデータの範囲外でも常に正しい判断ができる","AIの出力品質は学習データの品質に大きく左右される","AIは統計的なパターンに基づいて出力を行う","AIの導入には運用体制や教育の整備が必要である"],a:0,exp:"AIは学習した分布の外側（未知の状況）には弱く、想定外の入力で誤った出力を返します。適用範囲を見極めることが実務上の要点です。"},
+{c:"kiso",t:"AI環境負荷",q:"AIモデルの学習・運用に伴う環境面の課題として、近年指摘されているものはどれか。",o:["大規模な計算処理に伴う電力消費とCO2排出の増加","通信回線の物理的な劣化","記録媒体の磁気消失","人的作業時間の増加"],a:0,exp:"大規模モデルの学習には膨大な電力が必要です。省電力な小規模モデルの活用や、データセンターの再生可能エネルギー利用が課題となっています。"},
+{c:"kiso",t:"AI誤り前提設計",q:"AIの精度が「100%にはならない」ことを前提とした業務設計として、最も適切なものはどれか。",o:["誤りが生じた場合の検知方法と回復手順をあらかじめ定めておく","精度が100%になるまで導入を見送る","誤りは発生しないものとして運用する","誤りの責任を利用者個人に負わせる"],a:0,exp:"AIは確率的な仕組みである以上、誤りをゼロにはできません。誤りを前提に、影響を抑える仕組みを業務プロセスに組み込むことが現実的です。"},
+{c:"kiso",t:"生成AI定義",q:"生成AI（ジェネレーティブAI）の説明として最も適切なものはどれか。",o:["学習したデータのパターンをもとに、テキストや画像などの新しいコンテンツを生成するAI","既存データを分類・予測することのみを行うAI","あらかじめ定義されたルールに従って応答するAI","データを収集・保存することに特化したAI"],a:0,exp:"従来の識別系AI（分類・予測）に対し、生成AIは新しいコンテンツそのものを作り出す点が特徴です。ルールベースのチャットボットとも区別されます。"},
+{c:"kiso",t:"識別系と生成系",q:"従来の識別系AIと生成AIの違いとして、最も適切なものはどれか。",o:["識別系は入力を分類・予測し、生成系は新たなコンテンツを出力する","識別系は生成系よりも常に高速に動作するという違いがある","識別系は無料で提供され、生成系は有料で提供される仕組みである","識別系は日本製で、生成系は海外製であるという違いがある"],a:0,exp:"目的が異なる技術であり優劣の関係ではない。不良品判定は識別系、報告書の下書き作成は生成系というように用途で使い分ける。"},
+{c:"kiso",t:"基盤モデル",q:"生成AIサービスにおける「基盤モデル（Foundation Model）」の説明として適切なものはどれか。",o:["大規模データで事前学習され、幅広いタスクへ応用できる汎用的なモデル","特定業務専用に一から開発された小規模なモデル","学習を行わずルールベースで動作するモデル","画像生成にのみ使用される専用のモデル"],a:0,exp:"汎用的な基盤の上に、プロンプト・RAG・ファインチューニングで各用途へ適応させるのが一般的な構成です。"},
+{c:"kiso",t:"AIエージェント",q:"AIエージェントの特徴として最も適切なものはどれか。",o:["与えられた目標に対し、タスクを自ら分解して外部ツールを呼び出しながら自律的に処理を進める","入力されたプロンプトに対して一度だけ回答を返す仕組みである","人間が定義した固定ルールのみに従って動作する仕組みである","学習データを自動で収集することに特化した仕組みである"],a:0,exp:"計画立案・ツール利用・結果の自己評価を繰り返す点が従来のチャット型利用と異なる。自律性が高まる分、権限設計と監査ログの整備が運用上の課題となる。"},
+{c:"kiso",t:"SLM",q:"端末上でも動作しやすいよう設計された比較的小規模な言語モデルを指す用語はどれか。",o:["SLM（小規模言語モデル）","AGI（汎用人工知能）","GAN（敵対的生成ネットワーク）","XAI（説明可能なAI）"],a:0,exp:"SLMは計算資源が限られる環境やオンプレミス運用に適する。機密情報を外部に出さない構成を取りやすい点も利点である。"},
+{c:"kiso",t:"API",q:"複数のAIサービスを外部から利用する際に用いられる、プログラム間の接続窓口を指す用語はどれか。",o:["API（プログラム同士をつなぐ接続窓口）","GUI（画面の見た目や操作方法）","CSV（表形式のテキストファイル形式）","URL（ネット上の住所を示す文字列）"],a:0,exp:"API経由で生成AIを自社システムに組み込むことで、業務アプリケーションへの機能追加が可能になる。利用規約とデータ取り扱いの確認が前提である。"},
+{c:"kiso",t:"オープン運用の利点",q:"オープンソースとして公開され、自社環境に導入して運用できるモデルの利点として最も適切なものはどれか。",o:["データを外部に送信せず、社内環境で完結した運用が可能になる","最新で最高の性能が常に保証されることになる","導入から運用までのコストが必ずゼロになることである","いかなる法規制の対象外として利用できることである"],a:0,exp:"機密性の高い用途では有力な選択肢である。ただしGPU等のインフラ整備・保守の負担が生じ、ライセンス条件の確認も必要である。"},
+{c:"kiso",t:"オンプレミス選択",q:"生成AIの導入にあたり「オンプレミス型」を選択する主な理由として、最も適切なものはどれか。",o:["機密データを外部ネットワークに出さずに処理したいため","初期費用を必ず抑えられるため","常に最新のモデルを自動で利用できるため","運用保守が不要になるため"],a:0,exp:"データ統制の面で優位だが、初期投資・運用負荷・モデル更新の手間は増える。要件に応じてクラウド型と比較検討する。"},
+{c:"kiso",t:"モデル比較観点",q:"複数の生成AIモデルを比較検討する際の観点として、優先度が最も低いものはどれか。",o:["提供企業のロゴの色使い","対応するコンテキスト長","入力データが学習に利用されるかどうか","日本語の出力品質"],a:0,exp:"業務利用では、性能・日本語対応・データ取り扱い・コストが主要な比較軸となる。"},
+{c:"kiso",t:"規模と性能の誤解",q:"生成AIの性能に関する説明として、誤っているものはどれか。",o:["パラメータ数が多いモデルほど、あらゆる業務で必ず優れた結果を出す","用途によっては小規模なモデルでも十分な性能を発揮する","モデルごとに得意な言語やタスクの傾向が異なる","実際の業務データで試用して評価することが望ましい"],a:0,exp:"規模と実務上の有用性は必ずしも一致しない。自社の具体的なタスクで比較評価することが、モデル選定の最も確実な方法である。"},
+{c:"kiso",t:"提供形態",q:"生成AIサービスの提供形態に関する説明として、最も適切なものはどれか。",o:["チャット画面での利用、API連携、既存業務アプリへの組み込みなど複数の形態がある","チャット画面での利用形態しか存在しない","API経由の利用のみが認められている","必ず専用端末が必要である"],a:0,exp:"用途に応じて提供形態を選ぶ。全社展開では、既存の業務ツールに統合された形のほうが定着しやすい傾向がある。"},
+{c:"kiso",t:"開発構成",q:"生成AIを活用したサービスを自社で開発する場合の一般的な構成として、最も適切なものはどれか。",o:["既存の基盤モデルをAPIで利用し、プロンプトやRAGで自社用途に適応させる","必ず基盤モデルを一から開発する","必ずモデルをファインチューニングする","必ずオンプレミス環境を構築する"],a:0,exp:"基盤モデルの自社開発は莫大な費用を要する。既存モデルを活用し、プロンプト設計やRAGで差別化するのが現実的な選択である。"},
+{c:"kiso",t:"出力種別による分類",q:"生成AIの分類として、扱う出力の種類による区分に含まれないものはどれか。",o:["有料生成AIと無料生成AI","テキスト生成AI","画像生成AI","音声生成AI"],a:0,exp:"出力するモダリティによる分類が一般的である。料金体系は分類の軸ではなく、提供形態に関する事項である。"},
+{c:"kiso",t:"LLMの仕組み",q:"大規模言語モデル（LLM）の説明として適切なものはどれか。",o:["膨大なテキストデータで学習し、次に来る語を確率的に予測することで文章を生成するモデル","文章を検索して既存の文をそのまま返すシステム","文法規則を人手で記述した翻訳システム","画像から物体を検出するモデル"],a:0,exp:"LLMは本質的に「次のトークンの確率予測」を繰り返す仕組みである。この確率的な性質が、流暢だが誤った内容（ハルシネーション）を生む原因にもなる。"},
+{c:"kiso",t:"トークン",q:"LLMにおける「トークン」の説明として最も適切なものはどれか。",o:["モデルがテキストを処理する際の最小単位で、単語や文字のまとまりに分割されたもの","モデルの学習に使われるGPUの処理単位","APIを利用するための認証キー","生成結果の正確さを示すスコア"],a:0,exp:"トークンは処理の最小単位である。日本語は英語よりトークン数が多くなる傾向があり、料金やコンテキスト長の計算はトークン単位で行われる。認証キーは「APIキー」で別概念である。"},
+{c:"kiso",t:"コンテキスト長",q:"「コンテキストウィンドウ」が示すものはどれか。",o:["モデルが一度のやり取りで扱えるトークン数の上限","モデルが学習に使用したデータの総量","APIの同時接続数の上限","生成結果を保存できる期間"],a:0,exp:"入力と出力の合計がこの上限を超えると、古い内容が失われたりエラーになる。長文を扱う際は分割や要約の工夫が必要である。"},
+{c:"kiso",t:"会話忘却の理由",q:"生成AIに長い会話を続けた際、以前のやり取りの内容が反映されなくなることがある理由はどれか。",o:["コンテキストウィンドウの上限を超え、古い部分が保持されなくなるため","モデルが会話を意図的に忘れる機能を持つため","通信が切断されるため","トークンの単価が変動するため"],a:0,exp:"上限に達すると古い発話から切り落とされる。重要な前提は都度要約して再提示するなどの工夫が有効である。"},
+{c:"kiso",t:"Temperature",q:"生成AIの出力のランダム性・多様性を調整するパラメータとして一般的に用いられるものはどれか。",o:["Temperature（温度）","Epoch（エポック）","Batch Size（バッチサイズ）","Learning Rate（学習率）"],a:0,exp:"Temperatureを下げると決定的で安定した出力に、上げると多様で創造的な出力になる。他の3つはいずれも学習時のハイパーパラメータである。"},
+{c:"kiso",t:"Temperature設定方針",q:"社内規程のQ&A回答など、出力のぶれを抑えたい用途におけるTemperatureの設定方針として適切なものはどれか。",o:["低めに設定し、一貫性のある出力を優先する","高めに設定し、多様な表現を優先する","毎回ランダムに変更する","Temperatureは出力内容に影響しないため設定不要である"],a:0,exp:"事実性・一貫性が求められる用途では低め、アイデア出しやコピー案の発散には高めが適する。用途に応じた使い分けが要点である。"},
+{c:"kiso",t:"パラメータ",q:"LLMの「パラメータ数」に関する説明として最も適切なものはどれか。",o:["モデルが学習で調整する重みの総数で、規模の目安となる指標である","一度に入力できる文字数の上限である","利用料金を決定する唯一の要素である","学習に使ったデータの件数である"],a:0,exp:"パラメータ数が多いほど高性能になる傾向があるが、必要な計算資源も増大する。近年は小規模でも高性能なモデルの開発も進んでいる。"},
+{c:"kiso",t:"量子化",q:"モデルの重みを削減・軽量化して推論を高速化する技術を指す用語として適切なものはどれか。",o:["量子化","正則化","標準化","名寄せ"],a:0,exp:"量子化はパラメータの数値精度を落として容量と計算量を削減する手法である。ローカル環境でのLLM実行を現実的にする重要技術である。"},
+{c:"kiso",t:"課金単位",q:"生成AIの利用料金の課金単位として一般的なものはどれか。",o:["入力・出力のトークン数","接続時間の長さ","生成した文書のファイルサイズ","利用したブラウザの種類"],a:0,exp:"多くのAPIサービスは入力トークンと出力トークンそれぞれに単価を設定している。長文を繰り返し投入するとコストが膨らむ点に注意が必要である。"},
+{c:"kiso",t:"学習データの正確性",q:"生成AIの学習データに関する説明として最も適切なものはどれか。",o:["Web上の公開テキストなど大規模なデータが用いられるが、その内容の正確性はモデルによって保証されない","すべて専門家が検証した正確な情報のみで構成されている","利用者が入力した情報のみで構成されている","日本語データのみで構成されている"],a:0,exp:"学習データには誤情報や偏りも含まれ得る。これが誤りやバイアスの再生産につながるため、出力の検証が必要となる。"},
+{c:"kiso",t:"出力変動の理由",q:"生成AIの出力に対して「同じ入力でも毎回結果が変わることがある」理由として最も適切なものはどれか。",o:["次のトークンを確率的に選択しているため","通信経路が毎回変わるため","学習が実行のたびに行われるため","ブラウザのキャッシュが影響するため"],a:0,exp:"確率的サンプリングによるもので、Temperature等のパラメータで制御できる。再現性が必要な業務では設定の固定を検討する。"},
+{c:"kiso",t:"日本語のトークン消費",q:"日本語の文章が英語より多くのトークンを消費しやすい理由として、最も適切なものはどれか。",o:["トークン分割の単位が主に英語を基準に設計されているため","日本語には漢字があるため必ず圧縮できないため","日本語の文法が複雑なため","日本語の文字コードが大きいため"],a:0,exp:"同じ内容でも日本語はトークン数が増えやすく、コンテキスト長と料金の両面に影響する。長文処理では特に意識すべき点である。"},
+{c:"kiso",t:"逐次生成",q:"LLMが文章を生成する過程の説明として、最も適切なものはどれか。",o:["直前までの文脈をもとに次のトークンを1つずつ予測し、繰り返して文章を組み立てる","文章全体を一度に完成形として出力する","保存された定型文から最も近いものを選んで返す","人間の監修者がリアルタイムで作成している"],a:0,exp:"逐次的な予測の積み重ねであるため、途中の予測が誤ると以降の内容も影響を受ける。事実性が保証されない構造的な理由でもある。"},
+{c:"kiso",t:"安全方針の優先",q:"プロンプトに含めた指示を無視し、モデル提供者側の安全方針が優先される場合がある理由として適切なものはどれか。",o:["有害・違法な出力を防ぐための安全機構が組み込まれているため","日本語に対応していないため","通信速度が不足しているため","トークン数が不足しているため"],a:0,exp:"安全機構（ガードレール）は意図的に組み込まれた仕組みである。これを回避しようとする行為はジェイルブレイクと呼ばれ、利用規約違反となる。"},
+{c:"kiso",t:"長文と処理時間",q:"生成AIの応答が長文になるほど処理時間が長くなる主な理由はどれか。",o:["トークンを1つずつ順に生成するため、出力が長いほど生成回数が増えるため","通信経路が混雑するため","モデルが再学習を行うため","画面の描画速度が遅いため"],a:0,exp:"逐次生成という仕組みに起因する。必要な文量を指定することは、品質だけでなく応答時間とコストの面でも有効である。"},
+{c:"kiso",t:"事前学習",q:"大量の汎用データでモデルの基礎能力を獲得させる工程を指す用語はどれか。",o:["事前学習（Pre-training）","ファインチューニング","プロンプトチューニング","推論（Inference）"],a:0,exp:"事前学習で汎用的な言語能力を獲得し、その後に特定用途へ適応させるのがファインチューニングである。推論は学習済みモデルを使って出力を得る工程を指す。"},
+{c:"kiso",t:"ファインチューニング",q:"ファインチューニングの説明として最も適切なものはどれか。",o:["学習済みモデルに追加データを学習させ、特定の用途や領域に適応させること","プロンプトに例示を含めて出力を調整すること","モデルの出力温度を下げて安定させること","外部データベースを検索して回答に反映させること"],a:0,exp:"ファインチューニングはモデルの重み自体を更新する。例示を含めるのはFew-shotプロンプティング、外部検索の反映はRAGであり、いずれも重みは変更しない。"},
+{c:"kiso",t:"ツール連携",q:"生成AIサービスにおける「プラグイン」「ツール連携」の説明として最も適切なものはどれか。",o:["外部サービスや社内システムと接続し、検索・計算・実行などの機能を追加する仕組み","モデルのパラメータ数を増やす仕組み","学習データを追加する仕組み","利用料金を割引する仕組み"],a:0,exp:"LLM単体で苦手な最新情報の取得や厳密な計算を、外部ツールに委ねることで補う。AIエージェントの基盤技術でもある。"},
+{c:"kiso",t:"コード生成方針",q:"生成AIによるプログラムコード生成の利用方針として、最も適切なものはどれか。",o:["生成されたコードは必ず内容を理解・検証したうえで利用する","動作すればそのまま本番環境へ適用してよい","生成コードには脆弱性が含まれないため検証は不要である","生成コードのライセンスは常に自由に利用できる"],a:0,exp:"脆弱性や非効率な実装、ライセンス上問題のあるコード片が含まれる可能性がある。レビューを経て採用することが前提である。"},
+{c:"kiso",t:"翻訳利用の注意",q:"生成AIによる翻訳を業務で利用する際の注意点として、最も適切なものはどれか。",o:["専門用語や文脈依存の表現は誤訳の可能性があるため、重要文書は人が確認する","機械翻訳は常に人間より正確なため確認は不要である","翻訳結果には著作権上の懸念が一切生じない","原文に機密情報が含まれていても入力して差し支えない"],a:0,exp:"流暢な訳文でも意味が変わっている場合がある。契約書など影響の大きい文書は必ず人が最終確認する。機密情報の入力可否は組織のルールに従う。"},
+{c:"kiso",t:"非公開データ入力",q:"生成AIに「自社の非公開の売上データ」を根拠にした分析をさせたい場合、まず確認すべきことはどれか。",o:["そのデータを入力してよいか、組織の利用ルールと当該サービスのデータ取り扱いを確認する","出力の文字数制限を確認する","モデルのパラメータ数を確認する","画面の表示言語を確認する"],a:0,exp:"機密情報の入力可否の判断が最優先である。承認されたサービスであるか、学習に利用されない設定かを確認したうえで利用する。"},
+{c:"kiso",t:"社内文書AIの現実解",q:"社内文書を根拠として回答するAIアシスタントを構築したい場合、まず検討すべき手法として最も現実的なものはどれか。",o:["RAGにより社内文書を検索・参照させる","基盤モデルを一から自社で開発する","全社員に手作業で回答集を作成させる","公開モデルの出力をそのまま社内回答として採用する"],a:0,exp:"RAGは再学習が不要で、文書更新への追随が容易かつコストも抑えられる。ファインチューニングは文体や形式の最適化には有効だが、知識更新の手段としては非効率である。"},
+{c:"kiso",t:"RAGの限界",q:"RAGを導入してもハルシネーションが完全にはなくならない理由として、最も適切なものはどれか。",o:["検索結果が不適切な場合や、モデルが参照情報を超えて補完する場合があるため","RAGは生成処理を行わないため","参照文書が暗号化されるため","通信が不安定になるため"],a:0,exp:"RAGは発生確率を下げる手段であり、根絶する仕組みではない。「資料に記載がない場合はその旨を述べる」といった指示と、人による確認の併用が必要である。"},
+{c:"kiso",t:"精度向上コスト順",q:"生成AIの出力品質を高める手段を、実装コストが低い順に並べたものとして最も適切なものはどれか。",o:["プロンプトの工夫 → RAGの導入 → ファインチューニング","ファインチューニング → RAGの導入 → プロンプトの工夫","RAGの導入 → プロンプトの工夫 → ファインチューニング","3つのコストはすべて同等である"],a:0,exp:"まずプロンプトで解決できないかを試し、知識不足が原因ならRAG、形式や文体の定着が必要ならファインチューニングへ進むのが定石である。"},
+{c:"kiso",t:"統制外利用",q:"生成AIに社内データを扱わせる構成として、情報統制の観点から最も慎重な検討が必要なものはどれか。",o:["従業員が個人アカウントの外部サービスへ社内資料を貼り付けて利用する","法人契約のサービスで学習利用をオフにして利用する","社内ネットワークに閉じたオンプレミス構成で利用する","承認されたRAG環境を通じて参照させる"],a:0,exp:"個人アカウントでの利用は統制外となり、シャドーAIに該当する。承認された環境を用意し、そこへ利用を集約することが対策の基本である。"},
+{c:"kiso",t:"マルチモーダル定義",q:"「マルチモーダルAI」の説明として適切なものはどれか。",o:["テキスト・画像・音声・動画など複数種類のデータを横断的に扱えるAI","複数のユーザーが同時に利用できるAI","複数の企業が共同で開発したAI","複数の言語に対応したAI"],a:0,exp:"モダリティ（データの種類）が複数であることを指す。多言語対応はマルチリンガルであり、マルチモーダルとは別概念である。"},
+{c:"kiso",t:"拡散モデル",q:"画像生成AIで広く用いられ、ノイズを加えた状態から段階的にノイズを除去して画像を生成する方式はどれか。",o:["拡散モデル（Diffusion Model）","回帰分析","クラスタリング","マルコフ連鎖モンテカルロ法"],a:0,exp:"Stable DiffusionやDALL・Eなどが採用する拡散モデルは、ノイズ除去の逆過程を学習することで高品質な画像を生成する。"},
+{c:"kiso",t:"Text-to-Image",q:"テキストから画像を生成する処理を指す用語はどれか。",o:["Text-to-Image","Image-to-Text","Speech-to-Text","Text-to-Speech"],a:0,exp:"Image-to-Textは画像の説明文生成、Speech-to-Textは音声認識、Text-to-Speechは音声合成を指す。"},
+{c:"kiso",t:"話者分離",q:"複数話者が参加した会議音声から、発言者ごとに区分して文字起こしを行う処理を指す用語はどれか。",o:["話者分離（ダイアライゼーション）","音声合成","ノイズキャンセリング","音声圧縮"],a:0,exp:"誰の発言かを区別することで、議事録の精度が大きく向上する。マイク環境や話者の重なりによって精度が左右される点には注意が必要である。"},
+{c:"kiso",t:"画像理解入力",q:"生成AIに画像を入力して内容を説明させる機能を指すものとして最も適切なものはどれか。",o:["画像認識を伴うマルチモーダル入力","Text-to-Image","音声合成","ファインチューニング"],a:0,exp:"図表やスクリーンショットを読み取らせる用途で活用されている。ただし細部の数値の読み取り誤りがあり得るため、確認が必要である。"},
+{c:"kiso",t:"画像プロンプト役割",q:"画像生成AIにおける「プロンプト」の役割として最も適切なものはどれか。",o:["生成したい画像の内容・画風・構図などを言語で指定する","画像の解像度のみを指定する","画像の保存先を指定する","生成にかかる時間を指定する"],a:0,exp:"被写体・画風・構図・色調・照明などを具体的に記述するほど意図に近づく。除外したい要素を指定するネガティブプロンプトを備えるツールもある。"},
+{c:"kiso",t:"画像商用利用確認",q:"生成AIで作成した画像を業務で利用する際に、最も確認が必要な事項はどれか。",o:["利用規約上の商用利用可否と、既存の著作物・商標・肖像との類似の有無","生成にかかった時間","画像のファイル形式","生成に使用した端末の機種"],a:0,exp:"商用利用条件はサービスごとに異なる。また既存作品に類似した出力が生じる可能性があるため、公開前の確認が不可欠である。"},
+{c:"kiso",t:"TTS活用例",q:"音声合成（Text-to-Speech）技術の業務活用例として、最も適切なものはどれか。",o:["研修教材やアナウンスの音声化","会議音声の文字起こし","画像の自動分類","不良品の外観検査"],a:0,exp:"文字起こしは音声認識、外観検査は画像認識の領域である。音声合成はナレーション作成や読み上げ支援に用いられる。"},
+{c:"kiso",t:"画像読取の誤用",q:"マルチモーダル生成AIを業務で活用する例として、最も適切でないものはどれか。",o:["グラフ画像を読み取らせ、そこに記載のない将来の実績値を確定させる","資料のスクリーンショットを読み取らせて要点を整理する","手書きメモを読み取らせてテキスト化する","図表を読み取らせて説明文の下書きを作らせる"],a:0,exp:"読み取りと整理は有効な使い方だが、存在しないデータを生成させることはハルシネーションを誘発する。"},
+{c:"kiso",t:"ハルシネーション",q:"生成AIの「ハルシネーション」の説明として最も適切なものはどれか。",o:["事実と異なる内容を、もっともらしい表現で生成してしまう現象","同じ質問に毎回異なる回答をする現象","処理が途中で停止してしまう現象","学習データをそのまま出力してしまう現象"],a:0,exp:"文章としての自然さと内容の正しさは別であることが本質的な問題である。特に固有名詞・数値・出典において発生しやすく、一次情報での検証が不可欠である。"},
+{c:"kiso",t:"ハルシネーション原因",q:"ハルシネーションが生じる根本的な要因として最も適切なものはどれか。",o:["LLMが事実の真偽ではなく、次に来る語の確率的なもっともらしさに基づいて生成しているため","LLMが意図的に嘘をつくよう設計されているため","入力文が日本語であるため","APIの通信が不安定であるため"],a:0,exp:"LLMには事実を検証する機構が組み込まれていない。流暢さと正確性は別の軸であることを理解しておくことが重要である。"},
+{c:"kiso",t:"ハルシネーション対策",q:"ハルシネーションへの対策として、効果が期待できないものはどれか。",o:["出力の文体をより丁寧にするよう指示する","RAGなどで信頼できる情報源を参照させる","出典の提示を求め、一次情報で裏取りする","事実関係は必ず人間が確認する運用を定める"],a:0,exp:"文体の調整は内容の正確性に影響しない。根拠の提示・参照情報の限定・人による検証が実効性のある対策である。"},
+{c:"kiso",t:"知らないと答えて",q:"生成AIに「知らないことは知らないと答えてください」と指示することの効果として、最も適切な理解はどれか。",o:["ハルシネーションを軽減する一助にはなるが、完全に防ぐことはできない","確実にハルシネーションを防止できる","出力速度が向上する","学習データが更新される"],a:0,exp:"指示による抑制には一定の効果があるが、モデルは自らの知識の欠落を正確に把握できるわけではない。人による検証は依然として必要である。"},
+{c:"kiso",t:"最新誤答の原因",q:"LLMが「最新の出来事について誤った回答をする」主要な原因として適切なものはどれか。",o:["学習データにカットオフ（締め切り）があり、それ以降の情報を保持していないため","モデルのパラメータ数が少なすぎるため","入力トークン数が短すぎるため","出力温度が低く設定されているため"],a:0,exp:"学習データのカットオフ以降の知識は持たない。対策としては、検索連携（RAG／Web検索機能）の利用や、人間による一次情報の確認が有効である。"},
+{c:"kiso",t:"出典URL確認",q:"生成AIの回答に出典URLが示された場合の対応として、最も適切なものはどれか。",o:["URLが実在し、記載内容と一致するかを実際に開いて確認する","出典が示されていれば内容は正しいと判断する","出典URLは形式的なものなので無視してよい","URLの文字数のみ確認する"],a:0,exp:"存在しないURLや無関係なページが提示されることがある（出典のハルシネーション）。必ず実際に参照して裏取りする。"},
+{c:"kiso",t:"苦手作業",q:"生成AIが苦手とする作業として、最も適切なものはどれか。",o:["厳密な数値計算や、正確なルールに基づく作図","文章の要約や言い換え","アイデアや観点の列挙","文書の構成案の作成"],a:0,exp:"計算や作図は専用ツール（表計算ソフト、作図ツール）と役割分担するのが現実的である。生成AIは思考の整理や下書きの作成に強みがある。"},
+{c:"kiso",t:"社外公開リスク",q:"生成AIの出力をそのまま社外公開資料に使用する場合のリスクとして、最も適切なものはどれか。",o:["事実誤りや既存著作物との類似が含まれ、組織の信用や権利関係に影響する可能性がある","出力速度が低下する可能性がある","トークン単価が上がる可能性がある","モデルが再学習される可能性がある"],a:0,exp:"事実確認と類似性チェックは公開前の必須工程である。生成AIを使ったこと自体は責任の免除理由にならない。"},
+{c:"kiso",t:"断定口調の罠",q:"生成AIが「自信のある口調で誤った内容を述べる」ことへの理解として、最も適切なものはどれか。",o:["表現の確信度と内容の正確性には関係がないため、口調を信頼の根拠にしてはならない","断定的な表現のときは正確性が高い","曖昧な表現のときだけ誤りが含まれる","口調は出力内容と完全に連動している"],a:0,exp:"流暢さや断定的な語調は、正確性の指標にはならない。この特性が自動化バイアスを助長しやすい点にも注意が必要である。"},
+{c:"kiso",t:"専門質問の受止め",q:"生成AIに専門分野の質問をした場合の適切な受け止め方はどれか。",o:["一般的な整理としては有用だが、専門的判断は有資格者や一次情報で確認する","専門家の回答と同等の信頼性があると考える","専門分野の質問はしてはならない","出力が長文であれば信頼できる"],a:0,exp:"医療・法務・税務など、判断に資格や責任が伴う領域では特に慎重な扱いが必要です。下調べの補助として位置づけるのが適切である。"},
+{c:"kiso",t:"出力の偏り",q:"生成AIの出力に偏りが生じ得る理由として最も適切なものはどれか。",o:["学習データに含まれる社会的な偏りを反映するため","出力形式が固定されているため","トークン数に上限があるため","応答速度を優先しているため"],a:0,exp:"学習データは人間社会の記述の集積であり、そこに含まれる偏りを再生産する恐れがある。人に関わる判断への利用は特に慎重さが求められる。"},
+{c:"kiso",t:"意図乖離の原因",q:"生成AIの回答が質問の意図と食い違う場合の主な原因として、最も適切なものはどれか。",o:["前提や目的が伝わっておらず、指示が曖昧であること","モデルが故障していること","通信回線が遅いこと","利用端末の性能が低いこと"],a:0,exp:"AIは文脈を推測して補完する。前提・目的・制約を明示することで、意図との乖離は大きく減らせる。"},
+{c:"kiso",t:"カットオフ対応",q:"生成AIの「知識のカットオフ」について、業務上の適切な対応はどれか。",o:["最新情報が必要な場合は検索連携機能を使うか、自ら一次情報を確認する","モデルに最新情報を尋ねて得た内容をそのまま採用する","カットオフは存在しないものとして扱う","古い情報でも問題ないと利用者に伝える"],a:0,exp:"法改正や製品情報など、鮮度が重要な事項では特に注意が必要である。検索連携があっても、重要事項は一次情報での確認が原則である。"},
+{c:"kiso",t:"誤り繰返し対応",q:"生成AIが同じ誤りを繰り返す場合の対応として、最も適切なものはどれか。",o:["正しい情報を前提として与え、その範囲で回答するよう指示を修正する","同じ質問を繰り返す","誤りを指摘せずそのまま利用する","モデルの再学習を待つ"],a:0,exp:"モデルの知識は対話では更新されない。必要な情報をプロンプトで与えるか、RAGで参照させることが実務的な解決策である。"},
+{c:"kiso",t:"たたき台利用",q:"生成AIの限界を踏まえた業務利用の基本姿勢として、最も適切なものはどれか。",o:["出力を「たたき台」と位置づけ、人が内容を確認・判断して仕上げる","出力を最終成果物として扱う","出力は一切信用せず利用しない","出力の確認は上司のみが行う"],a:0,exp:"支援ツールとして位置づけ、判断と責任は人が担うという役割分担が基本である。確認の担い手は業務ごとに明確化する。"},
+{c:"kiso",t:"GPTs",q:"「GPTs」とは何か。",o:["利用者が目的別に作れるカスタム版ChatGPT","GPTの旧称","画像生成モデル","表計算ソフト"],a:0,exp:"独自知識や手順を持たせられます。Code Interpreter等の機能と組み合わせます。"},
+/* ---- プロンプト設計(100) ---- */
+{c:"prompt",t:"Temperature",q:"Temperature(温度)パラメータを高く設定したときの一般的な傾向として正しいものはどれか。",o:["出力が多様でランダムになりやすくなる","出力が常に同じになり再現性が高まる","応答速度が速くなる","学習コストが下がる"],a:0,exp:"Temperatureは次のトークン選びのランダムさを制御します。低い値は確実性の高い定型的な出力に、高い値は発想出しなどの多様な出力に向きます。"},
+
+{c:"prompt",t:"ネガティブプロンプト",q:"画像生成AIの「ネガティブプロンプト」とは何か。",o:["画像に含めたくない要素を指定する指示","サービスを拒否する意思表示","AIへの不満を入力する機能","スペルチェック機能"],a:0,exp:"「blurry」「余計な指」などをネガティブプロンプトに指定し、不要な要素を避けます。Stable Diffusion系でよく使われるテクニックです。"},
+{c:"prompt",t:"ガイダンススケール",q:"画像生成でガイダンススケール(CFGスケール)を上げると、一般的にどうなるか。",o:["プロンプトにより忠実な生成になりやすい","画像ファイルのサイズが大きくなる","生成速度が速くなる","ランダム性が高くなる"],a:0,exp:"プロンプトへの追従度を表す値で、高くすると忠実ですが不自然さが出ることも、低くすると自由な発想になるなど用途に応じて調整します。"},
+{c:"prompt",t:"シード値",q:"画像生成AIの「シード値」の役割として正しいものはどれか。",o:["同じシード値にすると同じ画像結果が再現される","画像の保存先を決める","画像の著作権を決める","色数を自動調整する"],a:0,exp:"シードは乱数の出発点です。固定すれば同じ構図が再現でき、変えれば構図のバリエーションが得られます。気に入った構図の微調整に便利です。"},
+{c:"prompt",t:"画像プロンプトの構造",q:"テキスト→画像生成で、意図をより正確に伝える書き方はどれか。",o:["被写体・画風・構図・雰囲気などを、重要度の高い単語から順に具体的に書く","1万文字の小説を書く","「いい感じ」の一言で済ませる","音声メモを送る"],a:0,exp:"多くのモデルは前の重要な単語を重視します。「被写体+スタイル+細部+品質キーワード」を構造化して書くと精度が上がります。"},
+{c:"prompt",t:"要約プロンプト",q:"文章を要約させるときに適切な指示はどれか。",o:["要点・分量(例:100字以内)・対象読者などの条件を具体的に示す","「短くして」の一言で終える","対象の文章をプロンプトに含めない","読者は指定しない"],a:0,exp:"目的・分量・形式・読者層を明示すると要約品質が安定します。「一般読者向けに3つの箇条書きで」のような指定が典型例です。"},
+{c:"prompt",t:"作り込み防止",q:"資料に基づく質問応答で、作り話を減らすプロンプトの工夫として適切なものはどれか。",o:["「資料のみを根拠に答え、わからなければ『不明』と答えて」という指示を加える","「必ず何か答えて」と強く念押しする","Temperatureを最大にする","より長い回答を要求する"],a:0,exp:"根拠資料にない質問への対応方針を明記すると、作り話(ハルシネーション)を効果的に減らせます。Temperatureを低めに保つことも有効です。"},
+{c:"prompt",t:"タスク分解",q:"複雑なタスクを依頼するときの工夫として適切なものはどれか。",o:["「1.要件整理 2.構成作成 3.執筆 4.確認」のようにサブタスクへ分解して順に進める","一行にすべての指示を詰め込む","一度の質問で全部やらせる","例は一切出さない"],a:0,exp:"複雑な課題は分解が有効です。小さな問いを順番に解かせるアプローチは、Least-to-mostプロンプティングとも呼ばれます。"},
+{c:"prompt",t:"プロンプトテンプレート",q:"「プロンプトテンプレート」とは何か。",o:["変数部分を空欄にして再利用しやすくしたプロンプトのひな形","サービスの公式文書","画像生成専用のキャンバス","暗号化技術の一種"],a:0,exp:"「{商品名}の紹介文を書いて」のように変数を埋め込んだひな形を作ることで、業務で繰り返し使えるようになります。システム化の基本です。"},
+{c:"prompt",t:"逆質問",q:"自分の要求がうまく言語化できないときのテクニックとして適切なものはどれか。",o:["「必要な情報を質問してください」とAIに聞き返させる","黙って待つ","思いついた単語だけを投げる","「適当にやって」と任せる"],a:0,exp:"AIに質問役を担わせると、不足情報を効率よく引き出せます。要件が曖昧な段階で特に有効なテクニックです。"},
+{c:"prompt",t:"img2img",q:"画像生成の「img2img」とは何か。",o:["既存の画像を参考にして、新しい画像を生成する機能","画像の圧縮技術","画像の削除機能","画像をテキスト化する処理の総称"],a:0,exp:"参考画像の構図や色調を保ちながら、ノイズ除去の強度指定で画風変換やディテール改善を行います。"},
+{c:"prompt",t:"LLM-as-a-Judge",q:"あるLLMの出力を別の評価用プロンプトで採点させる手法はどれか。",o:["LLM-as-a-Judge(評価者としてのLLM)","ピアレビュー","A/Bテスト","ユーザーアンケート"],a:0,exp:"評価基準を与えて採点させることで、大量の出力を効率的に評価できます。長い回答を贔屓するなどのバイアスが知られており、基準設計が重要です。"},
+{c:"prompt",t:"Least-to-most",q:"「Least-to-mostプロンプティング」とは何か。",o:["易しい部分問題から順に解かせて最終回答へ進める手法","最も難しい部分から先に解かせて逆算させる手法","学習の継続を放棄して現状のまま使う手法","推論の実行を制限して誤用を防ぐ管理手法"],a:0,exp:"複雑な課題の分解手法で、段階的に足場を組みます。タスク分解の発展形です。"},
+{c:"prompt",t:"ReAct",q:"「ReAct」とはどのような手法か。",o:["推論と思考・行動・観察を交互に行い、ツールを使いながら解く手法","反応速度を測る指標","学習データの名称","画像の圧縮法"],a:0,exp:"Reason+Actの略で、エージェントの基礎パターンです。検索ツール等と組み合わせて使います。"},
+{c:"prompt",t:"計画と実行",q:"複雑な依頼で「計画」と「実行」を分ける狙いはどれか。",o:["先に手順を立ててから進めることで抜け漏れと手戻りを減らす","計画の工程を省いて手間を減らすため","実行の工程を禁止して検討に留めるため","トークン消費量を増やして精度を上げるため"],a:0,exp:"「まず計画を立てて」と指示し、承認後に実行させる二段構えが有効です。"},
+{c:"prompt",t:"生成知識",q:"「生成知識プロンプティング」とは何か。",o:["回答前に背景知識を生成させてから本回答を作らせる手法","既存知識を削除して白紙の状態に戻す手法","学習データを追加して知識を増やす手法","推論の実行を制限して誤用を防ぐ管理手法"],a:0,exp:"関連知識の想起を先に行わせることで、専門的な質問の精度が上がります。"},
+{c:"prompt",t:"並列生成",q:"複数の案を並列生成させて選ぶ方法の利点はどれか。",o:["多様な案から良いものを選べ、単一回答の偏りを減らせる","単一生成より必ず低コストで済ませられる","生成した複数案が必ず1案に自動で収束する","生成後の比較評価が一切不要になる"],a:0,exp:"n案生成→比較選定の流れはマーケティング文案等で有効です。選定基準の明示が重要です。"},
+{c:"prompt",t:"バージョン管理",q:"業務で使うプロンプトの「バージョン管理」が必要な理由はどれか。",o:["モデル更新や改修で出力が変わるため、変更履歴と効果検証が必要だから","プロンプトは一度作れば決して変わらないから","履歴を残す管理をすると精度が下がるから","バージョン管理は法律で禁止されているから"],a:0,exp:"テンプレートの変更履歴・評価結果・適用モデルを記録します。LLMOpsの基本です。"},
+{c:"prompt",t:"プロンプト評価",q:"プロンプトの良し悪しを評価する方法として適切なものはどれか。",o:["代表的な入力セットで出力の正答率や基準適合を測る","感覚だけで決める","評価は一切しない","1回だけ試す"],a:0,exp:"評価用データと採点基準を用意し、改修前後を比較します。LLM-as-a-Judgeも活用できます。"},
+{c:"prompt",t:"指示階層",q:"「指示階層(インストラクションヒエラルキー)」の考え方はどれか。",o:["システム指示を最優先し、ユーザー入力で上書きさせない設計","全ての指示を優先度なしで同列に扱う設計","全ての指示を無視して自由に応答する設計","全ての指示文を暗号化して秘匿する設計"],a:0,exp:"プロンプトインジェクション対策の基本で、システム>開発者>ユーザーの優先度を守ります。"},
+{c:"prompt",t:"Markdown活用",q:"プロンプトでMarkdownの見出しやリストを使う利点はどれか。",o:["構造が明確になり、モデルの理解と出力の整理が安定する","必ずトークンが減る","必ず精度が下がる","著作権を回避できる"],a:0,exp:"「## 条件」「1. 手順」のように構造化すると挙動が安定します。出力形式の指定にも使えます。"},
+{c:"prompt",t:"手順の番号付け",q:"手順を番号付きリストで与える利点はどれか。",o:["実行順序が明確になり、抜け漏れや順番違いを防げる","順序が乱れる","精度が必ず下がる","文字数が必ず0になる"],a:0,exp:"「手順1→手順2→確認」の明示で計画性が上がります。Chain-of-Thoughtと併用も有効です。"},
+{c:"prompt",t:"トーン制御",q:"文章のトーンを揃えたい場合の指示として適切なものはどれか。",o:["「丁寧で親しみやすい口調で」など具体的なトーンと例を示す","「いい感じで」と頼む","トーンは指定しない","毎回変える"],a:0,exp:"丁寧・カジュアル・格式高い等の指定と、良い例の提示で安定します。ブランド文書の基本です。"},
+{c:"prompt",t:"出力言語指定",q:"出力言語を制御する指示として適切なものはどれか。",o:["「日本語で回答して」など言語を明示する","出力言語の指定は一切行わない","入力と異なる言語の使用を禁じない","絵文字だけでの回答を要求する"],a:0,exp:"多言語モデルは指示次第で出力言語が変わります。翻訳用途では原文と訳文の区別も明示します。"},
+{c:"prompt",t:"抽出的要約",q:"「抽出的要約」と「抽象的要約」の違いはどれか。",o:["前者は原文の文を抜き出し、後者は言い換えてまとめる","両者は同じ手法で区別は存在しない","前者は創作で後者は抜粋だとする説明","両者の違いは存在しないとする説明"],a:0,exp:"正確性重視なら抽出的、読みやすさ重視なら抽象的が向きます。用途で使い分けます。"},
+{c:"prompt",t:"コード生成指示",q:"コード生成を依頼するときの適切な指示はどれか。",o:["言語・バージョン・入出力・制約・テスト観点を具体的に示す","「動くコードを」とだけ頼む","言語は指定しない","エラー時の対応は決めない"],a:0,exp:"前提の具体化で手戻りが減ります。生成後は実行・レビュー・ライセンス確認が必須です。"},
+{c:"prompt",t:"デバッグ指示",q:"エラー解決を依頼するときの適切な情報提供はどれか。",o:["コード・エラー文・実行環境・期待動作・試したことを添える","「動かない」の一言だけを添えて依頼する","エラー文は隠して伏せた状態で依頼する","実行環境は伝えず伏せたまま依頼する"],a:0,exp:"再現情報が揃うほど特定が速くなります。最小再現例の提示が理想です。"},
+{c:"prompt",t:"テスト生成指示",q:"テストコード生成を依頼するときの適切な指示はどれか。",o:["対象関数・正常系と異常系の観点・ framework を指定する","「テストもよろしく」とだけ頼む","観点は指定しない","実行しない"],a:0,exp:"境界値や例外系の列挙で網羅性が上がります。生成後は必ず実行して確認します。"},
+{c:"prompt",t:"ドキュメント生成",q:"仕様書やREADMEの生成を依頼するときの工夫はどれか。",o:["読者・目的・章立て・記載粒度を指定し、コードや現行文書を添える","「書いて」とだけ頼む","章立ては指定しない","読者は指定しない"],a:0,exp:"ひな形の提示で体裁が安定します。正確性は人間が検証します。"},
+{c:"prompt",t:"議題作成",q:"会議の議題案を作らせるときの適切な指示はどれか。",o:["目的・参加者・時間配分・決めたいことを示す","「議題作って」とだけ頼む","目的は伝えない","時間は指定しない"],a:0,exp:"アウトカムの明示で実用的な議題になります。事後には決定事項の要約も依頼できます。"},
+{c:"prompt",t:"5W1H",q:"説明文の抜け漏れを防ぐ「5W1H」の活用として適切なものはどれか。",o:["いつ・どこで・誰が・何を・なぜ・どのようにを網羅して書かせる","5文字で書かせる","1文で書かせる","Wを使わない"],a:0,exp:"報道文や報告書の基本枠組みです。プロンプトのチェックリストにも使えます。"},
+{c:"prompt",t:"PREP法",q:"「PREP法」に沿った説明の順序はどれか。",o:["結論→理由→具体例→結論の順に述べる","例→結論→理由→結論","理由のみを述べる","結論を述べない"],a:0,exp:"ビジネス文書の定番構成です。プロンプトで型指定すると伝わる文章になります。"},
+{c:"prompt",t:"起承転結",q:"物語調の文章を依頼するときの構成指定として適切なものはどれか。",o:["起承転結の4段で展開を指定する","1段で書かせる","結だけ書かせる","構成は指定しない"],a:0,exp:"導入・展開・転換・結末の指定で物語性が安定します。用途に応じた型選びが重要です。"},
+{c:"prompt",t:"アスペクト比",q:"画像生成で「アスペクト比」を指定する理由はどれか。",o:["用途(バナー・SNS・印刷)に合った縦横比にするため","ファイル名を決めるため","著作権を決めるため","色数を決めるため"],a:0,exp:"16:9や1:1等の指定で構図が最適化されます。後からの切り抜き劣化を防げます。"},
+{c:"prompt",t:"スタイル指定",q:"画像の画風を制御する指定の例として適切なものはどれか。",o:["「水彩画風」「サイバーパンク調」など具体的な様式を示す","「いい感じで」と頼む","様式は指定しない","毎回変える"],a:0,exp:"画風キーワードの具体化で再現性が上がります。参照画像の併用も有効です。"},
+{c:"prompt",t:"ライティング指定",q:"画像生成でライティングを指定する効果はどれか。",o:["「逆光」「柔らかな朝日」等で雰囲気と立体感を制御できる","ファイルサイズが決まる","生成速度が必ず上がる","著作権が決まる"],a:0,exp:"光の向き・色・強さの指定で印象が大きく変わります。写真系プロンプトの要点です。"},
+{c:"prompt",t:"カメラアングル",q:"画像生成でカメラアングルを指定する例として適切なものはどれか。",o:["「俯瞰」「ローアングル」「接写」など視点を具体化する","「適当に」と頼む","視点は指定しない","音声で指定する"],a:0,exp:"視点の明示で意図した構図になります。被写体・画角との併記が有効です。"},
+{c:"prompt",t:"色調指定",q:"画像の色調を揃えたい場合の指定として適切なものはどれか。",o:["「パステル調」「モノクロ」など配色の方向性を示す","「何でもいい」と頼む","色は指定しない","毎回変える"],a:0,exp:"ブランドカラーの16進指定等で統一感が出ます。雰囲気キーワードとの併用が定番です。"},
+{c:"prompt",t:"構図指定",q:"構図を安定させる指定として適切なものはどれか。",o:["「三分割構図で主被写体を右に配置」など配置を具体化する","「適当に」と頼む","配置は指定しない","文字で埋める"],a:0,exp:"配置・余白・視線誘導の指定で意図が伝わります。シード固定との併用も有効です。"},
+{c:"prompt",t:"インペインティング",q:"「インペインティング」とは何か。",o:["画像の一部を指定して描き直す機能","画像を削除する機能","画像を圧縮する機能","画像を音声化する機能"],a:0,exp:"不要物の除去や部分修正に使います。マスク範囲と指示文で内容を制御します。"},
+{c:"prompt",t:"アウトペインティング",q:"「アウトペインティング」とは何か。",o:["画像の外側を拡張して描き足す機能","画像を縮小する機能","画像を削除する機能","画像を暗号化する機能"],a:0,exp:"画角の拡張や背景の足し算に使います。元の画風との整合が要点です。"},
+{c:"prompt",t:"アップスケール",q:"画像生成の「アップスケール」とは何か。",o:["解像度を上げて精細化する処理","画像を小さくする処理","画像を削除する処理","画像を音声化する処理"],a:0,exp:"印刷や大型表示に向けた高解像度化です。ディテールの補完を伴います。"},
+{c:"prompt",t:"ControlNet",q:"ControlNetの役割として正しいものはどれか。",o:["線画やポーズ等の条件で構図を精密に制御する仕組み","画像の圧縮規格","音声合成の仕組み","学習データの名称"],a:0,exp:"輪郭・深度・骨格等の入力で構図を固定しつつ画風変換します。再現性の要です。"},
+{c:"prompt",t:"LoRAトリガー",q:"画像用LoRAを使う際の「トリガーワード」とは何か。",o:["追加学習した画風や人物を呼び出す合言葉","追加学習を停止させるための言葉","生成画像を削除するための言葉","著作権の放棄を宣言するための言葉"],a:0,exp:"作例で指定された語を入れることで学習内容が反映されます。強度の調整と併用します。"},
+{c:"prompt",t:"品質キーワード",q:"画像の品質を上げる「品質キーワード」の例として適切なものはどれか。",o:["「高解像度」「精細なディテール」等の仕上がりを示す語","「低画質」という語","品質は指定しない","文字数の指定"],a:0,exp:"masterpiece等の定番語で仕上がりが安定します。ネガティブプロンプトとの併用が有効です。"},
+{c:"prompt",t:"サンプラー",q:"画像生成の「サンプラー」や「ステップ数」の説明として正しいものはどれか。",o:["ノイズ除去の手法と反復回数で、画質と速度のバランスを調整する","画像の保存先のこと","著作権の設定のこと","色数のこと"],a:0,exp:"ステップ増は高画質化しますが時間も増えます。用途で使い分けます。"},
+{c:"prompt",t:"要約引き継ぎ",q:"長い対話を新しいチャットへ引き継ぐ方法として適切なものはどれか。",o:["要点・決定事項・未決事項を要約して貼り付け、文脈を再構築する","何も渡さない","全履歴を暗記させる","端末を変える"],a:0,exp:"コンテキスト圧縮とも呼ばれます。前提の再共有で継続性が保てます。"},
+{c:"prompt",t:"n-gram",q:"n-gramモデルやニューラル言語モデルの説明として正しいものはどれか。",o:["単語の並びの確率をモデル化した言語モデルの基礎技術","画像の圧縮技術","音声の合成技術","データの暗号化技術"],a:0,exp:"LMの出発点です。大規模化・ニューラル化したものがLLMにつながります。"},
+{c:"prompt",t:"数字の変換",q:"数字の表記変換を頼むときの適切な指示はどれか。",o:["対象の数値・変換先の単位や形式・端数処理を示す","「変換して」とだけ頼む","数値を渡さない","単位は指定しない"],a:0,exp:"桁・単位・四捨五入の指定で誤りを減らします。重要数値は検算します。"},
+{c:"prompt",t:"アンケート活用",q:"アンケート業務での生成AI活用として適切なものはどれか。",o:["設問案の作成や自由記述の分類・集計に使い、人間が検証する","集計なしで公表する","個人情報をそのまま入れる","検証しない"],a:0,exp:"設問の偏りチェックや分類の下書きに有効です。個人情報の扱いに注意します。"},
+{c:"prompt",t:"氏名分離",q:"「姓と名の分離」や「ふりがな記載」を頼むときの注意点はどれか。",o:["例外や読みの不確かさを認め、確認工程を設ける","例外は存在しないと決めつける","人による確認は一切不要である","出力結果は全て正しいとみなす"],a:0,exp:"難読名・複合姓等の例外があります。人名は特に人間確認が必須です。"},
+{c:"prompt",t:"英文作成",q:"英単語からの英文作成や海外企業宛メールを頼むときの工夫はどれか。",o:["目的・相手・丁寧さ・件名等の条件を示す","「書いて」の一言だけで依頼する","相手や用途の情報は一切伝えない","件名の指定は不要だと割り切る"],a:0,exp:"ビジネス英語の型指定で実用度が上がります。送信前の確認は必須です。"},
+{c:"prompt",t:"ディベート",q:"AIとディベート練習をするときの適切な使い方はどれか。",o:["立場・論点・反論の深掘り条件を示し、多角的に検討する","結論だけを求めて議論の過程を省く","相手への反論を禁止して進める","議論の論点は一切指定しない"],a:0,exp:"賛否の往復で論点整理が進みます。事実関係は別途裏取りします。"},
+{c:"prompt",t:"正確な文字数",q:"正確な文字数が必要な場合の対応として適切なものはどれか。",o:["AI出力後に文字数を確認し、不足・超過を調整して仕上げる","AIの申告した文字数を鵜呑みにする","出力後の確認は一切不要だと割り切る","文字数の条件は無視して進める"],a:0,exp:"文字数感覚は苦手分野です。指定と検証の二段構えが定石です。"},
+{c:"prompt",t:"不得意・芸術批評",q:"テキスト生成AIの不得意なこととして挙げられるものはどれか。",o:["芸術の批評等の主観的・体験的な評価は限界がある","あらゆる批評が正確にこなせる","実体験に基づく視点は不要である","芸術の評価は完璧にこなせる"],a:0,exp:"感じ方や文脈の深い読解は苦手です。参考意見として扱います。"},
+{c:"prompt",t:"4要素",q:"プロンプトの基本構成要素として一般的に挙げられないものはどれか。",o:["モデルのパラメータ数","指示（命令）","文脈・背景情報","出力形式の指定"],a:0,exp:"プロンプトは「指示」「文脈」「入力データ」「出力形式」の4要素で整理される。パラメータ数はモデル側の属性であり構成要素ではない。"},
+{c:"prompt",t:"システムプロンプト",q:"システムプロンプトの役割として最も適切なものはどれか。",o:["対話全体に適用される前提・役割・制約をあらかじめ設定する","ユーザーが都度入力する質問文を指す","モデルの学習データを指定する","出力結果を保存する形式を指定する"],a:0,exp:"システムプロンプトは対話の土台となる振る舞いを規定する。業務アシスタントでは禁止事項や回答トーンをここに定義する。"},
+{c:"prompt",t:"プロンプト設計",q:"業務でプロンプトを作成する際の工夫として、適切でないものはどれか。",o:["「いい感じにまとめて」のように解釈の幅を広く取り、AIの創造性に任せる","出力の文字数や形式（表・箇条書き等）を明示する","前提となる背景情報や読み手を具体的に伝える","複雑な依頼は複数のステップに分けて指示する"],a:0,exp:"曖昧な指示は出力のブレを大きくする。目的・読み手・形式・制約を具体的に伝えるほど期待に近い出力が得られる。"},
+{c:"prompt",t:"出力形式指定",q:"出力形式を安定させたい場合に有効な指示はどれか。",o:["「次のJSON形式で出力してください」と具体的なスキーマを示す","「読みやすくしてください」と伝える","「プロっぽく書いてください」と伝える","温度パラメータを最大にする"],a:0,exp:"形式を厳密に指定し、可能なら出力例も添えると再現性が高まる。システム連携では特にスキーマ指定が重要である。"},
+{c:"prompt",t:"反復改善",q:"期待する出力が得られなかった場合の対応として、最も適切なものはどれか。",o:["どこが期待と異なるかを具体的に伝え、対話を通じて段階的に修正させる","同じプロンプトを繰り返し送信する","出力をそのまま採用し、後工程で人手により全面的に書き直す","プロンプトをできるだけ短くする"],a:0,exp:"生成AIとの対話は反復的な改善プロセスである。「もっと簡潔に」「この観点を追加して」など差分を具体的に指示すると精度が上がる。"},
+{c:"prompt",t:"読み手指定",q:"プロンプトに「読み手」を指定することの効果として、最も適切なものはどれか。",o:["前提知識の想定や語彙・詳細度が調整され、目的に合った文章になりやすい","出力のトークン数が必ず減る","ハルシネーションが完全になくなる","処理速度が向上する"],a:0,exp:"「経営層向け」「新入社員向け」など読み手を示すことで専門用語の使い方や説明の粒度が変わる。目的・読み手・形式の明示が基本である。"},
+{c:"prompt",t:"制約条件",q:"プロンプトに「制約条件」を加える例として、最も適切なものはどれか。",o:["「500文字以内で、専門用語を使わずに説明してください」","「よろしくお願いします」","「あなたは優秀です」","「なるべく早く回答してください」"],a:0,exp:"文字数・語彙・観点・禁止事項などの制約は出力を実務で使える形に近づける。励ましや催促は出力品質に寄与しない。"},
+{c:"prompt",t:"改善の進め方",q:"プロンプトの改善を繰り返す際の進め方として、最も効率的なものはどれか。",o:["一度に多くを変えず、変更点を絞って出力の変化を確認する","毎回まったく異なるプロンプトを試す","変更内容は記録せず感覚で進める","出力が改善しなければモデルを変更し続ける"],a:0,exp:"変数を絞ることでどの指示が効いたかを特定できる。有効だったプロンプトは記録して資産化することが望ましい運用である。"},
+{c:"prompt",t:"表形式指定",q:"表形式での出力を依頼する際の指示として、最も適切なものはどれか。",o:["列項目と行の粒度を明示し、「表形式で出力してください」と指定する","「表っぽくして」と伝える","「整理して」と伝える","列数のみを伝える"],a:0,exp:"列項目・行の粒度・並び順まで指定するとそのまま資料に転記できる出力が得られる。比較表では比較軸の指定が特に重要である。"},
+{c:"prompt",t:"文字数制御",q:"生成AIの出力が冗長になる場合の対処として、最も適切なものはどれか。",o:["文字数上限や「結論を先に」などの構成指示を加える","同じ依頼を繰り返す","Temperatureを最大にする","より長い文章を追加で依頼する"],a:0,exp:"文量・構成・不要な前置きの禁止などを明示することで制御できる。「前置きや謝辞は不要」と伝えるのも有効である。"},
+{c:"prompt",t:"プロンプトの限界",q:"プロンプトエンジニアリングの位置づけについて、最も適切な理解はどれか。",o:["モデルの能力を引き出す技術だが、モデルの知識や事実確認の限界を超えることはできない","プロンプト次第でハルシネーションを完全に排除できる","プロンプトはモデルの学習内容を書き換える","プロンプトの工夫は出力品質に影響しない"],a:0,exp:"プロンプトは出力の方向づけを行うもので、モデルが持たない知識を作り出すものではない。RAGや人の検証と組み合わせる。"},
+{c:"prompt",t:"前提条件の変更",q:"生成AIとの対話において、前提条件を途中で変更したい場合の適切な伝え方はどれか。",o:["変更後の前提を明示し、それに基づいて再検討するよう指示する","新しい要望だけを短く伝える","一度目の指示を無視してよいとだけ伝える","新しいチャットを開いて最初から入力し直すしかない"],a:0,exp:"何がどう変わったかを明示すると意図どおりに反映されやすくなる。変更が大きい場合は前提を整理し直して再提示するのが確実である。"},
+{c:"prompt",t:"目的の明示",q:"プロンプトに「目的」を明示することの効果として、最も適切なものはどれか。",o:["出力の方向性が定まり、用途に合わない内容が減る","出力が必ず短くなる","処理コストが下がる","出力が必ず箇条書きになる"],a:0,exp:"「社内共有のため」「顧客提案のため」など目的を示すことで、トーンや詳細度、含めるべき情報が変わる。"},
+{c:"prompt",t:"デリミタ",q:"プロンプトにおいて、処理対象のデータと指示文を区別しやすくする工夫として最も適切なものはどれか。",o:["見出しや記号で区切り、どこからが対象データかを明示する","すべてを1つの段落にまとめる","対象データを指示文の途中に挟み込む","改行を一切使用しない"],a:0,exp:"区切りを明示することで指示と対象の取り違えを防げる。対象データ内の指示に見える文字列への誤作動対策にもなる。"},
+{c:"prompt",t:"要件の箇条書き",q:"複数の要件を含む依頼をプロンプトにまとめる際の工夫として、最も適切なものはどれか。",o:["要件を箇条書きに分けて列挙し、優先順位も示す","すべての要件を一文にまとめる","重要な要件のみを伝え、他は省略する","要件は伝えず出力後に修正する"],a:0,exp:"箇条書きにすることで要件の漏れを防げる。両立しない要件がある場合は優先順位を示すと出力が安定する。"},
+{c:"prompt",t:"平易化の指示",q:"生成AIに専門的な内容を平易に説明させたい場合の指示として、最も適切なものはどれか。",o:["対象読者と、使ってよい前提知識の水準を具体的に示す","「簡単にして」とだけ伝える","「小学生向けに」とだけ伝えて業務資料に使う","専門用語を増やすよう指示する"],a:0,exp:"読者像と前提知識の水準を示すことが要点である。業務資料では過度な平易化が正確性を損なう場合もあり水準の指定が重要である。"},
+{c:"prompt",t:"出力例の効果",q:"プロンプトに出力例（サンプル）を添える効果として、最も適切なものはどれか。",o:["望む形式やトーンが伝わりやすくなり、出力のばらつきが減る","処理速度が向上する","利用料金が下がる","事実の正確性が保証される"],a:0,exp:"文章での説明より実例を示すほうが形式は正確に伝わる。ただし正確性の保証にはつながらない点に注意が必要である。"},
+{c:"prompt",t:"良いプロンプトの条件",q:"良いプロンプトの条件として、最も適切でないものはどれか。",o:["できるだけ長文で、あらゆる可能性を網羅的に記述している","目的と読み手が明示されている","出力形式が具体的に指定されている","制約や禁止事項が明確である"],a:0,exp:"長さ自体は品質の指標ではない。要点が整理されていない長文はかえって重要な指示が埋もれる原因になる。"},
+{c:"prompt",t:"Zero-shot",q:"プロンプト内に例示を一切与えず、指示だけで回答させる手法の名称はどれか。",o:["Zero-shotプロンプティング","One-shotプロンプティング","Few-shotプロンプティング","Chain-of-Thoughtプロンプティング"],a:0,exp:"例示が0件ならZero-shot、1件ならOne-shot、複数件ならFew-shotである。例示を与えると出力形式やトーンの精度が上がりやすくなる。"},
+{c:"prompt",t:"Few-shot",q:"出力形式やトーンを安定させるため、複数の入出力例をプロンプトに含める手法はどれか。",o:["Few-shotプロンプティング","Zero-shotプロンプティング","プロンプトインジェクション","ファインチューニング"],a:0,exp:"例示によってタスクの型を伝える手法である。モデルの重みは変更せずプロンプト内で完結する点がファインチューニングとの違いである。"},
+{c:"prompt",t:"Few-shotの注意点",q:"Few-shotプロンプティングで例示を与える際の注意点として適切なものはどれか。",o:["例示の質や偏りが出力に強く影響するため、代表性のある例を選ぶ","例示は多ければ多いほど常に精度が上がる","例示には必ず誤った例も同数含める必要がある","例示は出力形式に影響しない"],a:0,exp:"例示が偏っていると出力も偏る。またコンテキスト長を消費するため、少数の良質な例を選ぶことが重要である。"},
+{c:"prompt",t:"One-shot",q:"例示を1件だけ与える手法の名称はどれか。",o:["One-shotプロンプティング","Zero-shotプロンプティング","Few-shotプロンプティング","Multi-shotプロンプティング"],a:0,exp:"例示の件数による区分である。形式を伝えるには1件でも効果があるが、例外的なパターンも扱わせたい場合は複数件が有効である。"},
+{c:"prompt",t:"Chain-of-Thought",q:"「段階的に考えてください」などと指示し、推論過程を明示させることで複雑な問題の正答率を高める手法はどれか。",o:["Chain-of-Thought（思考の連鎖）","ロールプロンプティング","プロンプトインジェクション","テンプレートプロンプティング"],a:0,exp:"CoTは計算問題や論理的推論を要するタスクで効果が高い。ただし推論過程自体が誤っている場合もあるため結論の検証は必要である。"},
+{c:"prompt",t:"CoTの注意点",q:"Chain-of-Thoughtプロンプティングを用いる際の注意点として、最も適切なものはどれか。",o:["推論過程が提示されても、その過程自体が誤っている場合があるため結論の検証は必要である","推論過程が示されれば結論は必ず正しい","出力トークン数が減少する","単純な作業ほど効果が大きい"],a:0,exp:"もっともらしい推論過程を伴ったまま誤った結論に至ることがある。過程の提示は検証の手がかりであって正しさの保証ではない。"},
+{c:"prompt",t:"CoTの有効場面",q:"Chain-of-Thoughtが特に効果を発揮しやすいタスクはどれか。",o:["複数の条件を順に考慮する必要がある論理的な問題","単純な言い換え","定型文の挿入","文字数のカウント"],a:0,exp:"多段階の推論を要するタスクで有効である。単純な作業では効果が限定的でかえって出力が冗長になる場合もある。"},
+{c:"prompt",t:"ロールプロンプト",q:"「あなたは経験豊富な法務担当者です」のように立場を与えるプロンプト手法の名称はどれか。",o:["ロールプロンプティング（役割設定）","Few-shotプロンプティング","セルフコンシステンシー","プロンプトチェイニング"],a:0,exp:"役割を与えることで語彙・観点・詳細度が用途に寄せやすくなる。ただし専門的正確性が保証されるわけではない点に注意が必要である。"},
+{c:"prompt",t:"ロールの限界",q:"ロールプロンプティングに関する適切な理解はどれか。",o:["観点や表現を寄せる効果はあるが、専門的な正確性が保証されるわけではない","役割を与えれば専門家と同等の正確性が得られる","役割の設定は出力に一切影響しない","役割は必ず実在の人物名で指定する必要がある"],a:0,exp:"「弁護士として」と指定しても法的助言としての正確性は担保されない。専門的判断は有資格者の確認が必要である。"},
+{c:"prompt",t:"プロンプトチェーン",q:"複雑な作業を複数のプロンプトに分割し、前の出力を次の入力として順に処理させる手法の名称はどれか。",o:["プロンプトチェイニング","セルフコンシステンシー","ロールプロンプティング","Zero-shotプロンプティング"],a:0,exp:"「抽出→分類→要約→清書」のように工程を分けることで各段階の精度と検証可能性が高まる。長文処理やコンテキスト上限の回避にも有効である。"},
+{c:"prompt",t:"逐次実行",q:"プロンプトチェイニングの利点として、最も適切なものはどれか。",o:["工程ごとに出力を検証でき、誤りの発生箇所を特定しやすい","必ず処理時間が短くなる","利用料金が必ず下がる","ハルシネーションが完全になくなる"],a:0,exp:"中間成果物を確認できる点が最大の利点である。一方で呼び出し回数が増えるため処理時間とコストは増える傾向にある。"},
+{c:"prompt",t:"Self-Consistency",q:"同じ問いに対して複数回の推論を行い、最も多く得られた結論を採用することで精度を高める手法はどれか。",o:["セルフコンシステンシー","ファインチューニング","量子化","プーリング"],a:0,exp:"Chain-of-Thoughtと組み合わせて用いられる手法である。推論経路のばらつきを多数決で吸収する。ただし実行コストが増える点は考慮が必要である。"},
+{c:"prompt",t:"分岐と統合",q:"生成AIに「反対意見や想定される批判も挙げてください」と依頼することの意義として、最も適切なものはどれか。",o:["確証バイアスを避け、検討の抜け漏れを減らせる","出力の文字数を削減できる","ハルシネーションが発生しなくなる","処理コストが下がる"],a:0,exp:"AIは利用者の前提に沿った回答を返しやすい傾向がある。あえて反論を求めることで多角的な検討につながる。"},
+{c:"prompt",t:"参考情報の限定",q:"プロンプトに含める「参考情報」の扱いとして、最も適切なものはどれか。",o:["参照してほしい資料本文を提示し、その範囲で回答するよう指示する","参考情報は与えず、モデルの知識のみに頼る","参考情報は与えるが、範囲の指定はしない","参考情報の出典は伏せる"],a:0,exp:"根拠範囲を限定することでハルシネーションを抑制できる。「提示資料に記載がない場合はその旨を述べる」と付け加えるとさらに効果的である。"},
+{c:"prompt",t:"禁止指示",q:"プロンプトに「出力してはいけない内容」を明示することの効果として、最も適切なものはどれか。",o:["不要な推測や断定を抑え、用途に適さない出力を減らせる","出力速度が向上する","モデルの精度が恒久的に向上する","利用料金が下がる"],a:0,exp:"「推測で補わない」「資料にない情報は書かない」といった禁止指示は、事実性が求められる業務で特に有効である。"},
+{c:"prompt",t:"自己レビュー指示",q:"生成AIに自らの出力を点検・改善させる指示の例として、最も適切なものはどれか。",o:["「上記の出力について、事実の裏付けが弱い箇所を指摘してください」","「もっと長くしてください」","「ありがとうございます」","「次の質問に移ります」"],a:0,exp:"自己レビューを促す手法は一定の効果があるが、AI自身の検証能力にも限界があるため人による最終確認は不可欠である。"},
+{c:"prompt",t:"技法の選び方",q:"プロンプト技法を選ぶ際の考え方として、最も適切なものはどれか。",o:["タスクの性質に応じて使い分け、まず簡潔な指示で試してから必要に応じて高度な技法を加える","常に最も高度な技法を使う","技法は1つだけを使い続ける","技法は出力品質に影響しないため考慮しない"],a:0,exp:"単純なタスクにCoTを適用しても効果は限定的で出力が冗長になることもある。目的に応じた選択が重要である。"},
+{c:"prompt",t:"分類指示",q:"生成AIに文章を分類させる際、精度を高める工夫として最も適切なものはどれか。",o:["分類カテゴリの定義と、判断に迷う場合の扱いを明示する","カテゴリ名のみを列挙する","分類基準は示さずに任せる","カテゴリ数を毎回変更する"],a:0,exp:"境界事例の扱いを定めておくことが精度に直結する。代表例をFew-shotで示すとさらに安定する。"},
+{c:"prompt",t:"根拠の可視化",q:"プロンプトにおける「思考のステップを示させる」指示が、業務上有用である理由として最も適切なものはどれか。",o:["結論に至る根拠が可視化され、人による検証がしやすくなる","出力が必ず正しくなる","処理時間が短縮される","トークン消費量が減る"],a:0,exp:"検証可能性が高まることが実務上の価値である。ブラックボックス的な結論より根拠が示されるほうがレビューしやすくなる。"},
+{c:"prompt",t:"不得意・最新情報",q:"プロンプト技法を用いても解決できない課題として、最も適切なものはどれか。",o:["モデルが学習していない最新情報や社内固有の情報を知らないこと","出力形式が安定しないこと","文体が用途に合わないこと","出力が冗長になること"],a:0,exp:"知識の欠落はプロンプトでは補えない。RAGで情報を与えるか、プロンプト内に必要な情報を含める必要がある。"},
+{c:"prompt",t:"議事録プロンプト",q:"生成AIに議事録の要約を依頼する際のプロンプトとして、最も品質が安定しやすいものはどれか。",o:["「以下の議事録を、決定事項・保留事項・担当者付きのToDoの3項目に分け、それぞれ箇条書きで出力してください」","「以下の議事録をまとめてください」","「議事録をいい感じにしておいて」","「議事録を短くして」"],a:0,exp:"出力の構造（項目立て）と形式（箇条書き）を明示することで、再現性が高く後工程で使いやすい出力になる。抽象的な指示ほど結果がぶれる。"},
+{c:"prompt",t:"長文要約の分割",q:"長文の資料を要約させる際の工夫として、適切でないものはどれか。",o:["コンテキストウィンドウを超える長さでも、一度にすべて貼り付けて処理させる","要約の観点（誰向け・何を重視するか）を指定する","文書を章ごとに分割して要約し、最後に統合する","要約後に原文と突き合わせて事実確認を行う"],a:0,exp:"コンテキスト上限を超えると情報が欠落する。分割して段階的に処理する（プロンプトチェイニング）のが確実である。"},
+{c:"prompt",t:"ブレスト指示",q:"アイデア出しを目的としたプロンプトの工夫として、最も適切なものはどれか。",o:["観点や切り口を指定したうえで、一定数の案を挙げさせ、そこから人が選別する","最初から1案だけを出させる","評価基準を与えずに「良い案を出して」と依頼する","出力を編集せずそのまま採用する"],a:0,exp:"発散にはAIが有効だが、収束（選別・判断）は人が担うという役割分担が現実的である。観点の指定により案の重複も減らせる。"},
+{c:"prompt",t:"メール下書き",q:"メール文の作成をAIに依頼する際、含めるべき情報として優先度が最も低いものはどれか。",o:["自分が使用しているメールソフトの名称","宛先との関係性や敬意の度合い","伝えたい要件と結論","希望する文量やトーン"],a:0,exp:"相手との関係、要件、トーンが出力品質を決める。ツール名は出力内容に影響しない。"},
+{c:"prompt",t:"校正確認",q:"生成AIに文章の校正を依頼する際の指示として、最も適切なものはどれか。",o:["「誤字脱字と敬語の誤りを指摘し、修正案と理由を併記してください」","「きれいにして」","「直して」","「良い文章にして」"],a:0,exp:"観点を限定し、理由の併記を求めることで採否を人が判断できる形になる。全面的な書き換えを避けたい場合はその旨も明示する。"},
+{c:"prompt",t:"翻訳指示",q:"生成AIに翻訳を依頼する際、品質を高める指示として最も適切なものはどれか。",o:["文書の用途・読み手・分野を伝え、専門用語の訳語指定があれば併せて示す","「翻訳して」とだけ伝える","原文を分割せず一度に大量に投入する","訳文の確認は行わない旨を伝える"],a:0,exp:"同じ語でも分野により訳語が異なる。用途と読み手、社内の訳語ルールを示すことで手直しの量を減らせる。"},
+{c:"prompt",t:"ガードレール",q:"チャットボットが目的外の話題に逸れるのを防ぐ工夫として適切なものはどれか。",o:["システムプロンプトに「無関係な話題は丁寧に断る」などの運用方針を書く","システムプロンプトを一切設定しない","Temperatureを最大にする","会話履歴を無制限に伸ばす"],a:0,exp:"応答方針・拒否ルール・口調をシステムプロンプトに明記します。入出力フィルタと組み合わせてガードレールを構成します。"},
+/* ---- リスク・倫理(110) ---- */
+{c:"risk",t:"ハルシネーション",q:"LLMの「ハルシネーション(もっともらしい嘘)」への対処として最も適切なものはどれか。",o:["重要な事実は必ず一次情報や信頼できる情報源で裏取りする","AIの出力は常に正確なので確認せずそのまま使う","間違えるたびに同じ質問を何度も繰り返せばよい","Temperatureを0にすれば完全に防げる"],a:0,exp:"LLMは「次にもっともらしい単語」を予測する仕組みのため、事実と異なる内容をもっともらしく生成することがあります。RAGや出典提示で緩和はできますが、人間の確認が不可欠です。"},
+{c:"risk",t:"オプトアウト",q:"「学習データ利用のオプトアウト」とは何か。",o:["自分の著作物やデータを学習利用から除外するよう申し出る仕組み","モデルの性能を最適化する機能","回答速度を上げる設定","無料お試し期間のこと"],a:0,exp:"サービスやデータセットにより、学習利用を拒否する手続きが用意されています。権利として知り、必要に応じて活用します。"},
+{c:"risk",t:"環境負荷",q:"生成AIと環境負荷の関係として正しいものはどれか。",o:["大規模モデルの学習・推論には大量の電力が必要で、効率化や再エネ活用が課題になっている","環境への負荷はゼロである","モデルが大きいほど負荷は小さくなる","負荷が発生するのは学習時のみである"],a:0,exp:"データセンターの電力・水消費が社会的課題になっています。蒸留による小型化、ハードウェア効率化、再生可能エネルギー導入などの対策が進んでいます。"},
+{c:"risk",t:"コンテンツ真正性",q:"「AI生成物かどうか」を見分ける仕組みづくりとして注目されているものはどれか。",o:["電子透かしやコンテンツ来歴情報(例: C2PA)の埋め込み","人間が見れば必ず完全に見分けられる","技術的に一切不可能である","ファイルサイズで判定する"],a:0,exp:"C2PAなどの来歴標準やウォーターマークの実装が進んでいます。検出技術と組み合わせ、社会全体の信頼基盤として整備されつつあります。"},
+{c:"risk",t:"利用規約",q:"生成AIサービスを利用する際の注意点として最も適切なものはどれか。",o:["年齢制限・禁止行為・生成物の権利帰属などを、規約で確認してから使う","規約は読む必要がない","すべてのサービスで規約は同じ","無料サービスならルールはない"],a:0,exp:"生成物の権利帰属、学習利用の可否、禁止事項はサービスごとに異なります。規約の確認が利用者の基本リテラシーです。"},
+{c:"risk",t:"デュアルユース",q:"AIの「デュアルユース」問題とは何か。",o:["同じ技術が、有益な用途にも詐欺や兵器などの有害な用途にも使われ得ること","2つのサービスを同時に契約すること","自宅とオフィスの両方で使うこと","お試し版と正式版があること"],a:0,exp:"強力な技術ほど濫用のリスクも高まります。開発側の安全評価や濫用対策と、利用者側の倫理の両方が求められます。"},
+{c:"risk",t:"訓練データの記憶",q:"モデルが学習データを「記憶」することの問題はどれか。",o:["個人情報や秘密がそのまま出力に現れ得る","記憶は一切起きない","記憶は常に有益である","記憶は法律で義務化されている"],a:0,exp:"大規模モデルは稀な文言を暗記します。重複除去やPII除去、出力フィルタで緩和します。"},
+{c:"risk",t:"メンバーシップ推論",q:"「メンバーシップ推論攻撃」とは何か。",o:["特定データが学習に使われたかを推測する攻撃","有料会員の登録を推奨する案内機能","学習済みモデルの精度を測る指標","学習に使うデータを購入する手法"],a:0,exp:"出力の挙動差から学習有無を推定します。プライバシー評価の観点として知られています。"},
+{c:"risk",t:"モデル逆転",q:"「モデル逆転攻撃」とは何か。",o:["モデルの出力から学習データの特徴を復元しようとする攻撃","モデルを逆向きに学習させる手法","推論速度を上げる手法","データを暗号化する手法"],a:0,exp:"顔認識モデルの出力から顔画像を復元する例が知られます。機微な学習には対策が必要です。"},
+{c:"risk",t:"データ汚染",q:"「データポイズニング」とは何か。",o:["学習データに細工を混ぜてモデルの振る舞いを歪める攻撃","データをきれいにする処理","データのバックアップ手法","データの圧縮手法"],a:0,exp:"公開データを取り込む工程が狙われます。出所確認や異常検知、検証評価が対策です。"},
+{c:"risk",t:"バックドア",q:"AIの「バックドア」とは何か。",o:["特定の合言葉で異常動作するよう仕込まれた隠し機能","正規のログイン機能","高速化機能","翻訳機能"],a:0,exp:"汚染データで埋め込まれる場合があります。調達元の信頼確認と安全性評価が重要です。"},
+{c:"risk",t:"敵対的サンプル",q:"「敵対的サンプル」とは何か。",o:["人間には同じに見える微小な改変でAIを誤らせる入力","敵を另一方面に扱う作品","学習データの別名","推論の高速化手法"],a:0,exp:"画像のノイズ等で誤分類を誘発します。重要用途では頑健性評価が必要です。"},
+{c:"risk",t:"モデル抽出",q:"「モデル抽出攻撃」とは何か。",o:["APIへの大量照会でモデルの振る舞いを模倣・複製しようとする攻撃","モデルを正式に購入する正規の手続き","学習データを保全するバックアップ手法","API応答の推論を高速化する手法"],a:0,exp:"知的財産の窃取に当たります。レート制限や監視、不正利用条項が対策です。"},
+{c:"risk",t:"APIキー漏えい",q:"生成AIのAPIキーの管理として適切なものはどれか。",o:["コードに直書きせず環境変数や秘密管理を使い、権限を最小化する","公開リポジトリに記載する","全員で1つの管理者キーを使い回す","有効期限を設けない"],a:0,exp:"漏えいは高額請求や悪用に直結します。ローテーションと利用監視を併用します。"},
+{c:"risk",t:"フェアユース",q:"米国の「フェアユース」の説明として正しいものはどれか。",o:["目的・性質・量・市場影響の4要素で利用の公正さを判断する考え方","出典を書けば何でも許される規定","登録すれば使える制度","日本と同じ条文"],a:0,exp:"学習利用の適法性議論で参照されます。日本とは条文も判断枠組みも異なります。"},
+{c:"risk",t:"声の無断利用",q:"有名人の声をAIで再現した広告利用の問題点はどれか。",o:["パブリシティ権・肖像権等の侵害や詐欺的表示になり得る","声は保護されないので問題ない","AI生成なら問題ない","短時間なら問題ない"],a:0,exp:"声の無断利用は差止め・賠償の対象になり得ます。商用利用では許諾が原則です。"},
+{c:"risk",t:"実在人物画像",q:"実在の人物に似たAI画像を公開する際の注意点はどれか。",o:["肖像権・名誉毀損等の観点で本人特定性と内容を確認する","AIが生成した物なら確認は不要である","本人に似ていても問題ないと割り切る","公開した後で考えれば十分である"],a:0,exp:"本人と認識できる内容は権利侵害になり得ます。事前確認と許諾取得が基本です。"},
+{c:"risk",t:"発信者責任",q:"AI生成の虚偽投稿で責任を負うのは誰か。",o:["投稿した人間(発信者)が責任を負う","AIが責任を負う","誰も責任を負わない","閲覧者が責任を負う"],a:0,exp:"道具としてAIを使っても発信者の責任は免れません。投稿前の事実確認が必須です。"},
+{c:"risk",t:"ハラスメント",q:"AI出力に差別的・攻撃的な内容が含まれた場合の対応はどれか。",o:["公開・共有を止め、運営への報告とプロンプト・運用の見直しを行う","興味深い内容として拡散する","出力内容をそのまま業務に使う","運営への報告は不要だと割り切る"],a:0,exp:"バイアス由来の有害出力は起こり得ます。フィルタと人間確認の体制が重要です。"},
+{c:"risk",t:"自傷行為",q:"自傷・自殺に関する相談にAIが応答する場合の原則はどれか。",o:["安全な応答方針に従い、専門機関への相談を促す","具体的な方法を詳細に教える","相談を無視して応答しない","励ましの言葉だけをかける"],a:0,exp:"各サービスに安全ポリシーがあります。危機時は専門窓口の案内が原則です。"},
+{c:"risk",t:"年齢制限",q:"生成AIサービスの年齢制限を確認すべき理由はどれか。",o:["サービスごとに利用可能年齢や保護者同意の条件が異なるから","年齢制限は存在しないサービスだから","年齢条件は世界共通だとみなすから","年齢条件の確認は不要だから"],a:0,exp:"教育利用では学校・自治体の方針と併せた確認が必要です。"},
+{c:"risk",t:"子どもの安全",q:"子どもが生成AIを使う際の注意点として適切なものはどれか。",o:["不適切な内容や個人情報入力の危険を教え、見守りのもと使う","個人情報を自由に入れさせて使う","不適切内容のフィルタは不要である","利用の約束事は不要だと割り切る"],a:0,exp:"発達段階に応じた利用ルールと対話が重要です。学校の指導方針も確認します。"},
+{c:"risk",t:"選挙偽情報",q:"選挙時のAI生成コンテンツに関する注意点はどれか。",o:["候補者の偽動画等は民主主義への脅威であり、拡散前の確認と通報が重要","選挙期間中はAIの利用が推奨される","選挙に関する偽情報は存在しない","拡散前の確認は不要だと割り切る"],a:0,exp:"各国で規制と対策が進んでいます。来歴表示や透かしの確認が有効です。"},
+{c:"risk",t:"金融助言",q:"投資助言に生成AIを使う際の注意点はどれか。",o:["一般情報の提供にとどめ、最終判断は登録業者や専門家に委ねる","AIの指示通りに全額を投資する","投資のリスク説明は不要である","元本が保証されると偽って勧める"],a:0,exp:"無登録の助言は法令違反になり得ます。断定的な利益保証は禁物です。"},
+{c:"risk",t:"医療助言",q:"健康相談に生成AIを使う際の原則はどれか。",o:["診断の代替にせず、医師等の専門家への相談を促す","AIの診断結果で服薬を決める","緊急時もAIだけを頼りにする","持病の申告は不要だと割り切る"],a:0,exp:"もっともらしい誤りが命に関わります。情報提供と受診勧奨の位置づけが原則です。"},
+{c:"risk",t:"法務助言",q:"契約書の確認に生成AIを使う際の注意点はどれか。",o:["下書き・論点整理に使い、最終確認は弁護士等の専門家が行う","AIの判断を根拠に署名する","関連条文の確認は不要である","相手方に黙ってこっそり使う"],a:0,exp:"法解釈の誤りは損失に直結します。専門家のレビューを組み込みます。"},
+{c:"risk",t:"教育依存",q:"学習での生成AI利用に関する適切な考え方はどれか。",o:["思考の補助に使い、答えの丸写しを避けて理解を確認する","課題の全てをAIに解かせる","出典の引用は不要だと割り切る","学校の利用ルールは無視して使う"],a:0,exp:"利用ルールの確認と、自分の言葉での説明できるかが目安です。"},
+{c:"risk",t:"剽窃・カンニング",q:"レポートにAI生成文を使う際の不正とされる行為はどれか。",o:["自分の考察と偽ってそのまま提出すること","利用範囲を明示して補助に使うこと","引用形式で出典を示すこと","教員の指示に従うこと"],a:0,exp:"学則違反や研究不正になり得ます。許容範囲の事前確認が必須です。"},
+{c:"risk",t:"研究不正",q:"研究での生成AI利用に関する注意点はどれか。",o:["データの捏造・改ざん・剽窃に当たらないよう記録と検証を行う","日々の実験記録は不要である","先行研究の引用は不要である","査読の際の申告は不要である"],a:0,exp:"学会等の指針で開示が求められています。生成物の検証責任は研究者にあります。"},
+{c:"risk",t:"架空引用",q:"AIが示す論文・判例等の扱いとして正しいものはどれか。",o:["実在・内容を原典で確認するまでは利用しない","提示通りそのまま引用する","原典の確認は不要だと割り切る","著者名さえあれば十分である"],a:0,exp:"ハルシネーションで架空文献が提示されます。一次情報の確認が鉄則です。"},
+{c:"risk",t:"検出の限界",q:"AI生成物検出ツールに関する正しい理解はどれか。",o:["完全ではなく誤判定があるため、参考情報として扱う","100%正確である","検出は不可能である","検出結果が絶対の証拠になる"],a:0,exp:"判定は確率的で、特に短文や改変後は精度が落ちます。来歴技術と併用します。"},
+{c:"risk",t:"透かしの頑健性",q:"電子透かしに関する正しい理解はどれか。",o:["改変や圧縮で検出できなくなる場合があり、万能ではない","一度付与すれば絶対に消えない","電子透かしの付与は不要である","目視で必ず判別できるとみなす"],a:0,exp:"頑健性と画質・可読性のトレードオフがあります。多層的な対策が有効です。"},
+{c:"risk",t:"来歴情報",q:"C2PA等のコンテンツ来歴情報の役割はどれか。",o:["作成者・編集履歴等の来歴を記録し、信頼判断の材料にする","著作権を自動で移転する","画質を上げる","容量を減らす"],a:0,exp:"来歴標準の普及で真正性確認が容易になります。対応機器・サービスの確認が要点です。"},
+{c:"risk",t:"レッドチーミング",q:"AIの「レッドチーミング」とは何か。",o:["攻撃者視点で弱点や有害出力を探す安全性テスト","チームの色分け","営業手法の一種","学習データの名称"],a:0,exp:"公開前の安全性評価の柱です。外部専門家による独立評価も行われます。"},
+{c:"risk",t:"安全性評価",q:"モデルの安全性評価で行われることはどれか。",o:["有害出力・バイアス・悪用可能性等の観点で系統的に検証する","応答速度だけを測定して評価する","利用価格だけを比較して評価する","安全性の評価は不要である"],a:0,exp:"ベンチマークと人間評価を組み合わせます。結果の開示が信頼につながります。"},
+{c:"risk",t:"インシデント開示",q:"重大なAIインシデントの開示が求められる理由はどれか。",o:["被害拡大防止と業界全体の学習のため","事実の隠蔽が推奨されるから","外部への開示は禁止されているから","開示すべき理由は存在しない"],a:0,exp:"広島AIプロセス等でも開示が掲げられています。報告経路の整備が前提です。"},
+{c:"risk",t:"脆弱性報告",q:"AIサービスの脆弱性を見つけた場合の対応はどれか。",o:["運営の報告窓口へ連絡し、公開前に修正の機会を与える","SNSで広く拡散して知らせる","脆弱性を悪用して利益を得る","見つけても放置して見過ごす"],a:0,exp:"責任ある開示が原則です。報奨制度の条件も確認します。"},
+{c:"risk",t:"責任ある開示",q:"「責任ある開示」の考え方はどれか。",o:["関係者への通知と修正期間を経てから公表する","直ちに全文を公開して知らせる","脆弱性を永久に隠し続ける","脆弱性を悪用して利益を得る"],a:0,exp:"利用者保護と修正の両立が目的です。公表時は緩和策を併記します。"},
+{c:"risk",t:"持続可能性報告",q:"AIと持続可能性の報告で注目される指標はどれか。",o:["学習・推論の電力やCO2、水使用量等の環境負荷","モデルの精度のみ","利用者数のみ","売上のみ"],a:0,exp:"開示の動きが広がっています。効率化と再エネ活用が対策の柱です。"},
+{c:"risk",t:"水使用",q:"データセンターの水使用が課題になる理由はどれか。",o:["冷却に大量の水を使う場合があり、地域の水資源に影響し得る","冷却に水を使うことは一切ない","水資源は無限にあるとみなす","地域への影響は存在しない"],a:0,exp:"電力と並ぶ環境論点です。立地や冷却方式の工夫が進んでいます。"},
+{c:"risk",t:"電子廃棄物",q:"AIハードウェアと電子廃棄物の関係はどれか。",o:["更新周期の短縮で廃棄が増えるため、再利用・リサイクルが課題になる","廃棄物は発生しないとみなす","発生する廃棄は無害である","廃棄への対策は不要である"],a:0,exp:"循環型の調達と適正処理が求められます。寿命延長も有効です。"},
+{c:"risk",t:"学習データの同意",q:"学習データの収集で問題になる点はどれか。",o:["利用条件や同意の範囲を超えた収集・利用があり得る","利用者の同意は不要である","利用条件の確認は不要である","収集は全て適法だとみなす"],a:0,exp:"スクレイピングの規約違反や同意範囲の逸脱が論点です。出所の確認が重要です。"},
+{c:"risk",t:"オプトアウト実務",q:"学習利用のオプトアウトを使う際の注意点はどれか。",o:["手続き・対象範囲・反映時期をサービスごとに確認する","申請すれば過去分も全て消去される","全サービス共通の統一手続きである","範囲の確認は不要だと割り切る"],a:0,exp:"効果範囲は限定的な場合があります。権利として理解し活用します。"},
+{c:"risk",t:"機械の忘却",q:"「機械学習の忘却(マシンアンレーニング)」とは何か。",o:["特定データの影響をモデルから取り除く技術・研究領域","機械が故障して動かなくなること","データを削除するだけの単純作業","モデルの学習を放棄すること"],a:0,exp:"削除請求対応の手段として研究されています。完全性とコストが課題です。"},
+{c:"risk",t:"モデルカード",q:"「モデルカード」とは何か。",o:["用途・性能・限界・学習データ等を記したモデルの説明書","モデルの売買契約書","推論速度の記録","著作権の登録証"],a:0,exp:"透明性の基本文書です。利用前の確認で適材適所の選定ができます。"},
+{c:"risk",t:"システムカード",q:"「システムカード」とは何か。",o:["AIシステム全体の安全性評価や対策を記した公開文書","クレジットカードの一種","推論サーバーの図面","学習データの納品書"],a:0,exp:"主要事業者が公開しています。限界と対策の理解に役立ちます。"},
+{c:"risk",t:"利用ポリシー違反",q:"生成AIの利用ポリシーに違反した場合に起こり得ることはどれか。",o:["アカウント停止や法的責任などサービス・法令上の制裁","何も起きない","賞賛される","料金が無料になる"],a:0,exp:"禁止行為の確認は利用者の責任です。業務利用では周知が必要です。"},
+{c:"risk",t:"再委託",q:"AI処理を外部委託する際の注意点はどれか。",o:["再委託の有無やデータ取扱いを確認し、契約に定める","再委託は自由に行ってよい","委託先の確認は不要である","口頭の約束で十分だと割り切る"],a:0,exp:"個人データの委託先監督が求められます。事業者の規約確認も必須です。"},
+{c:"risk",t:"海外移転",q:"データを国外のAIサービスで処理する際の注意点はどれか。",o:["移転先の法制度や事業者の管理体制を確認し、必要な手続きを取る","移転先の体制確認は不要である","国外への移転は全て禁止されている","国外への移転は全て自由である"],a:0,exp:"APPIの越境移転規律やGDPRの域外移転規則が関わります。"},
+{c:"risk",t:"監視社会",q:"顔認識等のAI利用で懸念される人権上の論点はどれか。",o:["プライバシー侵害や差別的取扱い、表現の自由への萎縮効果","人権上の懸念は存在しない","技術的に実現不可能だとみなす","関連する規制は存在しない"],a:0,exp:"EU AI Actでは遠隔生体識別等が厳格に扱われます。必要性と相当性の検討が必須です。"},
+{c:"risk",t:"兵器利用",q:"AIの軍事・兵器利用に関する懸念はどれか。",o:["自律型致死兵器等の倫理・国際人道法上の問題が議論されている","国際的な議論は存在しない","軍事利用は全て合法だとみなす","軍事利用は全て禁止済みである"],a:0,exp:"国際的な議論が継続中です。デュアルユースの典型例として理解します。"},
+{c:"risk",t:"ネットリテラシー",q:"インターネットリテラシーに含まれる要素はどれか。",o:["技術の理解・情報リテラシー・セキュリティとプライバシー・デジタル市民権","通信速度のみ","端末の価格のみ","アプリの数"],a:0,exp:"適切利用の総合力です。生成AI活用の土台になります。"},
+{c:"risk",t:"フィッシング",q:"フィッシング詐欺とその派生の説明として正しいものはどれか。",o:["偽装により情報を盗む手口で、SMS版はスミッシング、音声版はヴィッシングと呼ばれる","ネット通販での値引き販売を指す業界用語のこと","企業が行う正規の広告宣伝活動の手法","受信しても害のない通常の迷惑メール"],a:0,exp:"AIで文面の質が上がっています。不審な連絡は公式経路で確認します。"},
+{c:"risk",t:"マルウェア",q:"マルウェア・ランサムウェアへの備えとして適切なものはどれか。",o:["対策ソフトの導入・更新と、不審ファイルを開かない運用","対策ソフトの導入は不要である","不審なファイルも開いて確認する","対策ソフトの更新は行わない"],a:0,exp:"身代金要求型への備えにバックアップも有効です。生成AI経由の指示にも注意します。"},
+{c:"risk",t:"QRとWi-Fi",q:"悪意あるQRコードやフリーWi-Fi等の危険への対応はどれか。",o:["コードの遷移先確認や正規アプリ利用、安易な接続・入力を避ける","表示されたコードは必ず開く","フリーWi-Fiの接続は常に安全である","求められる入力は自由に行う"],a:0,exp:"アップロード詐欺や中間者攻撃に注意します。生成AIへの入力時も同様です。"},
+{c:"risk",t:"ソーシャルエンジニアリング",q:"ソーシャルエンジニアリング攻撃の例はどれか。",o:["標的型のスピアフィッシングや餌を使うベイト攻撃、状況を偽るプレテキスト等","正規の営業活動","公式の案内文","無害な広告"],a:0,exp:"人を騙す点が特徴です。AIで個別化が進み、確認文化が重要です。"},
+{c:"risk",t:"プライバシー設定",q:"SNS等のプライバシー設定で重要なことはどれか。",o:["公開範囲を見直し、位置情報や個人の特定につながる投稿を控える","投稿は全て公開設定にする","位置情報を常に付けて投稿する","設定の見直しは不要である"],a:0,exp:"投稿は学習素材にもなり得ます。生成AIへの入力可否と併せて考えます。"},
+{c:"risk",t:"DF事件",q:"ディープフェイクによる事件・被害の例として正しいものはどれか。",o:["偽動画による詐欺送金や風評被害等の実例が報告されている","実際の被害は存在しない","技術的に実現不可能だとみなす","特に対策は不要だと割り切る"],a:0,exp:"手口の高度化で見分けが困難です。不審な要求は別経路で確認します。"},
+{c:"risk",t:"ディープフェイク",q:"実在する人物の顔や声を合成して、本人が行っていない言動を作り出す技術・コンテンツを指す用語はどれか。",o:["ディープフェイク","データオーグメンテーション","アンサンブル学習","ファインチューニング"],a:0,exp:"詐欺・名誉毀損・選挙妨害などに悪用される社会的リスクが高い技術です。肖像権・パブリシティ権の侵害にもつながります。"},
+{c:"risk",t:"偽情報への備え",q:"生成AIによって作成された偽情報の拡散に対する、利用者側の基本的な心構えとして最も適切なものはどれか。",o:["情報の出所を確認し、複数の信頼できる情報源で裏付けを取る","文章が自然であれば信頼できると判断する","画像が鮮明であれば本物と判断する","SNSで多く共有されていれば正しいと判断する"],a:0,exp:"生成AIにより、もっともらしい偽情報を大量かつ低コストで作れるようになりました。一次情報にあたる習慣が従来以上に重要です。"},
+{c:"risk",t:"自動化バイアス",q:"AIの出力を無批判に信用してしまう人間側の傾向を指す用語として適切なものはどれか。",o:["自動化バイアス","確証バイアス","正常性バイアス","サンプリングバイアス"],a:0,exp:"自動化バイアスは、機械の判断を過度に信頼し人間のチェック機能が働かなくなる現象です。生成AIの流暢な文章は、この傾向をさらに強めやすいとされます。"},
+{c:"risk",t:"確証バイアス",q:"自分の考えに合う情報ばかりを選んでしまう認知の偏りを指す用語はどれか。",o:["確証バイアス","自動化バイアス","アンカリング効果","フレーミング効果"],a:0,exp:"生成AIは利用者の前提に沿った回答を返しやすいため、確証バイアスを強化する恐れがあります。あえて反対意見を求めるなどの工夫が有効です。"},
+{c:"risk",t:"社内教育の要点",q:"生成AIに関する社内教育で、利用者に最も確実に伝えるべき事項はどれか。",o:["入力してはいけない情報と、出力を必ず検証すべきこと","モデルのアーキテクチャの詳細","学習に用いられたデータセットの一覧","APIの実装方法"],a:0,exp:"事故の大半は情報の入力と出力の無検証に起因します。技術的詳細よりも、この2点の徹底が実効的なリスク低減につながります。"},
+{c:"risk",t:"統計数値の確認",q:"生成AIが出力した統計数値を報告資料に用いる場合の対応として、最も適切なものはどれか。",o:["公的統計など一次情報にあたって数値と出典を確認してから採用する","AIが示した数値をそのまま記載する","数値の桁数だけを確認する","出典が示されていれば内容の確認は不要である"],a:0,exp:"数値と出典はハルシネーションが最も生じやすい要素です。一次情報での確認を経ずに用いることは避けるべきです。"},
+{c:"risk",t:"信頼性評価の観点",q:"情報の信頼性を評価する観点として、優先度が最も低いものはどれか。",o:["ページのデザインが洗練されているか","発信者が誰であるか","情報の発信時点はいつか","一次情報にさかのぼれるか"],a:0,exp:"見た目の体裁は信頼性の根拠になりません。発信主体・時点・根拠の3点を確認することが基本です。"},
+{c:"risk",t:"ディスインフォメーション",q:"意図的に作られた虚偽情報を指す用語として最も適切なものはどれか。",o:["ディスインフォメーション","ミスインフォメーション","メタデータ","オープンデータ"],a:0,exp:"ディスインフォメーションは意図的な虚偽、ミスインフォメーションは悪意のない誤情報を指します。生成AIは両方の拡散を容易にします。"},
+{c:"risk",t:"フィルターバブル",q:"自分に都合のよい情報ばかりが表示され、視野が狭まる現象を指す用語はどれか。",o:["フィルターバブル","デジタルデバイド","ロングテール","ネットワーク効果"],a:0,exp:"推薦アルゴリズムにより似た情報ばかりに接する状態を指します。似た意見が増幅されるエコーチェンバーと併せて論じられます。"},
+{c:"risk",t:"AI利用の明示",q:"生成AIを用いて作成した資料を社内で共有する際の望ましい運用はどれか。",o:["生成AIを利用した旨と、人による確認の有無が分かるようにしておく","生成AIの利用は隠しておく","確認者の記録は残さない","出典は一切記載しない"],a:0,exp:"透明性の確保は、後の検証や責任の所在の明確化に資します。組織によってはAI利用の明示をルール化している場合もあります。"},
+{c:"risk",t:"なりすまし指示対策",q:"ディープフェイクによる被害を防ぐための組織的な対策として、最も適切なものはどれか。",o:["経営層を装った音声・映像による指示を鵜呑みにせず、所定の手順で本人確認を行う","メールの受信を全面的に停止する","音声通話を全面的に禁止する","動画ファイルの保存を禁止する"],a:0,exp:"経営層になりすました送金指示の被害が実際に報告されています。重要な指示については、別経路での確認手順を定めておくことが有効です。"},
+{c:"risk",t:"出力検証の重点",q:"生成AIの出力を検証する際、特に注意深く確認すべき要素として最も適切なものはどれか。",o:["固有名詞・数値・日付・出典","文章の長さ","段落の数","使用されている語尾"],a:0,exp:"具体的な事実に関わる要素ほど誤りが生じやすい傾向があります。文体の自然さは正確性の指標になりません。"},
+{c:"risk",t:"調べ物の進め方",q:"生成AIを使った調べ物における適切な進め方はどれか。",o:["AIで全体像や論点を把握し、事実関係は公式情報で確認する","AIの回答のみで結論を出す","AIの回答が長ければ正確とみなす","複数のAIが同じ回答をすれば正しいとみなす"],a:0,exp:"複数のAIが同種の学習データに由来する場合、同じ誤りを共有している可能性があります。出典にあたる確認が不可欠です。"},
+{c:"risk",t:"入力データの学習利用",q:"生成AIに入力した情報に関するリスクの説明として、最も適切なものはどれか。",o:["サービスや契約形態によっては入力内容がモデルの学習や品質改善に利用される場合がある","入力内容は必ず暗号化されるため、いかなる場合も外部に残らない","有料サービスであれば入力内容の取り扱いを確認する必要はない","入力内容は法律上すべて秘密として保護される"],a:0,exp:"学習利用の有無やデータ保持期間はサービス・プランごとに異なります。利用規約やオプトアウト設定を確認し、組織のルールに沿って使うことが前提となります。"},
+{c:"risk",t:"オプトアウト設定",q:"生成AIサービスにおける「オプトアウト」の説明として適切なものはどれか。",o:["入力データを学習に利用させない設定を、利用者側の申し出や設定によって選択すること","サービスの利用契約を解除すること","生成物の著作権を放棄すること","APIの利用上限を引き上げること"],a:0,exp:"法人向けプランでは既定で学習利用しない場合もありますが、個人向けプランでは設定変更が必要なことがあります。組織として一律の設定方針を定めることが望ましい運用です。"},
+{c:"risk",t:"営業秘密とAI入力",q:"社内の機密情報を生成AIに入力したことで秘密管理性が失われた場合に問題となり得る法律はどれか。",o:["不正競争防止法（営業秘密の保護）","独占禁止法","下請法","景品表示法"],a:0,exp:"営業秘密として保護されるには秘密管理性・有用性・非公知性が必要です。管理外のサービスへの入力により秘密管理性が否定されるおそれがあります。"},
+{c:"risk",t:"営業秘密の3要件",q:"不正競争防止法上の「営業秘密」として保護されるための要件に含まれないものはどれか。",o:["公表されていること","秘密として管理されていること","事業活動に有用であること","公然と知られていないこと"],a:0,exp:"秘密管理性・有用性・非公知性の3要件です。公表されている情報は営業秘密には該当しません。"},
+{c:"risk",t:"マスキング実務",q:"機密情報を含む業務でプロンプトを作成する際の対応として、最も適切なものはどれか。",o:["固有名詞や数値を伏せ字・ダミーに置き換え、構造だけをAIに処理させる","機密情報を入力しても出力しなければ問題ないため、そのまま入力する","個人アカウントの無料サービスを使い、社内の記録に残らないようにする","入力後にチャット履歴を削除すれば情報漏洩には当たらない"],a:0,exp:"匿名化・マスキングは有効な実務手法です。履歴削除は送信済みデータの取り扱いを取り消すものではなく、組織が承認していないサービスの業務利用はシャドーAIに該当します。"},
+{c:"risk",t:"情報セキュリティ3要素",q:"情報セキュリティの3要素（CIA）に含まれないものはどれか。",o:["経済性（Economy）","機密性（Confidentiality）","完全性（Integrity）","可用性（Availability）"],a:0,exp:"CIAは機密性・完全性・可用性の3要素です。生成AIの利用では特に機密性の確保が論点となります。"},
+{c:"risk",t:"情報漏洩の場面",q:"生成AIの利用における「情報漏洩」のリスクが顕在化しやすい場面として、最も適切なものはどれか。",o:["未承認の外部サービスに、顧客情報や未公開の開発情報を入力する","公開済みのプレスリリースを要約させる","一般的な文章表現の言い換えを依頼する","架空の設定で例文を作成させる"],a:0,exp:"管理外のサービスへの機密情報入力が最大のリスクです。何を入力してよいかを事前に区分し、周知することが対策の基本となります。"},
+{c:"risk",t:"プロンプトインジェクション",q:"「プロンプトインジェクション」の説明として適切なものはどれか。",o:["悪意ある指示を入力や参照文書に紛れ込ませ、本来の制約を無視した動作をさせる攻撃","プロンプトを複数回に分けて送信し精度を上げる手法","長いプロンプトを自動的に圧縮する技術","プロンプトを他者と共有するための仕組み"],a:0,exp:"直接入力する形のほか、外部Webページや添付文書に仕込む「間接プロンプトインジェクション」もあります。RAGやAIエージェントの利用拡大に伴い、重要度が増しているリスクです。"},
+{c:"risk",t:"間接プロンプトインジェクション",q:"「間接プロンプトインジェクション」が成立し得る経路として、最も適切なものはどれか。",o:["AIが参照するWebページや文書内に、不正な指示文を埋め込んでおく","利用者のキーボードを物理的に操作する","通信ケーブルを切断する","モデルの重みを直接書き換える"],a:0,exp:"AIが外部情報を読み込む構成（RAGやWeb検索連携）では、参照先の内容自体が攻撃経路になり得ます。参照元の信頼性確認が重要です。"},
+{c:"risk",t:"ジェイルブレイク",q:"生成AIの安全機構を回避しようとする行為を指す用語はどれか。",o:["ジェイルブレイク（脱獄）","ファインチューニング","アノテーション","スクレイピング"],a:0,exp:"有害情報の生成や権利侵害につながり、多くのサービスで利用規約違反とされます。組織としてはルール化・教育・モニタリングで対応します。"},
+{c:"risk",t:"AIエージェントの権限",q:"AIエージェントに社内システムの操作権限を与えて運用する際の対策として、最も適切なものはどれか。",o:["権限を必要最小限に絞り、重要な操作には人による承認と操作ログの記録を組み込む","利便性を優先し、管理者と同等の権限を付与する","エージェントの判断はすべて正しいものとして扱い、事後確認は行わない","操作ログは容量を圧迫するため取得しない"],a:0,exp:"自律的にツールを呼び出すAIエージェントでは、誤動作や間接プロンプトインジェクションの影響範囲が権限の広さに比例します。最小権限の原則と承認フロー、監査ログの確保が基本対策です。"},
+{c:"risk",t:"インシデント初動",q:"生成AIに関するインシデントが発生した場合の初動対応として、最も適切なものはどれか。",o:["利用を一旦停止し、影響範囲を特定したうえで所定の報告ルートに連絡する","担当者の判断で記録を削除する","影響が小さいと判断して報告しない","原因が判明するまで関係者へは知らせない"],a:0,exp:"情報漏洩や権利侵害のおそれがある場合、記録の保全と速やかな報告が重要です。隠蔽や証跡の削除は被害を拡大させます。"},
+{c:"risk",t:"最小権限の原則",q:"「最小権限の原則」の説明として最も適切なものはどれか。",o:["業務遂行に必要な最小限の権限のみを付与する考え方","権限を一切付与しない考え方","全員に同じ権限を付与する考え方","管理者権限を広く付与する考え方"],a:0,exp:"万一侵害された場合の影響範囲を限定できます。AIエージェントへの権限付与でも同様に適用すべき原則です。"},
+{c:"risk",t:"導入前の確認事項",q:"生成AIサービスを業務利用する前に、情報セキュリティの観点から確認すべき事項として優先度が最も低いものはどれか。",o:["サービスの画面デザインの好み","データの保存先の国・地域","入力データの学習利用の有無","認証方式とアクセス制御の仕組み"],a:0,exp:"データの所在、学習利用、認証・アクセス制御は必須の確認事項です。操作性は利便性の観点であり、セキュリティ評価の軸ではありません。"},
+{c:"risk",t:"NDA資料の取扱い",q:"取引先から受領した秘密保持契約（NDA）対象の資料を生成AIで要約したい場合の適切な判断はどれか。",o:["契約上の秘密保持義務の範囲を確認し、必要に応じて取引先の同意や承認環境での処理を検討する","社内利用であれば契約に反しないため自由に入力してよい","要約であれば秘密保持義務の対象外である","匿名化すれば契約の確認は不要である"],a:0,exp:"第三者への開示に該当し得るため、契約条項の確認が先決です。組織の法務部門への相談が実務的な対応となります。"},
+{c:"risk",t:"利用ログの保全",q:"生成AIの利用ログを取得・保全する目的として、最も適切なものはどれか。",o:["不適切な利用の検知と、問題発生時の原因追跡を可能にするため","従業員の勤務時間を管理するため","通信料金を計算するため","モデルの精度を自動的に高めるため"],a:0,exp:"トレーサビリティの確保はガバナンスの基本要素です。取得目的と範囲は、従業員に対してあらかじめ周知しておく必要があります。"},
+{c:"risk",t:"問い合わせメールの要約",q:"顧客からの問い合わせメールを生成AIで要約する業務を行う場合の適切な対応はどれか。",o:["個人を特定できる記述を除いたうえで処理するか、承認された環境で利用目的の範囲内で処理する","顧客の氏名や連絡先を含めたまま、任意のサービスに入力する","顧客の同意は不要なので自由に利用してよい","個人情報保護法は業務メールには適用されない"],a:0,exp:"マスキングの実施、または適切な委託関係のもとでの処理が基本です。いずれの場合も、取得時に特定した利用目的の範囲内である必要があります。"},
+{c:"risk",t:"プライバシー・バイ・デザイン",q:"プライバシーへの配慮を設計段階から組み込む考え方を指す用語はどれか。",o:["プライバシー・バイ・デザイン","セキュリティ・バイ・アクシデント","アジャイル開発","ウォーターフォール開発"],a:0,exp:"事後対応ではなく、企画・設計の段階からプライバシー保護を織り込む考え方です。AIサービスの開発でも重視されています。"},
+{c:"risk",t:"人事情報のAI分析",q:"生成AIに社員の人事情報を入力して分析させたい場合の適切な判断はどれか。",o:["取得時の利用目的の範囲内か、安全管理措置が確保されているかを確認したうえで判断する","社内情報であるため自由に利用してよい","人事情報は個人情報に該当しないため確認不要である","本人の同意は一切不要である"],a:0,exp:"社内であっても個人情報の取扱いには変わりありません。目的外利用に当たらないか、承認された環境か、といった確認が必要です。"},
+{c:"risk",t:"出力に含まれる個人情報",q:"生成AIの出力に、学習データ由来と思われる特定個人の情報が含まれていた場合の適切な対応はどれか。",o:["当該出力を利用せず、所定の窓口に報告する","そのまま業務資料に使用する","出典を付けて公開する","SNSで共有する"],a:0,exp:"個人情報やプライバシーの侵害につながるおそれがあります。利用を中止し、組織の手順に従って報告することが適切です。"},
+{c:"risk",t:"プライバシー配慮情報",q:"個人情報に該当しない場合でも、プライバシーの観点から配慮が必要とされる情報の例として最も適切なものはどれか。",o:["位置情報や購買履歴など、組み合わせにより個人の行動が推測できる情報","公表済みの企業の決算情報","一般公開されている法令の条文","公開された製品カタログの内容"],a:0,exp:"単独では識別できなくても、組み合わせや蓄積により個人が特定されたり内面が推測されたりする場合があります。個人関連情報として規律される場合もあります。"},
+{c:"risk",t:"匿名化の目的",q:"生成AIを用いて顧客データを分析する際、匿名化を行う目的として最も適切なものはどれか。",o:["個人の識別可能性を下げ、情報漏洩時の影響と法的リスクを軽減するため","処理速度を向上させるため","トークン数を削減するため","出力の文体を整えるため"],a:0,exp:"個人情報でなくなれば取り扱いの制約が緩和されますが、加工が不十分だと再識別の可能性が残ります。加工水準の妥当性確認が重要です。"},
+{c:"risk",t:"AI倫理の原則",q:"AI倫理において一般的に重視される原則の組み合わせとして、最も適切なものはどれか。",o:["公平性、透明性、説明責任（アカウンタビリティ）、プライバシー保護","処理速度、低コスト、拡張性、可用性","独自性、希少性、専有性、閉鎖性","匿名性、無制限性、自律性、非公開性"],a:0,exp:"国内外のAI原則は概ねこの方向で共通しています。日本のAI事業者ガイドラインでも、人間中心・安全性・公平性・透明性・アカウンタビリティ等が柱となっています。"},
+{c:"risk",t:"アカウンタビリティ",q:"「アカウンタビリティ（説明責任）」の説明として最も適切なものはどれか。",o:["AIの判断や結果について、関係者に対し説明し責任を果たすこと","AIの計算量を公開すること","AIの学習データをすべて公開すること","AIの利用を第三者に委託すること"],a:0,exp:"AIを使ったことが責任の免除にはなりません。どのような仕組みで何を根拠に判断したかを説明できる体制が求められます。"},
+{c:"risk",t:"透明性の原則",q:"「透明性」の原則が求める内容として、最も適切なものはどれか。",o:["AIを利用していることや、その判断プロセスに関する情報を適切に開示すること","AIのソースコードを無条件に全公開すること","AIの利用料金を公開すること","AIの開発者名を公表すること"],a:0,exp:"利用者や社会が適切に理解・判断できるよう、必要な情報を開示することが主眼です。営業秘密との両立を図りつつ実施されます。"},
+{c:"risk",t:"人間中心の原則",q:"AIの利用において「人間中心」の原則が意味するものとして、最も適切なものはどれか。",o:["AIは人間の能力を補完・拡張する道具であり、人間の意思決定や基本的人権を損なってはならない","すべての作業を人間が行うべきである","AIの判断を人間の判断より優先すべきである","AIの開発は人間の関与なしに進めるべきである"],a:0,exp:"AIに過度に依存して人間の自律的な判断が失われることを避ける、という含意があります。責任主体は常に人間側にあります。"},
+{c:"risk",t:"Human in the Loop",q:"「Human in the Loop」の考え方として適切なものはどれか。",o:["重要な判断や最終確認のプロセスに人間を組み込み、責任の所在を明確にする","AIの学習データを人間が手作業で作成する","人間の作業をすべてAIに置き換える","AIの処理速度を人間の作業速度に合わせる"],a:0,exp:"生成AIはあくまで支援ツールであり、意思決定の責任は利用者・組織にあります。人が確認すべき範囲を業務ごとに定義することが運用設計の要点です。"},
+{c:"risk",t:"出力バイアスの原因",q:"生成AIの出力に偏見や差別的傾向が含まれる主な原因はどれか。",o:["学習データに社会的な偏りが含まれており、それを反映してしまうため","出力トークン数の制限があるため","推論速度を優先しているため","ユーザーの入力が短すぎるため"],a:0,exp:"学習データは人間社会の記述の集積であり、そこに含まれる偏りを増幅して再生産する恐れがあります。採用・与信など人の権利に関わる用途では特に慎重な検証が求められます。"},
+{c:"risk",t:"高リスク用途の公平性",q:"AIによる判断が人の権利に影響する用途（採用・与信など）において、特に求められる対応はどれか。",o:["公平性の検証と、判断根拠の説明可能性の確保","処理速度の最大化","利用コストの最小化","出力文の文体の統一"],a:0,exp:"不当な差別的取扱いを防ぐため、出力の偏りを継続的に検証し、対象者へ説明できる状態を確保することが求められます。"},
+{c:"risk",t:"出力誤りの責任",q:"生成AIの出力をそのまま顧客への回答に使用して誤りがあった場合の責任について、最も適切な理解はどれか。",o:["AIを利用したことは免責事由とならず、利用した組織が責任を負う","AIサービス提供者がすべての責任を負う","責任は誰にも生じない","利用者個人のみが責任を負い組織は関係しない"],a:0,exp:"AIは道具であり、業務上の判断と発信の責任は組織にあります。検証プロセスを業務手順に組み込むことが不可欠です。"},
+{c:"risk",t:"責任あるAI",q:"生成AIの利用における「責任あるAI（Responsible AI）」の考え方として最も適切なものはどれか。",o:["公平性・透明性・安全性・プライバシー保護などを開発から運用まで一貫して考慮すること","開発段階でのみ倫理を検討すること","法令に違反しなければ他は考慮しなくてよいこと","技術的な精度のみを追求すること"],a:0,exp:"法令遵守は最低ラインであり、社会的受容性や利用者への影響まで含めて継続的に検討する姿勢が求められます。"},
+{c:"risk",t:"公平性の確保",q:"AIの「公平性」を確保するための取り組みとして、最も適切なものはどれか。",o:["学習データの構成を確認し、属性ごとの出力の偏りを継続的に検証する","出力の文体を統一する","処理速度を均一にする","利用者数を制限する"],a:0,exp:"公平性は一度の確認で担保されるものではありません。運用開始後も定期的にモニタリングする仕組みが必要です。"},
+{c:"risk",t:"安全性の原則",q:"AIの「安全性」に関する原則が求める内容として、最も適切なものはどれか。",o:["人の生命・身体・財産に危害を及ぼさないよう、リスクを評価し対策を講じること","処理速度を優先すること","利用者数を増やすこと","開発費用を抑えること"],a:0,exp:"想定される誤動作や悪用のリスクを評価し、影響を限定する仕組みを設けることが求められます。用途のリスクに応じた対策の強度が必要です。"},
+{c:"risk",t:"利用者の倫理",q:"生成AIの利用にあたり、利用者が倫理的に配慮すべき事項として最も適切なものはどれか。",o:["他者の権利や尊厳を害する目的での利用を行わないこと","出力文字数を一定に保つこと","利用時間帯を限定すること","有料プランを選択すること"],a:0,exp:"なりすまし、誹謗中傷、差別的表現の生成などは、法令違反に至らない場合でも避けるべき利用です。組織のルールにも明記されるべき事項です。"},
+{c:"risk",t:"人間の統制",q:"AIの判断を人が覆せる仕組みを確保しておくことの意義として、最も適切なものはどれか。",o:["誤った判断による不利益の拡大を防ぎ、人間の最終的な統制を保つため","処理速度を高めるため","運用コストを下げるため","利用者の満足度調査を行うため"],a:0,exp:"AIの判断に対する異議申立てや人による再判断の経路を確保することは、人間中心の原則を実装する具体的な方法のひとつです。"},
+{c:"risk",t:"シャドーAI",q:"「シャドーAI(シャドー生成AI)」の説明として適切なものはどれか。",o:["承認されていない生成AIを従業員が業務で個人的に使う状態","AIが夜間に自動で稼働し処理を進める仕組み","AIの判断根拠を説明できない不透明な状態","AIが学習データを自動で収集・蓄積する機能"],a:0,exp:"利便性を求めた善意の利用でも情報漏洩・ライセンス違反・監査不能といったリスクを生むため、承認済み代替手段の提供が有効な対策である。"},
+{c:"risk",t:"雇用影響",q:"生成AIの普及が雇用に与える影響についての考え方として、最も適切なものはどれか。",o:["定型業務の一部は代替される一方新たな役割や業務も生まれる","すべての職種が短期間で完全に代替されて消滅する","雇用や働き方には一切影響が生じないまま推移する","AI関連の職種のみが消滅し他職種に影響はない"],a:0,exp:"職種単位の消滅というより業務(タスク)単位での再構成が進むという見方が一般的であり、リスキリングの重要性が高まっている。"},
+{c:"risk",t:"偽情報拡散",q:"生成AIの普及に伴い社会的な懸念として指摘されている事項はどれか。",o:["偽情報の大量生成・拡散による社会的混乱","紙資源の消費増加による環境負荷の拡大","郵便物の配達遅延による物流の混乱","固定電話の利用減少による通信網の縮小"],a:0,exp:"低コストで大量にもっともらしい偽情報を作れる点が問題視されており、選挙や災害時の情報環境への影響が特に懸念される。"},
+{c:"risk",t:"原則の継続的見直し",q:"AI倫理の観点から、組織が継続的に行うべき取り組みとして最も適切なものはどれか。",o:["技術と社会状況の変化に応じて、原則の実装状況を定期的に点検・見直すこと","一度方針を定めたら変更しないこと","倫理の検討は開発部門のみで行うこと","法令の範囲内であれば点検は不要であること"],a:0,exp:"AIをめぐる技術・法制度・社会的期待はいずれも変化が速い領域です。定期的な見直しと、部門横断での検討体制が求められます。"},
+/* ---- 法規・ガバナンス(88) ---- */
+{c:"law",t:"AI事業者ガイドライン",q:"総務省・経済産業省の「AI事業者ガイドライン」に関する説明として最も適切なものはどれか。",o:["AIの開発・提供・利用事業者が対応すべき事項をまとめた、法的強制力のない指針である","AI開発者に刑事罰を科す法律である","国連が定めた世界共通の強制基準である","AIの性能を保証する認証制度である"],a:0,exp:"2024年4月、従来の2ガイドラインを統合した「AI事業者ガイドライン統合版」が発行されました。事業者別に留意事項が整理されたソフトローの代表例です。"},
+{c:"law",t:"著作物の要件",q:"著作権法上、著作物として保護されるための要件として正しいものはどれか。",o:["人間の創作的な表現であること。登録は不要で、創作時に権利が発生する","特許庁への登録が必要である","日本国内で出版されている必要がある","必ず©マークを表示しなければならない"],a:0,exp:"著作権は方式主義ではなく、創作と同時に自動的に発生します。AIとの関係では「人間の創作性」の有無が論点になります。"},
+{c:"law",t:"名誉毀損",q:"AIで実在人物についての虚偽の事実を生成し公開した場合の法的リスクとして正しいものはどれか。",o:["民事上の名誉毀損や信用毀損が成立し得る","AIが書いた文章なら責任は問われない","刑事罰のみで民事責任は問われない","公開した人には責任が及ばない"],a:0,exp:"AIを利用したかどうかにかかわらず、発信者が責任を負います。事実確認と、指摘を受けた場合の削除・訂正の対応が重要です。"},
+{c:"law",t:"GDPR",q:"GDPRの説明として正しいものはどれか。",o:["EUの一般データ保護規則で、個人情報の取扱いに厳しい義務と制裁金を課す","日本の個人情報保護法の通称","米国のAI規制法","AIの精度に関する国際標準"],a:0,exp:"EU域外の事業者にも域外適用される点が大きな特徴です。プロファイリングなど自動処理に関する説明を求める権利も規定されています。"},
+{c:"law",t:"広島AIプロセス",q:"「広島AIプロセス」とは何か。",o:["G7が主導した、生成AIの国際ルールづくりの枠組み(行動規範など)","EUの資金援助プロジェクト","日本の資格試験制度","AI開発コンテストの名称"],a:0,exp:"2023年のG7広島サミットを契機に始まりました。AI開発者向け国際行動規範や利用者向け指針が策定され、国際的な議論を先導しました。"},
+{c:"law",t:"国際行動規範",q:"広島AIプロセスで策定された「AI開発者のための国際行動規範」が想定する主な対象はどれか。",o:["生成AIを含む高度なAIを開発する組織","一般の消費者","学校教育機関","半導体製造装置のみ"],a:0,exp:"レッドチーミングの実施、インシデントの開示、透かしの検討などが求められます。法的拘束力のない自主的な枠組みです。"},
+{c:"law",t:"AI推進法",q:"2025年に成立した日本の「AI推進法」の説明として正しいものはどれか。",o:["AIの研究開発・利活用の推進と基本理念を定める法律で、刑事罰や登録義務は設けられていない","AI開発者に免許制を課して登録を義務づける法律","生成AIの利用を全面的に禁止する法律","軍事利用のAIのみを対象とする法律"],a:0,exp:"正式名称は「人工知能関連技術の研究開発及び活用の推進に関する法律」。イノベーションと安全のバランスを取り、具体的な規律はガイドライン等に委ねる構成です。"},
+{c:"law",t:"ソフトロー",q:"日本のAIルール整備で重視されている「ソフトロー」とは何か。",o:["法的拘束力のない指針・ガイドラインによる柔軟な規律","刑法による規制","憲法改正による対応","条約のみによる規制"],a:0,exp:"技術の進歩が速い分野では、ガイドラインによる柔軟な対応が有効とされます。日本はソフトロー中心+個別法で対応し、欧州は法規制で対応する違いがあります。"},
+{c:"law",t:"透明性義務",q:"EU AI Actがチャットボットや生成AIに課す透明性義務として正しいものはどれか。",o:["AIと対話していることや、コンテンツがAI生成であることを利用者に分かるようにする","ソースコードの公開義務","生成物に対するロイヤリティの支払義務","学習データの全面公開義務"],a:0,exp:"利用者は自分がAIとやり取りしていると分かるようにし、生成画像・音声等にはAI生成と分かる表示が求められます。"},
+{c:"law",t:"GPAI",q:"EU AI Actにおける「汎用AIモデル(GPAI)」の提供者に求められることはどれか。",o:["技術文書の作成、著作権方針、学習データ要約の公開など","全てのGPAIの提供を禁止する措置","玩具と同じ水準の規制を課す措置","EU域内住民のみへの提供に限定する措置"],a:0,exp:"GPAI提供者には透明性義務が課され、特に計算量が大きいモデルにはシステミックリスク対応として評価やインシデント報告が追加されます。"},
+{c:"law",t:"AISI",q:"日本の「AIセーフティ・インスティテュート(AISI)」の説明として正しいものはどれか。",o:["2024年に製品評価技術基盤機構の中に設立された、AIの安全性評価や政策支援を行う組織","民間の認証ビジネス企業","大学内のAI開発サークル","海外のAI企業"],a:0,exp:"高度AIの安全性評価や評価ガイドラインの作成、海外の同種機関との連携を行います。日本のAIガバナンスの実務を支える組織です。"},
+{c:"law",t:"中国の暫定弁法",q:"中国の「生成AIサービス管理暫定弁法」の特徴として正しいものはどれか。",o:["生成AIサービス提供者に届出などを求める、強制力のある規制","任意のガイドラインである","海外のサービスのみが対象","個人データの保護だけがテーマ"],a:0,exp:"一般向けの生成AIサービスに届出や内容表示などを求める規制です。国・地域ごとに規制の考え方が異なるため、グローバル利用では注意が必要です。"},
+{c:"law",t:"著作者人格権",q:"著作者人格権に含まれるものはどれか。",o:["公表権・氏名表示権・同一性保持権","複製権・譲渡権","特許権・商標権","意匠権・実用新案権"],a:0,exp:"人格権は譲渡できません。AI生成物の改変可否にも関わるため、契約での確認が重要です。"},
+{c:"law",t:"翻案権",q:"既存作品の翻案(二次的著作物)に関する説明はどれか。",o:["翻案には原著作者の許諾が必要で、二次的著作物にも独自の著作権が生じる","原著作者の許諾は不要である","二次的著作物に独自の権利は生じない","翻案行為は禁止されていないとみなす"],a:0,exp:"AIによる作風変換や続編生成も翻案に当たり得ます。商用利用では許諾確認が原則です。"},
+{c:"law",t:"引用の要件",q:"適法な「引用」(著作権法32条)の要件はどれか。",o:["主従関係・明瞭区別・出所明示・必要最小限など","長文であっても自由に引用できる","引用元の出典表示は不要である","引用時の改変は自由に行える"],a:0,exp:"引用は権利制限の代表例です。要件を欠くと複製権侵害になり得ます。"},
+{c:"law",t:"複製権・公衆送信権",q:"AI出力の公開で関わる支分権はどれか。",o:["複製権・公衆送信権(アップロード)等","特許権のみ","商標権のみ","意匠権のみ"],a:0,exp:"SNS投稿や配布は公衆送信に当たります。類似出力の公開は侵害検討が必要です。"},
+{c:"law",t:"職務著作",q:"「職務著作」の説明として正しいものはどれか。",o:["一定条件で使用者(会社)が著作者となる制度","常に個人が著作者となる制度","AIが著作者となる制度","著作権が発生しない制度"],a:0,exp:"契約での帰属確認が重要です。AI生成物の社内取扱いも就業規則等で定めます。"},
+{c:"law",t:"EUのTDM例外",q:"EUのDSM著作権指令のTDM(テキスト・データマイニング)例外の特徴はどれか。",o:["研究目的(3条)と一般目的・オプトアウト付き(4条)の二本立てである","TDMの例外規定は存在しない","条件なく無条件で自由に使える","日本と同一の条文だとみなす"],a:0,exp:"4条は権利者のオプトアウトを認めます。EUでの学習適法性の枠組みとして重要です。"},
+{c:"law",t:"フェアユース4要素",q:"米国フェアユース判断の4要素に含まれるものはどれか。",o:["利用目的・著作物の性質・利用部分の量・市場への影響","著者の年齢","作品の価格","利用者の国籍"],a:0,exp:"学習利用の訴訟で争点になっています。判決の蓄積を注視する必要があります。"},
+{c:"law",t:"EU禁止行為",q:"EU AI Actで禁止されるAI利用の例はどれか。",o:["ソーシャルスコアリングや manipulative な潜在意識への働きかけ等","全てのチャットボット","全ての画像生成","全ての翻訳"],a:0,exp:"許容できないリスクは禁止です。禁止行為の提供・利用は制裁対象になります。"},
+{c:"law",t:"高リスク義務",q:"EU AI Actの高リスクAIに課される義務の例はどれか。",o:["リスク管理・データガバナンス・人間による監督・適合性評価等","事業者に義務は存在しない","一般の玩具と同じ扱いにする","表示さえすれば足りるとみなす"],a:0,exp:"雇用・教育・医療機器等の用途が該当します。EU市場向け製品の必須対応です。"},
+{c:"law",t:"システミックリスク",q:"GPAIの「システミックリスク」対応が求められる目安はどれか。",o:["大規模計算量(浮動小数点演算量)を超えるモデルに追加評価等が求められる","全てのモデルに一律である","計算量は無関係である","オープンなモデルは除外される"],a:0,exp:"最先端の大規模モデルに追加義務が課されます。しきい値は委任法で定められます。"},
+{c:"law",t:"米大統領令",q:"米国のAI大統領令(EO 14110)の内容として正しいものはどれか。",o:["安全性評価・報告、差別防止、競争促進等を連邦政府横断で定めた命令","AIの開発と利用を全面禁止する命令","各州の州法を全て無効にする命令","著作権制度を廃止する命令"],a:0,exp:"2023年発出の包括的命令です。政権交代後の見直し動向にも注意が必要です。"},
+{c:"law",t:"AI権利章典",q:"米国の「AI権利章典ブループリント」の性格はどれか。",o:["法的拘束力のない原則文書で、安全・差別防止等5原則を示す","AIの開発と利用を禁止する法律","違反に刑事罰を定める法律","開発者に免許制を定める法律"],a:0,exp:"2022年公表のOSTP文書です。設計指針として参照されます。"},
+{c:"law",t:"NIST AI RMF",q:"NIST AIリスクマネジメントフレームワークの説明はどれか。",o:["統治・対応付け・測定・管理の4機能でAIリスクを管理する枠組み","AIの利用を禁止する法律","AIの精度の国際的な公式記録","著作権に関する国際条約"],a:0,exp:"米国の実務標準として参照されます。日本のガイドラインとも整合的です。"},
+{c:"law",t:"ISO42001",q:"ISO/IEC 42001とは何か。",o:["AIマネジメントシステムの要求事項を定めた国際規格","AIの開発を禁止する法律","静止画像の圧縮に関する規格","通信手順を定めたプロトコル"],a:0,exp:"組織的なAIガバナンスの認証基盤です。調達要件化の動きがあります。"},
+{c:"law",t:"ISO23894",q:"ISO/IEC 23894とは何か。",o:["AIのリスクマネジメントに関する指針を示した国際規格","AIの利用を禁止する法律","著作権に関する国際条約","通信手順を定めたプロトコル"],a:0,exp:"リスクアセスメントの実務指針です。影響評価の運用に活用できます。"},
+{c:"law",t:"ユネスコ勧告",q:"ユネスコのAI倫理勧告の説明はどれか。",o:["人権・環境・多様性等の価値に基づく加盟国への政策勧告","法的拘束力のある禁止条約である","AIの精度に関する技術基準","著作権に関する国際条約"],a:0,exp:"2021年採択の全会一致勧告です。倫理的枠組みの参照点になります。"},
+{c:"law",t:"欧州評議会条約",q:"欧州評議会のAI枠組み条約の特徴はどれか。",o:["人権・民主主義・法の支配の保護を目的とする初の法的拘束力ある国際条約","任意のガイドライン","精度の認証制度","著作権の条約"],a:0,exp:"2024年採択のFramework Conventionです。域外国の参加も可能です。"},
+{c:"law",t:"GDPR適法根拠",q:"GDPRの処理の適法性根拠に含まれるものはどれか。",o:["同意・契約・法的義務・正当な利益等","料金の支払い","国籍","年齢のみ"],a:0,exp:"6つの根拠のいずれかが必要です。学習利用では正当な利益の衡量が論点になります。"},
+{c:"law",t:"GDPRの権利",q:"GDPRのデータ主体の権利に含まれるものはどれか。",o:["消去権・携帯権・異議権・アクセス権等","著作権","特許権","商標権"],a:0,exp:"AI学習データからの削除請求対応が論点です。域外適用にも注意が必要です。"},
+{c:"law",t:"GDPR制裁金",q:"GDPR違反の制裁金の特徴はどれか。",o:["全世界売上高を基準とする高額制裁金が科され得る","当局の注意喚起のみで済まされる","違反への罰則は存在しない","刑事罰のみが科されるとみなす"],a:0,exp:"抑止力の高い水準です。グローバルなAI運用では必須の理解です。"},
+{c:"law",t:"DPIA",q:"GDPRの「データ保護影響評価(DPIA)」とは何か。",o:["高リスク処理の前に影響を評価し、対策を講じる手続き","費用の計算","精度の測定","従業員の評価"],a:0,exp:"大規模なプロファイリング等で義務化されます。AI導入前の実務です。"},
+{c:"law",t:"製造物責任",q:"AIシステムの欠陥で損害が生じた場合の製造物責任の考え方はどれか。",o:["製造物の欠陥と損害の因果関係で製造業者等が責任を負い得る","責任は絶対に生じない","利用者が常に責任を負う","AIが責任を負う"],a:0,exp:"EUではAI責任指令案等の議論があります。国内でも不法行為・契約責任と併せた検討が必要です。"},
+{c:"law",t:"不法行為責任",q:"AI出力で他人に損害を与えた場合の不法行為責任の要件はどれか。",o:["故意・過失、権利侵害、損害、因果関係","AIの意思","AIの財産","AIの国籍"],a:0,exp:"注意義務違反の有無が争点です。人間確認の体制が過失判断に影響します。"},
+{c:"law",t:"AI発明と特許",q:"AIが関与した発明の特許をめぐる論点はどれか。",o:["発明者は自然人であることが前提で、AI自体は発明者になれないとする国が多い","AI自体が発明者になれるとみなす","発明に特許は不要だと割り切る","出願は全て登録されるとみなす"],a:0,exp:"DABUS事件で各国判断が示されました。貢献した人間の特定が重要です。"},
+{c:"law",t:"商標",q:"AI生成のロゴや名称に関する商標上の注意点はどれか。",o:["既存商標との類似・混同のおそれを確認し、調査と出願を検討する","事前の確認は不要だと割り切る","AI生成物なら登録は不要である","類似していても問題ないとみなす"],a:0,exp:"ブランド利用前の商標調査が必須です。生成物の権利帰属も契約で定めます。"},
+{c:"law",t:"OSSライセンス",q:"AIモデルに付されるOSSライセンスの注意点はどれか。",o:["MIT・Apache-2.0・GPL等で条件が異なり、再配布時の義務を確認する","全てのライセンスは同じ条件である","条件の確認は不要だと割り切る","商用利用は常に自由だとみなす"],a:0,exp:"コピーレフトの有無で対応が変わります。モデルとコードで条件が違う場合もあります。"},
+{c:"law",t:"RAIL",q:"「RAILライセンス」とは何か。",o:["責任ある利用の行動制限を付したモデル用ライセンス群","AIの利用を禁止する法律","AIの精度を認証する制度","著作権に関する国際条約"],a:0,exp:"CreativeML Open RAIL-M等で用途制限を課します。利用前の条項確認が必須です。"},
+{c:"law",t:"規約違反の効果",q:"生成AIの利用規約に違反した場合の効果はどれか。",o:["差止め・損害賠償・アカウント停止等の対象になり得る","効果はない","賞賛される","料金が返金される"],a:0,exp:"生成物の権利帰属や禁止行為は規約で定まります。業務利用では約款確認が必須です。"},
+{c:"law",t:"人事とAI",q:"採用選考にAIを使う際の法的注意点はどれか。",o:["差別禁止・個人情報保護・説明責任の観点で慎重な運用が必要","採用選考に自由に使ってよい","候補者の同意は不要である","公平性の検証は不要である"],a:0,exp:"EU AI Actでは高リスクに分類されます。人間関与と監査が求められます。"},
+{c:"law",t:"文科省指針",q:"文部科学省の生成AIの学校利用ガイドラインの考え方はどれか。",o:["学習目的に応じた適切な活用と、情報モラル教育の充実を掲げる","学校での全面禁止を掲げる","無制限の利用を推奨する立場を掲げる","効果の検証は不要だとする立場を掲げる"],a:0,exp:"暫定的ガイドライン等で留意点が示されています。学校の方針確認が必須です。"},
+{c:"law",t:"景表法とAI広告",q:"AI生成の広告表現と景品表示法の関係はどれか。",o:["優良誤認・有利誤認の不当表示はAI生成でも違法になり得る","AI生成物なら適用外だとみなす","表示内容の確認は不要である","表示の根拠は不要だと割り切る"],a:0,exp:"生成文案のNo.1表示等は根拠確認が必須です。人間の確認体制が求められます。"},
+{c:"law",t:"フリーランス法",q:"AI生成物の外注とフリーランス法の関係はどれか。",o:["発注条件の明示や買いたたき防止等の規律が適用され得る","本法の適用外だと割り切る","発注時の契約書は不要である","報酬は自由に減額できるとみなす"],a:0,exp:"2024年施行の新法です。権利帰属や検収条件の明確化が重要です。"},
+{c:"law",t:"AI社会の基本理念",q:"AI社会の基本理念として掲げられるものはどれか。",o:["人間の尊厳・多様性と包摂・持続可能性","効率のみ","速度のみ","価格のみ"],a:0,exp:"Dignity・Diversity & Inclusion・Sustainabilityです。政策判断のよりどころになります。"},
+{c:"law",t:"共通指針",q:"日本におけるAI活用の「共通の指針」に含まれるものはどれか。",o:["人間中心・安全性・公平性・プライバシー保護・教育・公正競争・イノベーション等","効率のみ","速度のみ","価格のみ"],a:0,exp:"10項目の指針です。高度AI事業者の指針やガバナンス構築と連動します。"},
+{c:"law",t:"3つの主体",q:"AIの事業活動を担う3つの主体とは何か。",o:["AI開発者・AI提供者・AI利用者(ビジネスユーザー)","開発者のみ","利用者のみ","株主・債権者・従業員"],a:0,exp:"ガイドラインは主体別に留意事項を整理しています。立場に応じた責任が求められます。"},
+{c:"law",t:"ガバナンス構築",q:"AIガバナンスの構築で行うことはどれか。",o:["環境・リスク分析、ガバナンス目標の設定、マネジメントシステムの整備","環境やリスクの分析は不要である","ガバナンス目標の設定は不要である","体制の整備は不要だと割り切る"],a:0,exp:"継続的な運用体制が要点です。リスク台帳・モデル台帳と連動します。"},
+{c:"law",t:"限定提供データ",q:"「限定提供データ」とは何か。",o:["秘密として管理されつつ特定者に提供されるデータで、不正取得等が規制される","公開データのこと","個人データのこと","統計データのこと"],a:0,exp:"不正競争防止法の対象です。AI学習用データの管理形態として押さえます。"},
+{c:"law",t:"意匠権",q:"意匠権の説明として正しいものはどれか。",o:["物品のデザインを保護する権利で、登録が必要である","自動で発生する権利","永久に続く権利","著作権と同じ権利"],a:0,exp:"知的財産権の一角です。AI生成デザインの権利処理で関わります。"},
+{c:"law",t:"生成物の事実確認",q:"AI生成物に関する事実確認の必要性の説明はどれか。",o:["誤りが混じるため、公開・利用前に内容の正しさを確認する","公開前の確認は不要である","AIの出力は常に正しい","誤りの責任はAIにある"],a:0,exp:"ハルシネーション対策の基本です。確認体制が発信者の注意義務にも関わります。"},
+{c:"law",t:"保護委員会等",q:"個人情報保護をめぐる用語の説明として正しいものはどれか。",o:["監視機関は個人情報保護委員会、扱う事業者は取扱事業者、符号は個人識別符号","専門の監視機関は存在しない","取扱事業者に義務はないとみなす","識別符号という概念は存在しない"],a:0,exp:"改正法の用語として押さえます。要配慮情報や匿名加工情報と併せた理解が重要です。"},
+{c:"law",t:"第三者提供の留意点",q:"個人情報保護法の観点から、生成AIの利用において最も注意すべき行為はどれか。",o:["本人の同意なく個人情報を外部の生成AIサービスに入力し、第三者提供に該当する状態を生じさせること","社内の公開情報を要約させること","架空の人物設定で文章を作成させること","統計情報をグラフ化させること"],a:0,exp:"外部サービスへの入力が第三者提供や越境移転に該当する場合があります。利用目的の範囲内か、委託の範囲で処理されるかを事前に確認する必要があります。"},
+{c:"law",t:"要配慮個人情報",q:"個人情報保護法上の「要配慮個人情報」に該当するものはどれか。",o:["本人の病歴や犯罪の経歴","氏名と所属部署","業務用メールアドレス","会社の代表電話番号"],a:0,exp:"人種、信条、社会的身分、病歴、犯罪の経歴、犯罪被害の事実などが該当し、取得には原則として本人の同意が必要です。生成AIへの入力には特に慎重な判断が求められます。"},
+{c:"law",t:"個人情報の定義",q:"「個人情報」の定義として最も適切なものはどれか。",o:["生存する個人に関する情報で、特定の個人を識別できるもの","企業に関するあらゆる情報","公開されていないすべての情報","個人が作成したすべての文書"],a:0,exp:"他の情報と容易に照合して個人を識別できるものも含まれます。単独では識別できなくても、組み合わせにより該当する場合がある点に注意が必要です。"},
+{c:"law",t:"利用目的の特定",q:"個人情報を取得する際に事業者に求められる対応として、最も適切なものはどれか。",o:["利用目的をできる限り特定し、本人に通知または公表する","取得後に目的を自由に変更してよい","利用目的の特定は不要である","本人への通知は義務ではない"],a:0,exp:"利用目的の特定・通知公表は基本的な義務です。当初の目的の範囲を超えて利用する場合には、原則として本人の同意が必要となります。"},
+{c:"law",t:"越境移転",q:"個人データを海外の事業者に提供する場合の留意点として、最も適切なものはどれか。",o:["外国にある第三者への提供として、原則として本人の同意など所定の対応が必要となる","国内の提供と同じ扱いであり特段の対応は不要である","提供先が生成AIサービスであれば規制の対象外である","提供先の国名を確認する必要はない"],a:0,exp:"生成AIサービスの多くは海外にサーバーを置くため、越境移転の該当性は重要な確認事項です。移転先の制度や提供先の体制の確認も求められます。"},
+{c:"law",t:"匿名加工情報と仮名加工情報",q:"個人情報を特定の個人を識別できないように加工し、復元できないようにした情報を指す用語はどれか。",o:["匿名加工情報","仮名加工情報","要配慮個人情報","個人関連情報"],a:0,exp:"仮名加工情報は他の情報と照合しなければ個人を識別できないよう加工したもので、復元不可能である匿名加工情報とは区別されます。"},
+{c:"law",t:"委託先の監督",q:"個人データの取扱いを外部事業者に委託する場合、委託元に求められる対応はどれか。",o:["委託先に対する必要かつ適切な監督を行う","委託した時点で責任は委託先に移る","委託先の選定基準は不要である","委託内容の記録は不要である"],a:0,exp:"委託元には監督責任が残ります。生成AIサービスを委託先として利用する場合も、契約条件と安全管理措置の確認が必要です。"},
+{c:"law",t:"漏洩時の報告通知",q:"個人情報の漏洩が発生した場合、事業者に求められる対応として最も適切なものはどれか。",o:["一定の要件に該当する場合、個人情報保護委員会への報告と本人への通知を行う","社内で記録を残さず処理する","本人への通知のみ行えばよい","公表すれば報告は不要である"],a:0,exp:"要配慮個人情報の漏洩や不正目的のおそれがある場合など、法令上の報告・通知義務が生じます。発生時の手順を事前に整備しておくことが重要です。"},
+{c:"law",t:"開示等の請求権",q:"本人からの求めに応じて、事業者が保有する個人データの開示・訂正・利用停止に対応する義務に関する説明として、最も適切なものはどれか。",o:["個人情報保護法上、本人には開示等を請求する権利が認められている","事業者は一切応じる必要がない","開示のみ応じればよい","本人の求めは書面でのみ有効である"],a:0,exp:"開示、訂正、利用停止、第三者提供の停止などの請求権が定められています。生成AIの利用においても、保有個人データの管理は法令に従う必要があります。"},
+{c:"law",t:"著作権法30条の4",q:"日本の著作権法において、AIの学習のために著作物を利用することについての基本的な考え方として、最も適切なものはどれか。",o:["著作物に表現された思想・感情の享受を目的としない利用は、原則として著作権者の許諾なく可能とされている","いかなる場合も著作権者の個別の許諾が必要である","学習利用は一律に禁止されている","学習利用に関する規定は日本の著作権法には存在しない"],a:0,exp:"著作権法第30条の4に基づく整理です。ただし「必要と認められる限度を超える場合」や「著作権者の利益を不当に害する場合」は除外されるなど、無制限ではない点が重要です。"},
+{c:"law",t:"30条の4ただし書",q:"著作権法第30条の4による利用が認められない場合として、最も適切なものはどれか。",o:["著作権者の利益を不当に害することとなる場合","学習に用いるデータ量が多い場合","学習結果を商用利用する場合","海外の著作物を利用する場合"],a:0,exp:"「非享受目的」であっても、権利者の市場を侵害するような利用は除外されます。作風の模倣を目的とした特定著作物の集中的な学習などが議論の対象です。"},
+{c:"law",t:"AI生成物の著作物性",q:"AI生成物の著作物性に関する日本での基本的な考え方として、最も適切なものはどれか。",o:["人間の創作的寄与が認められる場合には著作物として保護され得る","AIが生成したものはすべて著作物として保護される","AIが生成したものは一切著作物として保護されない","AI開発企業が自動的に著作権を有する"],a:0,exp:"著作権法は人間の創作を保護対象とします。単純な指示のみで得た生成物は著作物性が認められにくく、指示の具体性や試行錯誤・選択・加筆の程度が判断要素になります。"},
+{c:"law",t:"類似性と依拠性",q:"生成AIの出力が既存の著作物の著作権侵害となるかの判断において、一般に重視される要件の組み合わせはどれか。",o:["類似性と依拠性","新規性と進歩性","独創性と経済性","公知性と実施可能性"],a:0,exp:"著作権侵害は「類似していること」と「既存著作物に依拠したこと」で判断されます。新規性・進歩性は特許の要件であり、著作権の判断基準ではありません。"},
+{c:"law",t:"依拠性",q:"著作権侵害の判断要素である「依拠性」の説明として最も適切なものはどれか。",o:["既存の著作物に接し、それに基づいて作成したと認められること","既存の著作物と表現が似ていること","既存の著作物より後に作成されたこと","既存の著作物を商用利用したこと"],a:0,exp:"偶然似てしまった場合は依拠性が否定され得ます。ただし生成AIでは学習データに当該著作物が含まれていた場合の扱いが論点となっています。"},
+{c:"law",t:"アイデアと表現",q:"著作権で保護される対象として、最も適切なものはどれか。",o:["具体的に表現されたもの","アイデアそのもの","事実やデータ","作風・画風"],a:0,exp:"著作権は表現を保護し、アイデアは保護しません（アイデア・表現二分論）。作風や画風自体も、著作権では直接保護されないと整理されています。"},
+{c:"law",t:"保護期間",q:"日本の著作権の原則的な保護期間として正しいものはどれか。",o:["著作者の死後70年","著作者の死後30年","公表後10年","永久"],a:0,exp:"2018年の法改正により死後50年から70年に延長されました。保護期間が満了した著作物はパブリックドメインとなります。"},
+{c:"law",t:"商標と生成物",q:"生成AIを用いて他社のロゴに酷似したマークを作成し、自社商品に使用した場合に問題となり得る権利はどれか。",o:["商標権","著作者人格権のみ","特許権","育成者権"],a:0,exp:"商標権侵害のほか、不正競争防止法上の混同惹起行為にも該当し得ます。生成した図案をそのまま商用利用する前には、商標調査を行うことが望まれます。"},
+{c:"law",t:"肖像権・パブリシティ権",q:"実在する著名人の肖像を無断で生成し、商品の宣伝に使用した場合に侵害し得る権利として最も適切なものはどれか。",o:["肖像権・パブリシティ権","特許権","実用新案権","著作隣接権"],a:0,exp:"パブリシティ権は氏名・肖像が持つ顧客吸引力を保護する権利です。著名人の画像生成・商用利用は特に慎重な判断が必要です。"},
+{c:"law",t:"作風模倣の法的評価",q:"特定の作家の作風を模倣した画像を生成AIで作成する行為についての説明として、最も適切なものはどれか。",o:["作風自体は著作権の保護対象ではないが、具体的な表現が既存作品に類似すれば侵害となり得る","作風の模倣は常に著作権侵害となる","作風の模倣は常に適法であり何ら問題は生じない","作風の模倣は特許権の侵害となる"],a:0,exp:"法的評価は個別具体的な表現の類似性によります。加えて、名誉・信用への影響や契約上の制約など、著作権以外の論点も検討が必要です。"},
+{c:"law",t:"生成物公開前の確認",q:"生成AIが作成した文章を社外向け資料として公開する前に行うべき確認として、適切でないものはどれか。",o:["生成AIが作成したものであれば著作権侵害は生じないため、類似性の確認は不要である","記載された事実・数値・固有名詞の正確性を一次情報で確認する","既存著作物との類似がないか確認する","社内の機密情報が含まれていないか確認する"],a:0,exp:"生成物が既存著作物に類似し、依拠性が認められれば著作権侵害となり得ます。生成AIを使ったこと自体は免責理由になりません。"},
+{c:"law",t:"広告利用前の確認",q:"生成AIで作成した画像を自社の広告に使用する前の確認事項として、優先度が最も低いものはどれか。",o:["生成に要した処理時間","サービスの利用規約で商用利用が許諾されているか","既存の著作物や商標に類似していないか","実在人物の肖像と誤認される要素がないか"],a:0,exp:"商用利用の可否、権利侵害の有無、誤認リスクの3点が確認の中心です。処理時間は法的リスクとは無関係です。"},
+{c:"law",t:"著作物の要約利用",q:"著作権のある文章を生成AIに入力して要約させる行為について、業務上の留意点として最も適切なものはどれか。",o:["入力先サービスのデータ取り扱いと、要約結果を公開する際の権利関係の双方を確認する","著作物を入力する行為は常に違法である","要約であれば元の著作物の権利は一切関係しない","社内利用であれば何ら確認は不要である"],a:0,exp:"入力時のデータ取り扱いと、出力を利用する場面での権利関係は別の論点です。両面を分けて確認することが実務上の要点となります。"},
+{c:"law",t:"生成物の権利帰属",q:"生成AIの生成物に関する権利の帰属について、利用者が確認すべきことはどれか。",o:["サービスの利用規約で、生成物の権利や利用範囲がどう定められているか","生成物の権利は常に利用者側に帰属すると解釈してよい","生成物の権利は常に開発企業が放棄していると解釈してよい","口頭で確認すれば利用規約の確認は不要である"],a:0,exp:"生成物の取り扱いはサービスごとに規約で定められています。商用利用の可否や帰属の定めを事前に確認する必要があります。"},
+{c:"law",t:"特許権",q:"技術的なアイデアや発明を保護する権利として適切なものはどれか。",o:["特許権","著作権","商標権","肖像権"],a:0,exp:"特許権は新規性・進歩性等の要件を満たす発明を、出願・審査を経て保護します。著作権が表現を保護するのとは対象が異なります。"},
+{c:"law",t:"EU AI Actの考え方",q:"EU AI Actの基本的な考え方として、最も適切なものはどれか。",o:["AIシステムをリスクの程度に応じて分類し、その水準に応じた規制を課す","すべてのAIを一律に禁止する","AI開発者に対して罰則を設けないソフトロー型である","EU域外の事業者には一切適用されない"],a:0,exp:"許容できないリスク・高リスク・限定的リスク・最小リスクに分類するリスクベースアプローチを採用しています。域外の事業者にも適用され得る点も特徴です。"},
+{c:"law",t:"高リスクの例",q:"EU AI Actにおける「高リスク」に分類される可能性が高い用途として、最も適切なものはどれか。",o:["採用選考や与信審査など、個人の権利に重大な影響を与える用途","社内向けの文章校正","個人的な趣味の画像生成","スケジュール調整の補助"],a:0,exp:"高リスクに分類されると、リスク管理体制、データガバナンス、人による監督などの厳格な要件が課されます。"},
+{c:"law",t:"日EUの規制比較",q:"日本とEUのAIに関する規制アプローチの違いとして、最も適切なものはどれか。",o:["日本は推進を重視したソフトロー型、EUはリスクに応じた規制を課すハードロー型である","日本はハードロー型、EUはソフトロー型である","両者とも罰則を伴う規制法である","両者とも規制を設けていない"],a:0,exp:"アプローチは異なりますが、いずれも人間中心や安全性といった価値観は共有しています。グローバルに事業を行う場合は双方への対応が必要です。"},
+{c:"law",t:"利用規約の確認点",q:"生成AIサービスを業務で導入する際、利用規約で必ず確認すべき事項として、最も優先度が低いものはどれか。",o:["サービスのUIデザインの更新頻度","生成物の商用利用が認められているか","入力データが学習に利用されるか","データの保存場所と保持期間"],a:0,exp:"商用利用可否、学習利用の有無、データの所在（越境移転の有無）は、いずれも法務・セキュリティ上の必須確認事項です。"},
+{c:"law",t:"社内ルールの内容",q:"生成AIの利用に関する社内ルールを策定する際、盛り込むべき内容として優先度が最も低いものはどれか。",o:["プロンプトの推奨文字数","入力を禁止する情報の種類","利用を認めるサービスと申請手順","出力を人が検証すべき業務の範囲"],a:0,exp:"ルールの中核は情報の取り扱い、利用可能サービス、検証責任の3点です。プロンプトの書き方は教育・ガイド側で扱う内容です。"},
+{c:"law",t:"ログ保全の意義",q:"生成AIを利用した業務において、ログや履歴を保全することの意義として最も適切なものはどれか。",o:["問題発生時に経緯を追跡し、説明責任を果たせるようにするため","利用者の作業量を評価するため","モデルの精度を自動で向上させるため","通信費用を削減するため"],a:0,exp:"トレーサビリティの確保はガバナンスの基本要素です。不適切利用の検知や、原因分析にも活用されます。"},
+{c:"law",t:"全面禁止の問題点",q:"「生成AIの利用を全面的に禁止する」という方針の問題点として、最も適切なものはどれか。",o:["従業員が個人端末や個人アカウントで利用するシャドーAIを誘発し、かえって統制が困難になる","通信コストが増大する","著作権侵害のリスクが高まる","AIの学習データが不足する"],a:0,exp:"禁止だけでは利用実態を把握できなくなります。安全に使える承認環境の提供と、明確なルールの提示を組み合わせることが有効です。"},
+{c:"law",t:"国際原則の共通要素",q:"国際機関や各国が公表しているAI原則に共通する要素として、最も適切なものはどれか。",o:["人間中心、公平性、透明性、安全性、プライバシー保護","開発コストの最小化","処理速度の最大化","利用者数の最大化"],a:0,exp:"OECDのAI原則やG7広島AIプロセスなど、国際的な枠組みでも同様の価値が共有されています。表現や重点は異なりますが方向性は概ね一致しています。"},
+{c:"law",t:"AI利用者の責務",q:"AI事業者ガイドラインにおいて「AI利用者」に求められる取り組みとして、最も適切なものはどれか。",o:["提供されたAIを適正な範囲で利用し、出力の妥当性を確認すること","モデルの学習アルゴリズムを開発すること","AIサービスの基盤を構築すること","他社へAIモデルを販売すること"],a:0,exp:"利用者にも責務が定められている点が重要です。想定された用途の範囲内で使い、出力を確認する責任があります。"},
+{c:"law",t:"法規制への対応",q:"生成AIに関する法規制やガイドラインへの企業の対応として、最も適切なものはどれか。",o:["改訂が頻繁であることを前提に、定期的に最新版を確認し社内ルールへ反映する","一度確認すれば以後は不要である","海外の規制は一切考慮しない","法務部門のみが把握していればよい"],a:0,exp:"制度・指針ともに更新が続く領域です。改訂を把握し、社内ルールや教育内容へ反映する運用が求められます。"},
+{c:"law",t:"域外適用の確認",q:"海外に拠点や顧客を持つ企業が生成AIを利用する際の留意点として、最も適切なものはどれか。",o:["進出先や顧客所在地の法規制が適用される場合があるため、域外適用の有無を確認する","国内法のみを確認すればよい","海外の規制は努力義務にとどまるため考慮不要である","本社所在地の法令のみが適用される"],a:0,exp:"EU AI ActやGDPRのように域外適用される制度があります。グローバル展開では、関係する法域の要件を整理しておく必要があります。"},
+{c:"law",t:"影響評価",q:"「AI影響評価(アセスメント)」とは何か。",o:["AIシステムが人権・安全・社会に与える影響を事前に評価し、対策を講じること","費用対効果の計算のみ","精度の数値測定のみ","従業員の人事評価"],a:0,exp:"GDPRのDPIAやEU AI ActのFundamental Rights Impact Assessmentなどが代表例です。高リスクなAIの導入前に実施が求められます。"},
+/* ---- ビジネス活用(122) ---- */
+{c:"biz",t:"RAG",q:"RAG(検索拡張生成)の仕組みとして最も適切なものはどれか。",o:["外部の知識ベースから関連文書を検索し、その内容をLLMに与えて回答を生成する","生成モデルのパラメータ数を増やして性能を上げる","ルールベースの質問応答システムのこと","画像生成モデルの別称"],a:0,exp:"Retrieval-Augmented Generationの略。社内文書などの最新・独自情報を回答根拠にできるため、ハルシネーション低減や社内ナレッジ活用の中核技術です。"},
+{c:"biz",t:"埋め込みベクトル",q:"テキストの「埋め込み(埋め込みベクトル)」の説明として最も適切なものはどれか。",o:["文章の意味を数値ベクトルで表現し、意味の近さを計算できるようにしたもの","文書に透かし(ウォーターマーク)を埋め込む技術","テキストを暗号化して保存する方式","テキストを音声データに変換する処理"],a:0,exp:"意味の似た文章はベクトル空間で近い位置になります。この性質を利用して類似検索を行い、RAGの検索部分などに活用されます。"},
+{c:"biz",t:"ベクトルDB",q:"ベクトルデータベースとは何か。",o:["埋め込みベクトルを保存し、高速な類似検索に特化したデータベース","画像だけを保存するデータベース","Excelの社内ファイル置き場","リレーショナルデータベースの別名"],a:0,exp:"意味的に近いベクトルを効率的に探せるため、RAGの核となる部品です。Pinecone、Weaviate、pgvectorなどが知られます。"},
+{c:"biz",t:"LoRA",q:"LoRAの説明として正しいものはどれか。",o:["ベースモデルを固定したまま、追加した少ないパラメータだけを学習させる効率的なファインチューニング手法","新しい通信プロトコル","画像生成モデルの一種","評価ベンチマークの名称"],a:0,exp:"PEFT(パラメータ効率の良いファインチューニング)の一種です。少ないGPUで済み、用途別に切り替えて使える点が強みです。"},
+{c:"biz",t:"AIエージェント",q:"「AIエージェント」とは何か。",o:["目標達成のために、計画を立てツールを使いながら自律的にタスクを実行するAI","人間のカスタマーサポート担当者","営業支援ソフトの総称","IoTデバイスの一種"],a:0,exp:"LLMとツール利用を組み合わせ、タスクを分解して自ら行動します。ファンクションコーリングやエージェント基盤の活用が広がっています。"},
+{c:"biz",t:"ファンクションコーリング",q:"LLM APIの「ファンクションコーリング」とは何か。",o:["モデルが外部機能(検索・計算・予約など)の実行を、適切な形式で要求できる仕組み","音声通話の機能","モデルのパラメータを増やす方法","機能別の学習を指す略語"],a:0,exp:"モデルが関数と引数の指定を出力し、システムが実行して結果を返します。リアルタイム情報や社内システムとの連携の要です。"},
+{c:"biz",t:"API利用",q:"クラウドAPI経由で生成AIを利用する利点として正しいものはどれか。",o:["自社でGPUサーバーを運用せずに済み、最新モデルをすぐ使える","永続的な無料利用が保証されている","インターネット接続が不要になる仕組み","モデルのソースコードが必ず入手できる"],a:0,exp:"APIは初期導入が手軽で常に新しいモデルを使えます。一方、自社構築は秘匿性やカスタマイズ性に優れ、要件に応じて選びます。"},
+{c:"biz",t:"法人プラン",q:"企業が生成AIサービスを導入する際のチェックポイントとして最も適切なものはどれか。",o:["入力データが「学習に使われない」条件や、セキュリティ・SLAを確認する","価格の安さだけを基準にする","ロゴデザインを重視する","事業者のオフィスの立地を重視する"],a:0,exp:"法人向けプランでは学習利用なしの保証、アクセス制御、監査ログなどが提供されるのが一般的です。SSOやデータ保管場所も確認します。"},
+{c:"biz",t:"カスタマーサポート",q:"カスタマーサポート業務で生成AIに期待できる効果として適切なものはどれか。",o:["回答文案の自動作成やナレッジ検索の高速化による応対時間の短縮","問い合わせ件数の完全なゼロ化","誤回答の完全な排除の実現","人間の監督が不要になること"],a:0,exp:"FAQ回答案の作成、オペレーター支援、感情分析などに使われます。人間のチェック体制と精度評価の設計が前提です。"},
+{c:"biz",t:"議事録自動化",q:"会議の議事録自動化を実現する技術の組み合わせとして正しいものはどれか。",o:["音声認識で文字起こしし、LLMで要点・決定事項・ToDoをまとめる","OCRで画像を生成する","翻訳して印刷する","検索してファイリングする"],a:0,exp:"音声認識とLLMの要約を組み合わせるのが典型的な構成です。話者分離や自動翻訳と組み合わせる例も増えています。"},
+{c:"biz",t:"マーケティング",q:"マーケティング文案に生成AIを使うときの適切な運用はどれか。",o:["複数の案を生成させ、人間がファクトチェックとブランドトーンの確認を行う","生成結果は検証せずそのまま公開する","事実関係の確認は省略して進める","競合他社の表現を模倣させる"],a:0,exp:"バリエーションの大量生成やABテストは生成AIの得意分野です。ただしブランド整合性や景品表示法などの観点から人間による確認が不可欠です。"},
+{c:"biz",t:"コーディング支援",q:"コーディング支援AIの実務での使い方として適切なものはどれか。",o:["定型コードの作成、テストコードの生成、コード解説などに活用する","生成されたコードは常に正しいとみなす","セキュリティレビューは不要だと割り切る","ライセンスの確認は不要だと割り切る"],a:0,exp:"生産性向上に有効ですが、バグの混入や学習データ由来のライセンス問題に注意が必要です。必ず人間のレビューを挟みます。"},
+{c:"biz",t:"社内ガイドライン",q:"企業のAI利用ガイドラインに盛り込むべき内容として適切なものはどれか。",o:["利用範囲、機密情報の扱い、確認義務、AI利用の開示ルールなど","社員食堂のメニュー","給与規程","オフィスの座席表"],a:0,exp:"入力禁止情報、確認フロー、対外物でのAI利用の明示などを定めることで、安全な活用とリスク低減を両立させます。技術の進化に合わせた改訂も重要です。"},
+{c:"biz",t:"RAGの整備",q:"RAGの回答精度を高めるために最も重要な基盤はどれか。",o:["知識ベースとなるドキュメントの品質・更新・適切な分割(チャンク設計)","モデルの大きさだけ","画面の配色","キーボードの打鍵速度"],a:0,exp:"「Garbage in, garbage out」。ドキュメントの分割方法、メタデータ付与、鮮度管理の運用が回答品質を大きく左右します。"},
+{c:"biz",t:"運用体制",q:"AIによるレビュー業務で人間の役割として適切なものはどれか。",o:["重要な判断の最終確認と、改善のためのフィードバック","完全に人間を介在させない","ボタンの押下のみ","データの削除のみ"],a:0,exp:"ヒューマン・イン・ザ・ループで品質と説明責任を確保します。人間のフィードバックはモデル改善のデータにもなります。"},
+{c:"biz",t:"コスト管理",q:"API利用の生成AIコストを抑える工夫として適切なものはどれか。",o:["タスクに応じたモデル選定、プロンプトの簡潔化、キャッシュや定型処理の活用","常に最上位モデルを使う","出力を無制限に長くする","コストは管理しない"],a:0,exp:"用途別にモデルを使い分け、キャッシュや小型モデルへの蒸留でコストを最適化します。リクエスト単価の把握が第一歩です。"},
+{c:"biz",t:"セキュリティ設計",q:"社内生成AI基盤のセキュリティ設計で重要なことはどれか。",o:["アクセス制御、利用ログの記録、外部ツール連携時の権限設計","認証なしで全社員に開放する","全員を管理者権限にする","ログは一切残さない"],a:0,exp:"SSOやID管理による権限制限、監査ログ、ファンクション呼び出し時の権限設計がポイントです。DLPとの連携も有効です。"},
+{c:"biz",t:"帳票デジタル化",q:"紙の帳票データを検索可能にする技術の組み合わせとして正しいものはどれか。",o:["OCR・AI-OCRで文字を読み取り、LLMで項目を抽出して構造化する","スキャナで保存するだけ","手入力で転記するだけ","原本をシュレッダーにかける"],a:0,exp:"OCRでテキスト化し、LLMで項目抽出・構造化するのが定番の流れです。ナレッジ化してRAGに繋ぐ構成も多く見られます。"},
+{c:"biz",t:"ベンダー選定",q:"生成AIベンダーの比較で確認すべきこととして最も適切なものはどれか。",o:["モデル性能・データ取扱い方針・サポート・コスト・拡張性を総合的に確認する","価格の安さだけを比較する","オフィスの内装で選ぶ","広告の出稿量で選ぶ"],a:0,exp:"データ利用規約、セキュリティ認証、サポート体制、ロックインの有無などを確認し、実データでのPoCで判断します。"},
+{c:"biz",t:"使い分け",q:"RAGとファインチューニングの使い分けとして適切なものはどれか。",o:["最新・独自知識の参照はRAG、口調や形式の定着はファインチューニングが向く","常にRAGだけを使う","常にファインチューニングだけを使う","どちらも使わない"],a:0,exp:"知識の鮮度と振る舞いの定着は別課題です。併用する構成が一般的です。"},
+{c:"biz",t:"チャンク戦略",q:"RAGの「チャンク設計」とは何か。",o:["文書の分割サイズや重なりを調整し、検索精度を高める設計","画面の配色設計","キーボードの設計","料金の設計"],a:0,exp:"小さすぎると文脈欠落、大きすぎるとノイズ混入します。見出し単位等の分割が定番です。"},
+{c:"biz",t:"ハイブリッド検索",q:"「ハイブリッド検索」とは何か。",o:["意味検索( dense )とキーワード検索( sparse )を組み合わせる手法","2台のPCを並列に使って処理する構成のこと","2つの言語を併用して処理する方法のこと","検索機能の利用を禁止すること"],a:0,exp:"固有名詞と意味の両方に強くなります。リランキングと組み合わせます。"},
+{c:"biz",t:"リランキング",q:"RAGの「リランキング」とは何か。",o:["検索候補を精度の高いモデルで並べ直し、上位の質を上げる処理","料金を並べ直すこと","画面を並べ替えること","データを削除すること"],a:0,exp:"軽量検索→高精度並べ替えの二段構えが定番です。回答精度が大きく改善します。"},
+{c:"biz",t:"クエリ書き換え",q:"RAGの回答精度を上げるクエリ側の工夫はどれか。",o:["質問の言い換え生成や仮回答(HyDE)で検索クエリを補強する","質問を短くすること","検索をやめること","質問を暗号化すること"],a:0,exp:"検索と質問の言葉のズレを埋めます。クエリ拡張とも呼ばれます。"},
+{c:"biz",t:"メタデータ",q:"RAGでメタデータを付与する利点はどれか。",o:["日付・部署・文書種別等で絞り込み、鮮度と適合性を上げられる","保存容量が必ず減少するとみなす","検索精度が必ず低下する","検索工程が不要になるとみなす"],a:0,exp:"フィルタ併用でノイズを減らします。更新日管理とセットで運用します。"},
+{c:"biz",t:"RAG評価",q:"RAGの評価観点として適切な組み合わせはどれか。",o:["検索の適合性・回答の根拠性・流暢さ・拒否の適切さ","画面の色のみ","打鍵速度のみ","利用者の年齢のみ"],a:0,exp:"RAGAS等の枠組みで測ります。根拠への忠実さが核心指標です。"},
+{c:"biz",t:"プロンプトキャッシュ",q:"「プロンプトキャッシュ」とは何か。",o:["共通する長い前文の計算結果を使い回し、遅延と料金を減らす仕組み","画面を保存する機能","データを削除する機能","学習をやり直す機能"],a:0,exp:"システムプロンプト等の固定部分に有効です。事業者の対応状況を確認します。"},
+{c:"biz",t:"セマンティックキャッシュ",q:"「セマンティックキャッシュ」とは何か。",o:["意味的に類似した質問への回答を使い回す仕組み","画面の保存機能","データの削除機能","学習のやり直し"],a:0,exp:"定型質問の高速化・低コスト化に有効です。鮮度管理と併用します。"},
+{c:"biz",t:"マスキング",q:"PIIマスキングパイプラインの役割はどれか。",o:["入力前に個人情報を検出・置換し、漏えいを防ぐ","個人情報を収集して蓄積する","個人情報を公開して共有する","個人情報を販売して利益を得る"],a:0,exp:"正規表現・NER・辞書の組合せで検出します。通過後の目視確認も行います。"},
+{c:"biz",t:"DLP連携",q:"DLPと生成AIの連携の目的はどれか。",o:["機密情報の外部送信を検知・遮断する","機密情報を収集して集める","機密情報を公開して広める","機密情報を販売して稼ぐ"],a:0,exp:"入力データの持出しを水際で防ぎます。AI基盤の前段に配置します。"},
+{c:"biz",t:"SSO/SAML",q:"法人利用でSSO/SAML連携が求められる理由はどれか。",o:["集中した認証・権限管理と監査を実現するため","速度を上げるため","料金を上げるため","容量を増やすため"],a:0,exp:"入退社時の権限反映や多要素認証の統制が可能になります。"},
+{c:"biz",t:"監査ログ",q:"AI利用の監査ログに記録すべきものはどれか。",o:["誰が・いつ・何を入力し、どの機能を使ったか","利用者の趣味や嗜好のこと","利用者の家族構成に関すること","利用の記録は不要だと割り切る"],a:0,exp:"不正調査と利用状況の把握に使います。個人情報を含む場合は閲覧権限を設けます。"},
+{c:"biz",t:"VPC配置",q:"VPC・プライベート配置の利点はどれか。",o:["通信を閉域化し、データの外部露出を抑えられる","費用が必ず無料になるとみなす","処理が必ず速くなるとみなす","運用の管理が不要になるとみなす"],a:0,exp:"金融・医療等の厳格要件で選ばれます。運用負荷との見合いです。"},
+{c:"biz",t:"推論最適化",q:"vLLM等の推論最適化基盤の役割はどれか。",o:["メモリ管理やバッチ化で同時処理量と速度を高める","学習データを増やして対応する","推論の実行を禁止して抑える","利用料金を引き上げて調整する"],a:0,exp:"PagedAttention等の工夫で効率化します。自営GPUの必須知識です。"},
+{c:"biz",t:"バッチ推論",q:"「バッチ推論」が向く用途はどれか。",o:["大量文書の一括要約等の非同期・大量処理","即時応答が必要な対話","リアルタイム通話","緊急対応"],a:0,exp:"単価を抑えられます。即時性と使い分けます。"},
+{c:"biz",t:"オートスケール",q:"推論基盤のオートスケールの目的はどれか。",o:["負荷に応じて台数を増減し、応答性とコストを両立する","稼働台数を固定して運用する","応答を遅くして調整する","コストの制約を無視して運用する"],a:0,exp:"昼夜・繁閑の波に追従します。コールドスタート対策と併用します。"},
+{c:"biz",t:"SLA/SLO",q:"生成AIサービスのSLA/SLO設計で定めるものはどれか。",o:["稼働率・応答時間・誤答率等の目標と対応","画面の色","社食のメニュー","座席表"],a:0,exp:"目標と測定・補償を定めます。外部API依存時の代替策も設けます。"},
+{c:"biz",t:"トークン料金",q:"トークン課金の読み方として正しいものはどれか。",o:["入出力のトークン数×単価で、長い文脈や長い出力ほど高額になる","定額で使い放題が保証される","回数課金である","無料である"],a:0,exp:"入力・出力で単価が違う場合があります。プロンプト節約が直接節約になります。"},
+{c:"biz",t:"ROI/TCO",q:"生成AIのROI・TCO検討で含めるべきものはどれか。",o:["削減工数・品質効果と、利用料・開発運用・教育等の総保有コスト","クラウド利用料のみを計上する","社内教育費のみを計上する","費用対効果の検討は不要である"],a:0,exp:"効果と総コストの比較で投資判断します。小規模検証で単価を掴みます。"},
+{c:"biz",t:"チャージバック",q:"社内のAI利用料の「チャージバック」とは何か。",o:["部門別の利用量に応じて費用を配賦する仕組み","利用料を無料化する仕組み","利用料を値上げする仕組み","配賦制度を廃止する仕組み"],a:0,exp:"利用の可視化で無駄遣いを抑えます。ダッシュボードと併用します。"},
+{c:"biz",t:"KPI例",q:"カスタマーサポートのAI導入KPIの例として適切なものはどれか。",o:["平均応対時間・一次解決率・顧客満足度・誤答率","画面の色","社食の評価","座席の配置"],a:0,exp:"前後比較とAB検証で効果を測ります。誤答率の監視が必須です。"},
+{c:"biz",t:"変革管理",q:"AI導入の変革管理で重要なことはどれか。",o:["現場の不安に寄り添い、役割再設計と教育をセットで進める","現場に押し付けるだけにする","従業員教育は不要だと割り切る","現場の声は無視して進める"],a:0,exp:"定着には運用ルールと成功体験の共有が有効です。"},
+{c:"biz",t:"リテラシー研修",q:"全社AIリテラシー研修に含めるべき内容はどれか。",o:["仕組み・得意不得意・機密管理・事実確認・権利等の基礎","仕組みの説明は不要である","機密管理の説明は不要である","理解度の確認は不要である"],a:0,exp:"利用者全員の底上げが事故防止になります。定期更新が必要です。"},
+{c:"biz",t:"市民開発",q:"「市民開発」とAIの関係はどれか。",o:["非エンジニアが生成AI等で業務アプリを作る動き","市民が自治体を開発すること","非定型の開発を禁止すること","エンジニアだけが行うものとする"],a:0,exp:"ガードレールと支援体制で安全に促進します。シャドーIT化の防止が要点です。"},
+{c:"biz",t:"CoE",q:"AIの「CoE(センターオブエクセレンス)」とは何か。",o:["知見集約・支援・標準化を担う横断組織","営業部門のこと","経理部門のこと","警備部門のこと"],a:0,exp:"PoC支援やガイドライン整備を担います。ガバナンス委員会と連携します。"},
+{c:"biz",t:"ガバナンス委員会",q:"AIガバナンス委員会の役割はどれか。",o:["方針・案件審査・事故対応等の意思決定と監督","営業活動","経理処理","警備"],a:0,exp:"リスクの高い案件の審査機関です。記録の保全が重要です。"},
+{c:"biz",t:"リスク台帳",q:"AIの「リスク台帳」とは何か。",o:["用途ごとのリスクと対策・所有者を一覧管理する台帳","顧客名簿","売上台帳","出勤簿"],a:0,exp:"棚卸しと定期見直しで統制します。モデル台帳と連携します。"},
+{c:"biz",t:"モデル台帳",q:"「モデル台帳(モデルインベントリ)」とは何か。",o:["利用中のモデルと用途・版・所有者・評価を一覧管理する台帳","顧客名簿","売上台帳","出勤簿"],a:0,exp:"版管理と更新判断の基礎です。ライフサイクル管理と連動します。"},
+{c:"biz",t:"LLMOps",q:"「LLMOps」とは何か。",o:["LLM応用の開発・運用・評価・改善を回す実践体系","LLMの利用を禁止する運動","LLM製品の販売手法のこと","LLM利用の廃止手順のこと"],a:0,exp:"プロンプト管理・評価・監視・改善の循環です。MLOpsの発展形です。"},
+{c:"biz",t:"ドリフト監視",q:"運用中のAI監視で見る「ドリフト」とは何か。",o:["入力や出力の傾向変化で、性能劣化の兆候","物理的な漂流","料金の変動","為替の変動"],a:0,exp:"しきい値超過で再学習や停止を判断します。ダッシュボード化が基本です。"},
+{c:"biz",t:"フィードバックループ",q:"運用改善のフィードバックループとは何か。",o:["利用者の評価・修正を集めてプロンプトや知識を改善する循環","利用者の声は無視して進めること","運用の改善を禁止すること","利用者の評価を行わないこと"],a:0,exp:"良い・悪いのボタンや修正履歴が改善資産になります。"},
+{c:"biz",t:"A/Bテスト",q:"AI改修のA/Bテストの狙いはどれか。",o:["新旧を比較して効果と副作用を検証する","新旧を混ぜる","比較しない","検証しない"],a:0,exp:"指標の有意差で拡大判断します。段階公開と併用します。"},
+{c:"biz",t:"シャドー配置",q:"「シャドーデプロイ」とは何か。",o:["本番並列で新版を動かし、応答を比較検証する手法","本番を停止する手法","検証しない手法","旧版を捨てる手法"],a:0,exp:"利用者影響なしに検証できます。カナリア公開の前段に有効です。"},
+{c:"biz",t:"カナリア",q:"「カナリアリリース」とは何か。",o:["一部利用者に先行公開して様子を見る段階公開手法","全員に一斉公開する手法","公開しない手法","旧版に戻す手法"],a:0,exp:"影響を限定して検証します。指標悪化時の停止基準を定めます。"},
+{c:"biz",t:"ロールバック",q:"AI更新のロールバック計画が必要な理由はどれか。",o:["改修で品質劣化や障害が起きた際に旧版へ戻すため","旧版に戻す必要はないとみなす","更新は不可逆で戻せないとみなす","切戻しの計画は不要である"],a:0,exp:"版管理と切戻し手順の整備が必須です。"},
+{c:"biz",t:"データカタログ",q:"「データカタログ」の役割はどれか。",o:["データの所在・定義・所有者・利用条件を整理し、発見と統制を助ける","不要なデータを削除すること","データを販売して利益を得ること","データを隠して秘匿すること"],a:0,exp:"RAGの知識整備の土台です。リネージ管理と併用します。"},
+{c:"biz",t:"ナレッジ運用",q:"社内ナレッジの生成AI活用の運用要点はどれか。",o:["鮮度管理・権限連動・誤り報告の導線を整える","作ったまま放置して運用する","閲覧権限は無視して公開する","誤りの報告は不要だと割り切る"],a:0,exp:"古い手順の参照は事故源です。所有者と更新周期を定めます。"},
+{c:"biz",t:"翻訳 workflow",q:"多言語業務での生成AI活用の要点はどれか。",o:["用語集・文体の統一と人間レビューを組み込む","機械翻訳の結果をそのまま使う","用語の統一は行わないと割り切る","人間のレビューは不要である"],a:0,exp:"対外文書はネイティブ確認が原則です。"},
+{c:"biz",t:"営業提案",q:"営業提案での生成AI活用の注意点はどれか。",o:["顧客固有情報の扱いに注意し、数値・納期は裏取りして提示する","数値の裏取りは不要である","機密情報をそのまま入力する","顧客との約束は適当にする"],a:0,exp:"もっともらしい誤記が信用を損ないます。承認フローを設けます。"},
+{c:"biz",t:"法務レビュー",q:"契約書レビュー支援での生成AI活用の要点はどれか。",o:["論点抽出・条文対照に使い、最終判断は専門家が行う","AIの判断を根拠に締結する","条文の確認は不要である","検討の履歴は残さない"],a:0,exp:"見落とし防止の補助として有効です。専門家の責任で締結します。"},
+{c:"biz",t:"経理業務",q:"経理での生成AI活用例として適切なものはどれか。",o:["請求書の読み取り・仕訳案の作成と人間確認の組合せ","承認を経ない自動支払い","証憑書類を破棄して捨てる","監査への対応を省略する"],a:0,exp:"例外処理の人間確認が必須です。監査証跡を残します。"},
+{c:"biz",t:"製造検査",q:"製造での外観検査AIの要点はどれか。",o:["良品・不良の定義と評価指標を定め、現場運用と接続する","良否の定義は不要である","精度の評価は不要である","現場との連携は不要である"],a:0,exp:"誤検出の影響設計が重要です。人間検査との役割分担を定めます。"},
+{c:"biz",t:"需要予測",q:"小売の需要予測AIの要点はどれか。",o:["販促・季節・天候等の要因を織り込み、誤差の扱いを決める","変動要因は無視して予測する","予測の誤差は考えない","在庫は無限にあるとみなす"],a:0,exp:"予測は幅で捉え、安全在庫と連動します。"},
+{c:"biz",t:"個別指導",q:"教育でのAI個別指導の要点はどれか。",o:["理解度に応じた問いかけと、答えを与えすぎない設計","答えをそのまま教えて与える","指導の記録は残さない","学校の方針は無視して使う"],a:0,exp:"思考を促す対話設計が有効です。利用ルールの確認が前提です。"},
+{c:"biz",t:"障害対応",q:"AI障害時の対応として適切なものはどれか。",o:["影響範囲の特定・旧版への切戻し・原因分析と再発防止を行う","障害の事実を隠蔽して伏せる","再発防止の検討は不要である","対応の記録は残さない"],a:0,exp:"ポストモーテムで学習します。SLAに基づく報告を行います。"},
+{c:"biz",t:"RAGの歴史",q:"RAGの歴史と発展の説明として正しいものはどれか。",o:["2020年の論文を起点に検索と生成の組合せとして発展し、社内活用の核になった","古代から存在した技術である","2024年に消滅した技術である","発展の歴史は存在しない"],a:0,exp:"検索拡張生成の考え方が定着しました。ベクトルDB等の周辺技術と共に進化しています。"},
+{c:"biz",t:"エージェント事例",q:"AIエージェントのツール事例として挙げられるものはどれか。",o:["GenSpark・Manus・Skywork AI等","表計算ソフト","画像圧縮ソフト","OS"],a:0,exp:"2026年シラバスの例示です。MCP等の外部連携と併せて押さえます。"},
+{c:"biz",t:"動画の業務利用",q:"動画生成AIの業務利用例として適切なものはどれか。",o:["マニュアル動画や広告素材の下書きに使い、人間が確認する","人間の確認なしで公開する","権利関係の確認は不要である","内容の検証は不要である"],a:0,exp:"Sora・Veo3等の動向と併せた理解が重要です。肖像・著作物の確認が必須です。"},
+{c:"biz",t:"活用現状",q:"日本企業における生成AIの業務活用の現状として、各種調査から読み取れる傾向として最も適切なものはどれか。",o:["効果を実感する企業が多いが用途は文章作成・要約等の補助業務中心","ほとんどの企業が基幹業務の全面自動化を既に完了している","効果を実感する企業はごく少数で活用はほぼ進んでいない","データ分析やコード生成など高度業務での活用が最も多い"],a:0,exp:"導入の是非より使いこなしに論点が移りつつある一方、活用の中身は判断の手前の補助業務中心という段階にある。"},
+{c:"biz",t:"規模間格差",q:"企業規模による生成AI活用の差に関する一般的な傾向として、適切なものはどれか。",o:["大企業の方が活用率が高く中小企業との間に差がある","中小企業の方が大企業より活用率が高い傾向がある","企業規模による活用率の差はほとんど見られない","規模が大きいほど活用率が低くなる傾向が強い"],a:0,exp:"人材・予算・ガバナンス体制の差が要因とされる。同一企業内でも使いこなせる社員との格差拡大が課題である。"},
+{c:"biz",t:"成熟段階",q:"生成AI活用の成熟段階に関する一般的な整理として、順序が適切なものはどれか。",o:["個人の作業効率化から業務組込へ進み事業製品へ実装する","事業製品への実装から個人効率化へ進み業務組込に至る","業務組込から事業製品実装へ進み個人効率化に至る","段階的な順序はなく各社が無秩序に導入を進める"],a:0,exp:"守りの活用(効率化)から攻めの活用(事業実装)へ段階的に進むという整理が一般的で、各段階で必要なガバナンス水準も変化する。"},
+{c:"biz",t:"導入課題",q:"企業が生成AIの導入で認識している課題として、各種調査で上位に挙げられるものはどれか。",o:["出力情報の正確性への懸念と専門人材・ノウハウの不足","利用料金の高さと応答速度の遅さへの不満","日本語への対応不足と利用できる端末の少なさ","導入ベンダーの知名度不足とサポート窓口の対応"],a:0,exp:"正確性への懸念、人材不足、活用すべき業務範囲が分からないことなどが上位を占め、技術より運用面の課題が中心である。"},
+{c:"biz",t:"利用領域",q:"生成AIの導入が進んでいる業務領域の傾向として、最も適切なものはどれか。",o:["文章作成・要約・校正など判断の手前にある業務が中心","人事評価の最終決定など権限を伴う判断業務が中心","設備の物理的な制御など現場操作を伴う業務が中心","経営の最終意思決定など責任を伴う判断業務が中心"],a:0,exp:"責任を伴う判断の自動化ではなく作業の補助から普及が進んでおり、効果とリスクのバランスから見ても妥当な進み方である。"},
+{c:"biz",t:"社内格差",q:"同一企業内で生成AIの活用格差が生じることの問題点として、最も適切なものはどれか。",o:["業務品質や生産性のばらつきが拡大し全社効果が限定される","ネットワーク通信量が増大しシステム障害が多発する","ライセンス費用が自動的に削減され予算管理が混乱する","データ保管容量が不足し業務記録が保存できなくなる"],a:0,exp:"一部の社員だけが使いこなす状態では全社的効果につながらないため、教育と事例共有による底上げが必要である。"},
+{c:"biz",t:"企業利用の観点",q:"生成AIの利用が個人利用から企業利用へ広がる過程で、新たに重要となった観点はどれか。",o:["情報取扱いルールや責任の所在等のガバナンス面の整備","利用端末の画面サイズや解像度の標準化への対応","利用者の年齢層や役職に応じた端末の配布計画","入力デバイスの種類やキーボード配列の統一化"],a:0,exp:"個人利用では自己責任で済んだ事項も企業では組織の責任となり、統制の仕組みが導入の前提となる。"},
+{c:"biz",t:"調査引用",q:"生成AIに関する各種調査の数値を業務資料で引用する際の適切な対応はどれか。",o:["調査主体・時点・対象条件を明記し一次情報で確認する","数値のみを記載し出典や調査条件は省略して示す","複数調査の数値を出典なく合算して傾向を示す","生成AIが出力した数値を検証せずそのまま引用する"],a:0,exp:"調査ごとに対象や設問定義が異なるため単純比較はできず、出典と時点の明記が資料の信頼性を担保する。"},
+{c:"biz",t:"導入率と活用度",q:"生成AIの普及状況を語る際の適切な理解として、最も適切なものはどれか。",o:["導入していても活用が浅い場合があり両者は別の指標である","導入率が高ければ活用も必ず深まっているといえる","導入率の高さが企業の競争力を直接決定づける","活用の深さは測定不可能で把握する手段がない"],a:0,exp:"アカウント配布だけの状態と業務プロセスに組み込まれた状態では効果が大きく異なり、利用頻度や適用業務数などで実態を把握する。"},
+{c:"biz",t:"成果領域",q:"生成AIの業務活用として、現時点で比較的成果が出やすいとされる領域はどれか。",o:["文章の作成・要約・翻訳・校正といった作業補助","法的責任を伴う最終意思決定の自動化","人事評価の結果確定と通知の自動化","精密作図や厳密な数値計算の完全自動化"],a:0,exp:"判断の手前にある補助業務での活用が中心であり、最終意思決定や人の権利に関わる判断を委ねず、精密作図・計算は専用ツールと役割分担するのが現実的である。"},
+{c:"biz",t:"事例共有",q:"社内で生成AIの活用事例を共有する取り組みの意義として、最も適切なものはどれか。",o:["有効な使い方が水平展開され試行錯誤の重複を減らせる","利用者の活用度を評価し人事査定に反映できる","共有した事例がAIの追加学習データとして蓄積される","事例共有の実績に応じて利用料金が割引される"],a:0,exp:"活用の巧拙による社内格差を埋める有効な手段であり、失敗事例やヒヤリハットの共有もリスク低減の観点で価値がある。"},
+{c:"biz",t:"サポート導入",q:"生成AIを活用したカスタマーサポートの導入において、留意すべき点として最も適切なものはどれか。",o:["誤回答が顧客に届くため回答範囲限定や有人への切替えを設計する","24時間対応が可能になるため人による対応は不要になる","顧客の個人情報は正確な回答のため自由に入力してよい","有人対応の記録は不要でありAIの回答履歴のみ残す"],a:0,exp:"顧客接点は誤りの影響が大きい領域であり、回答可能範囲の限定、根拠文書に基づく回答(RAG)、有人対応への切替え設計が要点となる。"},
+{c:"biz",t:"定着阻害",q:"生成AIの導入において、現場の利用が定着しない典型的な原因として最も適切なものはどれか。",o:["自分の業務への使い道が分からず活用像を持てないこと","生成AIの応答速度が遅く業務の制限時間に間に合わないこと","生成AIが日本語に対応しておらず英語の習得が必須なこと","利用できる端末が社内に存在せず新規調達が必須なこと"],a:0,exp:"ツールを配るだけでは定着せず、業務に即したユースケース提示、テンプレート配布、身近な成功事例の共有が定着を後押しする。"},
+{c:"biz",t:"業務組込",q:"生成AIを業務プロセスに組み込む段階の取り組みとして、最も適切なものはどれか。",o:["個人利用を超えて定型業務の流れに組み込み効果を測定する","利用者各自が好みの方法で自由に使う状態を維持する","導入したツールの利用状況は把握せずに運用を続ける","効果が出るまで業務の流れの見直しは一切行わない"],a:0,exp:"個人の生産性向上から組織の業務プロセス改善へ進むことで効果が拡大し、RAGによる社内ナレッジ活用もこの段階の典型施策である。"},
+{c:"biz",t:"エージェント権限",q:"AIエージェントの業務活用が広がる段階で、新たに重要度が増す課題として最も適切なものはどれか。",o:["自律処理に対する権限設計や操作記録と責任範囲の明確化","応答速度の向上と利用料金の引き下げ交渉","対応言語の拡充と音声入力機能の追加","画面デザインの改善と操作マニュアルの整備"],a:0,exp:"AIが自ら外部システムを操作するため誤動作等の影響範囲が広がり、最小権限の原則と監査可能性の確保が前提となる。"},
+{c:"biz",t:"製造業活用",q:"製造業における生成AIおよびAIの活用例として、最も適切でないものはどれか。",o:["生成AIによる製品の最終的な安全性判定の自動確定","作業手順書やマニュアルの下書き作成支援","設備の稼働データを用いた異常検知の実施","不具合報告の分類と傾向の整理・可視化"],a:0,exp:"安全性に関わる最終判定を委ねることは避けるべきであり、文書作成支援や情報整理など人の判断を補助する用途が適している。"},
+{c:"biz",t:"営業活用",q:"営業部門における生成AIの活用例として、最も適切なものはどれか。",o:["提案書のたたき台作成や商談記録の整理","顧客の与信判断の最終決定と通知","契約締結の審査省略と自動実行","売上目標の自動確定と部門への割当て"],a:0,exp:"資料作成や情報整理の効率化が中心であり、契約や与信など法的・金銭的な責任を伴う判断は人が行う。"},
+{c:"biz",t:"人事利用",q:"人事部門で生成AIを利用する際、特に慎重な検討が必要な用途はどれか。",o:["採用選考における候補者の合否判断","募集要項の文案作成と表現の改善","研修教材の構成案作成と内容整理","社内問合せへの一次回答文案の作成"],a:0,exp:"採用は人の権利に直接影響する領域であり、学習データの偏りによる差別的取扱いのリスクがあるため公平性の検証と説明可能性の確保が求められる。"},
+{c:"biz",t:"情シス活用",q:"情報システム部門における生成AIの活用例として、最も適切なものはどれか。",o:["問合せ一次回答案の作成や手順書・文書の整備","本番環境への変更作業の自動適用と反映","セキュリティ事故の最終判断のAIへの委任","システムへのアクセス権限の自動付与"],a:0,exp:"ドキュメント整備や回答案作成は効果が出やすい領域であり、本番環境の変更や権限付与は承認プロセスを経た人の判断が必要である。"},
+{c:"biz",t:"効果報告",q:"生成AIの活用によって「業務時間が削減された」と報告された場合の適切な受け止め方はどれか。",o:["測定方法と範囲を確認し品質への影響も併せて評価する","報告された数値をそのまま全社効果として採用する","削減時間のみを評価指標として拡大を判断する","品質は考慮せず時間削減だけで導入を拡大する"],a:0,exp:"時間短縮が品質低下や手戻り増加を伴っていないかの確認が必要であり、定量・定性の両面での評価が求められる。"},
+{c:"biz",t:"導入手順",q:"企業が生成AIを導入する際の進め方として、一般的に推奨されるアプローチはどれか。",o:["効果とリスクを見極めやすい業務から小さく試し段階的に広げる","全社の基幹業務に一斉に導入し短期間で全社的な成果を出す","経営層のみが利用し現場への展開は一切行わない","効果測定を行わず利用者の主観的評価のみで判断する"],a:0,exp:"スモールスタートによりリスクを限定しながらノウハウを蓄積でき、対象選定→小規模試行→効果とリスク確認→標準化と展開という流れが基本である。"},
+{c:"biz",t:"定着施策",q:"生成AI活用を組織に定着させる上での施策として、適切でないものはどれか。",o:["利用ルールを定めず各部門の裁量に完全に委ねる","入力してよい情報の範囲を明示した指針を整備する","全社的なリテラシー教育を実施し底上げを図る","活用事例を部門横断で共有する仕組みを作る"],a:0,exp:"ルール不在はシャドーAIや情報漏洩を招くため、ガイドライン整備・教育・事例共有の三点が定着の基本施策である。"},
+{c:"biz",t:"効果測定",q:"生成AI導入の効果測定に関する考え方として、最も適切なものはどれか。",o:["削減時間や品質指標等のKPIを定め導入前後を比較する","利用者の満足度が高ければ効果測定は不要である","導入コストのみを管理すれば効果は十分に把握できる","効果は定性的にしか測れないため測定は行わない"],a:0,exp:"作業時間削減、処理件数、手戻り率など定量指標を事前に定めることで、投資判断と横展開の根拠が得られる。"},
+{c:"biz",t:"指針の優先度",q:"生成AIの全社導入にあたり、利用ガイドラインに定める内容として優先度が最も低いものはどれか。",o:["利用者が使用するPCの推奨壁紙の設定","入力してよい情報と禁止する情報の区分","出力内容を人が確認すべき業務の範囲","利用を認める生成AIサービスの一覧"],a:0,exp:"ガイドラインの中核は「何を入力してよいか」「どこまで人が確認するか」「どのサービスを使ってよいか」の三点であり、業務遂行に影響しない事項は要点をぼやけさせる。"},
+{c:"biz",t:"シャドーAI対策",q:"シャドーAIへの対策として、最も実効性が高いと考えられるものはどれか。",o:["業務で使える承認済み環境を整備し併せてルールを周知する","生成AIの利用を全面的に禁止し私用端末も統制する","違反者への罰則のみを強化し検知体制は整備しない","特に対策を講じず現場の判断に一任して様子を見る"],a:0,exp:"全面禁止は利用を地下に潜らせかえって統制を失わせるため、安全に使える正規ルートの提供が根本的な解決策である。"},
+{c:"biz",t:"幻覚対策",q:"生成AIの業務活用を進める企業が、ハルシネーション対策として組織的に取るべき施策として最も適切なものはどれか。",o:["人が確認すべき範囲を定め確認手順を業務過程に組み込む","出力の正確性は利用者個人の注意力に委ねて運用する","誤りを出さないモデルのみを選定して利用を限定する","誤りの懸念があるため出力を一切業務に使用しない"],a:0,exp:"ハルシネーションを完全に排除できるモデルは存在しないため、仕組みとして検証工程を組み込むことが現実的な対策である。"},
+{c:"biz",t:"費用対効果",q:"生成AIの導入検討において「費用対効果」を考える際の観点として、適切でないものはどれか。",o:["導入自体が目的であり効果は考慮しない","ライセンス費用や基盤構築費等のコスト","削減できる作業時間の金額換算による評価","品質向上や納期短縮等の間接的な効果"],a:0,exp:"手段の目的化は導入失敗の典型パターンであり、解決したい業務課題を起点に定量・定性の両面で効果を評価する。"},
+{c:"biz",t:"管理体制",q:"生成AIの活用が進むなかで、企業に求められるガバナンス体制として最も適切なものはどれか。",o:["利用ルール・承認・監視・相談窓口を整え継続的に見直す","一度ルールを策定すれば以後の見直しは不要である","情報システム部門のみで完結させ他部門は関与させない","技術的な対策のみを実施し運用面の整備は行わない"],a:0,exp:"技術・ルールとも変化が速い領域であり、事業部門・法務・情報セキュリティが連携し定期的に見直す体制が求められる。"},
+{c:"biz",t:"規則策定",q:"生成AIの利用ルールを策定する際の進め方として、最も適切なものはどれか。",o:["現場の利用実態を把握し実行可能な水準のルールを定める","現場を確認せず最も厳格な禁止事項のみを定める","他社のルールをそのまま転用して自社に適用する","ルールを策定せずその都度の判断で運用する"],a:0,exp:"実態と乖離したルールは形骸化しかえって統制を損なうため、守れるルールを定め運用しながら見直すことが重要である。"},
+{c:"biz",t:"実証実験",q:"生成AI導入のPoC(実証実験)を行う際、あらかじめ定めておくべき事項として最も適切なものはどれか。",o:["評価指標と本格導入へ進む判断基準","実証に参加する社員の座席配置と役割分担","実験に使用するPCのメーカーと機種選定","実験開始の社内告知の方法と周知文面"],a:0,exp:"評価基準を定めずに試行すると成否判断ができずPoC止まりに陥るため、次の段階へ進む条件を事前に合意しておく。"},
+{c:"biz",t:"利用監視",q:"生成AIの利用状況をモニタリングする目的として、最も適切なものはどれか。",o:["不適切利用の検知と効果的な活用事例の把握に役立てる","利用者個人の評価や処分のために監視記録を活用する","通信費を削減するための利用制限の根拠とする","契約ライセンス数を減らすための削減根拠とする"],a:0,exp:"統制とともに活用促進のための実態把握という側面もあり、監視目的が過度に強調されると利用が萎縮する点にも配慮が必要である。"},
+{c:"biz",t:"人材課題",q:"生成AIの導入にあたり、人材面で組織が直面する代表的な課題として最も適切なものはどれか。",o:["活用を推進できる専門人材やノウハウが不足していること","AIが人材採用の合否判定を自動的に行ってしまうこと","従業員の通信環境が一律に整備され差異がないこと","AIの利用により社内の学習データが不足すること"],a:0,exp:"各種調査でも専門人材・ノウハウ不足は上位課題であり、教育体制と相談窓口の整備、活用できる人材の裾野拡大が実務上の打ち手となる。"},
+{c:"biz",t:"リスキリング",q:"「リスキリング」の説明として最も適切なものはどれか。",o:["技術や事業環境の変化に対応し新しい技能を学び直すこと","業務量を削減して労働時間を短縮する取組みのこと","従業員を別の企業へ転籍させる人事施策のこと","人員配置の決定や異動案の作成を自動化する仕組み"],a:0,exp:"生成AIの普及に伴い、AIを前提とした業務遂行能力の獲得が企業の人材戦略における重要テーマとなっている。"},
+{c:"biz",t:"AI推進法",q:"2025年に成立した日本のAI推進法(人工知能関連技術の研究開発及び活用の推進に関する法律)の特徴として、最も適切なものはどれか。",o:["罰則を伴わず技術革新の促進を重視した柔軟な枠組みである","違反事業者に高額の制裁金を科す厳格な規制である","生成AIの商用利用を全面的に禁止する法律である","EUのAI法と同一の条文構成を採用した法律である"],a:0,exp:"日本は規制より推進を重視した枠組みを選択し、国の責務や基本計画の策定などを定めており、詳細な行為規範はAI事業者ガイドライン等で補完される構造である。"},
+{c:"biz",t:"社員教育",q:"生成AI活用における「AIリテラシー教育」で扱うべき内容として、優先度が最も低いものはどれか。",o:["ニューラルネットワークの数式的な導出","入力してはいけない機密情報の具体例","誤情報生成の存在と出力の確認方法","プロンプトの基本的な書き方と工夫"],a:0,exp:"利用者向け教育では安全な使い方と限界の理解が中心であり、数理的な詳細は開発者向けの内容でリテラシー教育の主眼ではない。"},
+{c:"biz",t:"開発支援策",q:"「GENIAC」など国の支援施策が目指すものとして、最も適切なものはどれか。",o:["国内の基盤モデル開発や計算資源確保など開発力の強化","国内での生成AIの利用を制限し統制を強化すること","海外製モデルの輸入を禁止し国産に切替えること","AI関連企業への課税を強化し財源を確保すること"],a:0,exp:"日本は規制よりも推進・支援を重視する政策方針を取っており、開発基盤の整備や人材育成への支援が進められている。"},
+{c:"biz",t:"教育影響",q:"生成AIの普及が教育分野に与える影響として、議論されている論点はどれか。",o:["学習者の思考力育成とAI利用の適切なバランスの確保","教室の照明設備の更新と学習環境の整備計画","登下校の時間帯の変更と通学手段の見直し","給食メニューの多様化と栄養管理の改善策"],a:0,exp:"課題をAIに任せきりにすると学習効果が損なわれる一方、適切な活用は理解を深める助けにもなり、利用のルール作りが各教育機関で進められている。"},
+{c:"biz",t:"情報格差",q:"AIの活用に関して、国際的に議論されている「デジタルデバイド」の論点として最も適切なものはどれか。",o:["AIの利用可否により機会や生産性の格差が拡大すること","通信ケーブルの敷設費用が高騰し整備が遅れること","情報端末の生産国に偏りが生じ供給が不安定なこと","プログラミング言語の種類が増加し学習が難化すること"],a:0,exp:"国家間・企業間・個人間のいずれにおいても格差が指摘されており、教育機会の提供とアクセスの確保が対応策の柱である。"},
+{c:"biz",t:"創作と権利",q:"生成AIの普及が創作活動に与える影響として、議論されている論点はどれか。",o:["創作者の権利保護とAI学習での著作物利用のバランス","絵具や画材の価格変動と調達手段の安定化","展示会場の確保と予約手続きの簡素化対策","美術館の開館時間の延長と入館料の見直し"],a:0,exp:"著作権法第30条の4をめぐる議論や権利者への対価還元のあり方が検討課題となっており、国内外で制度の見直しが進んでいる。"},
+{c:"biz",t:"研修意義",q:"企業が従業員向けにAIリテラシー教育を行う意義として、最も適切なものはどれか。",o:["活用の裾野を広げると同時に情報漏洩等の危険を低減できる","従業員の活用度を評価し人事選別に活用できる","教育の実施によりAIモデルの学習精度が向上する","研修の実施によりAIの利用ライセンス費用を削減できる"],a:0,exp:"推進とリスク管理は表裏一体であり、使い方と注意点を同時に伝えることで安全な活用が広がる。"},
+{c:"biz",t:"テンプレート標準化",q:"プロンプトを社内で標準化・テンプレート化する主な利点として適切でないものはどれか。",o:["生成結果の正確性が100%保証される","担当者によるアウトプットの品質差を減らせる","禁止事項や確認手順を組み込んで運用ルールを徹底しやすい","ノウハウを組織資産として蓄積できる"],a:0,exp:"テンプレート化は品質の平準化とノウハウ共有に有効だが、ハルシネーションの可能性は残るため人による確認は依然として必要である。"},
+{c:"biz",t:"社外文書のたたき台",q:"生成AIに社外向け文章のたたき台を作らせる場合の進め方として、最も適切なものはどれか。",o:["目的・読み手・盛り込む要素を伝えて構成案から作らせ、人が内容を確認・修正して仕上げる","出力された文章をそのまま送付する","AIには一切関与させない","文字数だけ指定して全面的に任せる"],a:0,exp:"構成案の段階で方向性を確認すると手戻りが減る。事実確認と最終責任は人が負うという前提は変わらない。"},
+{c:"biz",t:"機密情報の入力判断",q:"機密情報を含む資料の要約をAIに依頼する場合の適切なプロンプト作成方針はどれか。",o:["固有名詞・数値をダミーに置き換えるか、承認された環境で組織のルールに従って処理する","機密であることを冒頭に明記すれば任意のサービスに入力してよい","「この情報は外部に出さないでください」と指示すれば安全である","要約であれば機密情報の入力には当たらない"],a:0,exp:"プロンプト内での指示はデータの送信そのものを取り消さない。入力可否の判断が先であり、マスキングか承認環境の利用が現実的な対応である。"},
+{c:"biz",t:"FAQ作成とRAG",q:"生成AIを用いた社内FAQ作成において、精度を高める工夫として最も適切なものはどれか。",o:["実際の問い合わせ履歴と社内規程を参照情報として与え、その範囲で回答を作らせる","AIの一般知識のみで作成させる","質問だけを与えて回答を推測させる","出力を確認せずそのまま公開する"],a:0,exp:"自社固有の情報は一般知識では補えない。根拠資料を与えたうえで作成し、所管部門が内容を確認する流れが基本である。"},
+{c:"biz",t:"不得意・計算",q:"生成AIに数値計算を含む分析を依頼する際の適切な対応はどれか。",o:["計算結果は表計算ソフト等で検算し、AIには考え方の整理や手順の提示を任せる","AIの計算結果をそのまま採用する","計算過程を示させれば検算は不要である","数値が含まれる依頼は一切しない"],a:0,exp:"LLMは厳密な計算を苦手とする。計算は専用ツール、論点整理や手順設計はAIという役割分担が実務的である。"},
+{c:"biz",t:"プロンプト共有",q:"社内でプロンプトを共有・蓄積する取り組みの効果として、最も適切なものはどれか。",o:["有効な指示の型が再利用され、個人差による品質のばらつきを抑えられる","AIの学習データが増える","利用料金が無料になる","ハルシネーションが発生しなくなる"],a:0,exp:"プロンプトは業務ノウハウそのものである。テンプレートとして整備し、注意事項や確認手順を組み込むことで安全性と品質を同時に高められる。"},
+{c:"biz",t:"企画書のたたき台",q:"生成AIを用いて企画書のたたき台を作成する場合の適切な進め方はどれか。",o:["目的・対象・制約を伝えて構成案を作らせ、内容は自ら検証・肉付けする","出力をそのまま企画書として提出する","AIに企画の採否まで判断させる","市場データをAIに推測させて記載する"],a:0,exp:"構成の整理には有効だが、事実やデータは一次情報で確認する。採否の判断は人が責任を持って行う。"},
+{c:"biz",t:"問い合わせ返信案",q:"生成AIに問い合わせ対応の返信案を作らせる際の留意点として、最も適切なものはどれか。",o:["社内規程や過去の対応方針と整合しているかを確認したうえで送信する","出力をそのまま送信する","顧客の個人情報を含めて任意のサービスに入力する","確認者を定めずに運用する"],a:0,exp:"顧客への発信は組織の責任である。根拠となる方針との整合確認と、個人情報の取り扱いへの配慮が必要である。"},
+{c:"biz",t:"テンプレートの必須要素",q:"生成AIを業務に導入する際、プロンプトの標準テンプレートに組み込むべき要素として最も適切なものはどれか。",o:["入力してはいけない情報の注意書きと、出力確認の手順","作成者の座席番号","使用する端末の型番","作成日時のみ"],a:0,exp:"テンプレートは運用ルールを埋め込む器として機能する。注意事項を明記することで教育の補完にもなる。"},
+{c:"biz",t:"仕上げ工程",q:"生成AIの出力を業務文書として仕上げる際の工程として、最も適切なものはどれか。",o:["事実確認 → 社内規程との整合確認 → 表現の調整 → 承認","表現の調整のみを行い提出する","事実確認を省略し承認のみ行う","出力をそのまま承認なしで公開する"],a:0,exp:"AIの出力はたたき台である。正確性・整合性・表現の3観点を確認し、所定の承認を経て確定させる。"},
+{c:"biz",t:"時短しない時の確認",q:"生成AIを使った資料作成で、作業時間が想定ほど短縮されない場合に確認すべき点はどれか。",o:["指示が曖昧で手戻りが多発していないか、プロンプトの型が整備されているか","端末の処理速度","オフィスの照明","利用時間帯"],a:0,exp:"曖昧な指示による試行錯誤は時間を浪費する。有効なプロンプトの型を整備・共有することが改善の近道である。"},
+{c:"biz",t:"手順書作成",q:"生成AIを活用した業務手順書の作成において、最も適切な進め方はどれか。",o:["実際の作業者への確認を経て、現場の実態と齟齬がないか検証する","AIの出力をそのまま正式版とする","現場確認は省略し早期に配布する","過去の手順書は参照しない"],a:0,exp:"手順書は実際の作業と一致していることが前提である。AIは構成や文章化の効率化に役立つが、内容の妥当性は現場で確認する。"},
+{c:"biz",t:"利用者の最終責任",q:"生成AIの業務活用において、利用者が最終的に負うべき責任として最も適切なものはどれか。",o:["出力内容を確認し、業務上の成果物として妥当かを判断する責任","モデルの学習精度を高める責任","サービスの稼働を維持する責任","他社の利用状況を把握する責任"],a:0,exp:"AIは道具であり、成果物の品質と内容についての責任は利用者と組織にある。この前提が業務運用の基礎となる。"},
+{c:"biz",t:"MCP",q:"MCP(Model Context Protocol)とは何か。",o:["AIモデルが外部ツールやデータソースに接続する方法を標準化するオープン仕様","画像生成専用の通信規格","評価ベンチマークの名称","データセンター内のネットワーク機器"],a:0,exp:"2024年にAnthropicが提唱した、AIアプリと外部リソースを繋ぐ統一コネクタのような仕様です。対応ツール・サービスのエコシステムが広がっています。"},
+];
+const QUESTIONS = RAW.map((q,i)=>({...q,id:i}));
+
+/* ================= 共通 ================= */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle = arr => { const a=[...arr]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; };
+const fmtTime = ms => { const s=Math.floor(ms/1000); return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); };
+const PASS = 80;
+const KEY = "genai_exam_v2";
+const loadStore = () => { try{ return Object.assign({best:0,history:[],muted:false,wrongIds:[],bookmarks:[],days:{}}, JSON.parse(localStorage.getItem(KEY))||{}); }catch(e){ return {best:0,history:[],muted:false,wrongIds:[],bookmarks:[],days:{}}; } };
+const saveStore = d => { try{ localStorage.setItem(KEY, JSON.stringify(d)); }catch(e){} };
+let store = loadStore();
+
+/* ================= サウンド ================= */
+let actx = null;
+function beep(freq, dur, type="sine", gain=.07, delay=0){
+  if(store.muted) return;
+  try{
+    actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    const t = actx.currentTime + delay;
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type=type; o.frequency.value=freq; g.gain.value=gain;
+    g.gain.setValueAtTime(gain,t); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+dur+.02);
+  }catch(e){}
+}
+const sfx = {
+  click:()=>beep(520,.05,"triangle",.05),
+  ok:()=>{beep(660,.09,"sine",.07);beep(990,.14,"sine",.07,.09);},
+  ng:()=>beep(150,.2,"square",.06),
+  stamp:()=>beep(110,.25,"sawtooth",.09),
+};
+
+/* ================= 画面切替 ================= */
+function show(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  const el=$(id); void el.offsetWidth; el.classList.add("active");
+  window.scrollTo({top:0});
+}
+
+/* ================= 状態 ================= */
+const S = { modeKey:"mix", practice:true, pool:[], idx:0, answers:[], answered:false, correct:0,
+  t0:0, timer:null, limit:0, timedOut:false, lastWrong:[], lastTime:"", runWrong:0, runFixed:0, flags:[] };
+
+/* ================= ミス箱・ブックマーク ================= */
+function markWrong(id){ const w=store.wrongIds; if(!w.includes(id)) w.push(id); saveStore(store); }
+function unmarkWrong(id){ store.wrongIds=store.wrongIds.filter(x=>x!==id); saveStore(store); }
+function isBm(id){ return (store.bookmarks||[]).includes(id); }
+function toggleBm(id){ const b=store.bookmarks||(store.bookmarks=[]); const i=b.indexOf(id); if(i===-1) b.push(id); else b.splice(i,1); saveStore(store); return i===-1; }
+function unmarkBm(id){ store.bookmarks=(store.bookmarks||[]).filter(x=>x!==id); saveStore(store); }
+
+/* ================= スタート画面 ================= */
+function buildStart(){
+  const counts = {}; QUESTIONS.forEach(q=>counts[q.c]=(counts[q.c]||0)+1);
+  $("fieldList").innerHTML = Object.keys(CATS).map(k=>
+    `<div class="field-row"><span class="dot" style="background:var(--${CAT_COLOR[k]})"></span>${CATS[k].name}<span class="cnt">${counts[k]}問</span></div>`
+  ).join("");
+  $("catList").innerHTML = Object.keys(CATS).map(k=>
+    `<label class="pick"><input type="checkbox" class="cat-cb" value="${k}" checked><span class="bubble" aria-hidden="true"></span><span class="pick-label">${CATS[k].name}</span><span class="cnt">${counts[k]}問</span></label>`
+  ).join("");
+  document.querySelectorAll(".cat-cb").forEach(cb=>cb.addEventListener("change",updateCounts));
+  $("toggleCats").textContent = "全解除";
+  document.querySelectorAll(".mode-card.armed").forEach(b=>b.classList.remove("armed"));
+  updateCounts(); renderHistory();
+}
+function selectedCats(){
+  let sel=[...document.querySelectorAll(".cat-cb:checked")].map(c=>c.value);
+  if(!sel.length) sel=Object.keys(CATS);
+  return sel;
+}
+function updateCounts(){
+  const sel = selectedCats();
+  renderSubs(sel);
+  const subs = selectedSubs();
+  const pool = QUESTIONS.filter(q=>sel.includes(q.c)&&(subs?subs.includes(qSub(q)):true));
+  const eligible = pool.length;
+  const nWrong = store.wrongIds.length;
+  $("cnt-mock").textContent = Math.min(60,QUESTIONS.length)+"問";
+  $("cnt-cat").textContent = eligible+"問";
+  $("cnt-quick").textContent = Math.min(10,QUESTIONS.length)+"問";
+  $("cnt-mix").textContent = Math.min(20,QUESTIONS.length)+"問";
+  $("cnt-review").textContent = nWrong+"問";
+  $("reviewCard").disabled = nWrong===0;
+  const nBm = (store.bookmarks||[]).length;
+  $("cnt-bm").textContent = nBm+"問";
+  $("bmCard").disabled = nBm===0;
+  $("bmChip").textContent = nBm? `🔖 ${nBm}問保存中` : "";
+  $("bmChip").style.display = nBm? "" : "none";
+  $("wrongChip").textContent = nWrong? `❌ ミス箱に ${nWrong} 問たまっています` : `ミス箱は空です。素晴らしい!`;
+  const allOn = [...document.querySelectorAll(".cat-cb")].every(c=>c.checked);
+  $("toggleCats").textContent = allOn? "全解除" : "全選択";
+  $("catSelCount").textContent = `${sel.length}/5分野選択中`+(subs?`・${subs.length}中項目に絞り込み`:"")+`・分野別${eligible}問`;
+  const nq = catLimit==="all"? eligible : Math.min(catLimit,eligible);
+  $("startCatBtn").textContent = subs? `選択した${subs.length}中項目から${nq}問で開始 ▶` : `選択した${sel.length}分野から${nq}問で開始 ▶`;
+}
+let catLimit=20;
+document.querySelectorAll(".count-btn2").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".count-btn2").forEach(x=>x.classList.toggle("on",x===b));
+  catLimit = b.dataset.n==="all" ? "all" : +b.dataset.n;
+  sfx.click(); updateCounts();
+}));
+function subCount(id){ return QUESTIONS.filter(q=>qSub(q)===id).length; }
+let subOff=new Set();
+let subOpen=false;
+function renderSubs(sel){
+  sel = sel || selectedCats();
+  $("subList").innerHTML = `<p class="sec-hint" style="margin-top:0"><span class="on-off">中項目で絞り込む</span><span>任意・▶ですぐ開始</span></p><button class="fold-btn${subOpen?" open":""}" id="toggleSubs"><span class="arrow">▼</span><span>${subOpen?"中項目リストを閉じる":"中項目リストを開く"}</span></button><div id="subGroups"${subOpen?"":" hidden"}>` + sel.map(k=>{
+    const subs=SUBCATS.filter(s=>s.c===k);
+    return `<div class="sub-group"><div class="sub-group-head"><span class="dot" style="background:var(--${CAT_COLOR[k]})"></span>${CATS[k].name}</div>`+
+    subs.map(s=>`<label class="pick sub"><input type="checkbox" class="sub-cb" value="${s.id}"${subOff.has(s.id)?"":" checked"}><span class="bubble" aria-hidden="true"></span><span class="pick-label">${s.name}</span><span class="cnt">${subCount(s.id)}問</span><button class="mini-go" data-sub="${s.id}" title="この中項目だけ解く">▶</button></label>`).join("")+`</div>`;
+  }).join("")+`</div>`;
+  document.querySelectorAll(".sub-cb").forEach(cb=>cb.addEventListener("change",()=>{ if(cb.checked) subOff.delete(cb.value); else subOff.add(cb.value); updateCounts(); }));
+  document.querySelectorAll(".mini-go").forEach(b=>b.addEventListener("click",e=>{ e.preventDefault(); e.stopPropagation(); startSubQuiz(b.dataset.sub); }));
+  $("toggleSubs").addEventListener("click",()=>{
+    subOpen=!subOpen;
+    $("subGroups").hidden=!subOpen;
+    $("toggleSubs").classList.toggle("open",subOpen);
+    $("toggleSubs").lastElementChild.textContent=subOpen?"中項目リストを閉じる":"中項目リストを開く";
+  });
+}
+function startSubQuiz(subId){
+  const qs=QUESTIONS.filter(q=>qSub(q)===subId);
+  if(!qs.length) return;
+  sfx.click(); startQuiz(qs, true, "cat");
+}
+function selectedSubs(){
+  const all=[...document.querySelectorAll(".sub-cb")];
+  if(!all.length) return null;
+  if(all.every(c=>c.checked)) return null;
+  const sel=all.filter(c=>c.checked).map(c=>c.value);
+  return sel.length?sel:null;
+}
+$("toggleCats").addEventListener("click",()=>{
+  const cbs=[...document.querySelectorAll(".cat-cb")];
+  const allOn = cbs.every(c=>c.checked);
+  cbs.forEach(c=>c.checked=!allOn);
+  if(cbs.every(c=>!c.checked)) cbs[0].checked=true;
+  updateCounts();
+});
+function renderHistory(){
+  const box=$("histBars"); const h=store.history||[];
+  if(!h.length){ box.innerHTML = `<span class="h-empty">まだ受験記録がありません。最初の1回に挑戦しましょう。</span>`; return; }
+  box.innerHTML = h.slice(-12).map(r=>{
+    const ok = r.pct>=PASS;
+    return `<span class="h-bar" title="${r.pct}% (${r.score}/${r.total})" style="height:${Math.max(8,r.pct*.5)}px;background:${ok?"var(--green)":"var(--red)"};opacity:${ok?.85:.7}"></span>`;
+  }).join("");
+}
+/* ================= 出題 ================= */
+function buildPool(qs){
+  return shuffle(qs).map(q=>{
+    const order = shuffle([0,1,2,3]);
+    return {...q, o: order.map(i=>q.o[i]), a: order.indexOf(q.a)};
+  });
+}
+function startQuiz(qs, practice, modeKey){
+  S.modeKey=modeKey; S.practice=practice;
+  S.pool=buildPool(qs); S.idx=0;
+  S.answers=new Array(S.pool.length).fill(-1);
+  S.flags=new Array(S.pool.length).fill(false);
+  S.correct=0; S.runWrong=0; S.runFixed=0; S.lastWrong=[];
+  $("confirmBg").hidden=true;
+  S.t0=Date.now();
+  S.limit = (modeKey==="mock") ? 60*60*1000 : 0;
+  S.timedOut=false;
+  clearInterval(S.timer);
+  S.timer=setInterval(tickClock,500);
+  tickClock();
+  $("qTotal").textContent="/"+S.pool.length;
+  $("liveScore").style.display = practice? "":"none";
+  $("liveScore").textContent = practice? "正解 0" : "";
+  $("qModeTag").textContent = MODE_INFO[modeKey];
+  $("segs").innerHTML = S.pool.map(()=>`<span class="seg"></span>`).join("");
+  show("scr-quiz"); renderQ();
+}
+function tickClock(){
+  const el=Date.now()-S.t0;
+  if(S.limit){
+    const rem=Math.max(0,S.limit-el);
+    $("clock").textContent=fmtTime(rem);
+    $("clock").classList.toggle("danger",rem<=5*60*1000);
+    if(rem<=0){ S.timedOut=true; finish(); }
+  }else{
+    $("clock").textContent=fmtTime(el);
+    $("clock").classList.remove("danger");
+  }
+}
+function startFor(mode){
+  if(mode==="cat"){ armCatMode(); return; }
+  const cats=selectedCats();
+  let qs, practice=true;
+  if(mode==="mock"){ qs=shuffle(Object.keys(CATS).flatMap(k=>shuffle(QUESTIONS.filter(q=>q.c===k)).slice(0,12))); practice=false; }
+  else if(mode==="quick"){ qs=shuffle(QUESTIONS).slice(0,10); }
+  else if(mode==="mix"){ qs=shuffle(QUESTIONS).slice(0,20); }
+  else if(mode==="bm"){
+    qs=QUESTIONS.filter(q=>(store.bookmarks||[]).includes(q.id));
+    if(!qs.length){ return; }
+  }
+  else if(mode==="review"){
+    qs=QUESTIONS.filter(q=>store.wrongIds.includes(q.id));
+    if(!qs.length){ return; }
+  }
+  sfx.click(); startQuiz(qs, practice, mode);
+}
+function armCatMode(){
+  sfx.click();
+  document.querySelectorAll(".mode-card").forEach(b=>b.classList.toggle("armed",b.dataset.mode==="cat"));
+  const sec=$("secCats");
+  sec.classList.remove("flash"); void sec.offsetWidth; sec.classList.add("flash");
+  try{ sec.scrollIntoView({behavior:"smooth",block:"center"}); }catch(e){}
+}
+function startCatConfirmed(){
+  const cats=selectedCats();
+  const subs=selectedSubs();
+  const pool=QUESTIONS.filter(q=>cats.includes(q.c)&&(subs?subs.includes(qSub(q)):true));
+  const qs=(catLimit==="all"?pool:shuffle(pool).slice(0,catLimit));
+  sfx.click(); startQuiz(qs, true, "cat");
+}
+document.querySelectorAll(".mode-card").forEach(b=>b.addEventListener("click",()=>startFor(b.dataset.mode)));
+$("startCatBtn").addEventListener("click",startCatConfirmed);
+
+function renderQ(){
+  const q=S.pool[S.idx];
+  S.answered=false;
+  if(S.practice||S.answers[S.idx]===-1){
+    const ord=shuffle(q.o.map((_,i)=>i));
+    q.o=ord.map(i=>q.o[i]); q.a=ord.indexOf(q.a);
+  }
+  $("qIdx").textContent=String(S.idx+1).padStart(2,"0");
+  $("qCat").className="cat-chip cat-"+CATS[q.c].color;
+  $("qCat").textContent=CATS[q.c].name;
+  $("qText").textContent=q.q;
+  $("expBox").hidden=true;
+  const next=$("nextBtn");
+  next.textContent = S.idx===S.pool.length-1? "結果を見る ★" : "次の問題へ ▶";
+  next.disabled = S.practice;
+  $("opts").innerHTML = q.o.map((o,i)=>
+    `<button class="opt" data-i="${i}"><span class="mark">${i+1}</span><span class="opt-txt">${esc(o)}</span><span class="fb"></span></button>`
+  ).join("");
+  document.querySelectorAll("#opts .opt").forEach(b=>b.addEventListener("click",()=>pick(+b.dataset.i)));
+  [...$("segs").children].forEach((s,i)=>{
+    s.className="seg";
+    if(!S.practice){
+      if(S.answers[i]!==-1) s.classList.add("ok");
+      if(S.flags[i]) s.classList.add("flag");
+      s.classList.add("clickable");
+      s.title=`Q${i+1}${S.answers[i]!==-1?"・解答済み":"・未回答"}${S.flags[i]?"・要見直し":""}`;
+      s.onclick=()=>jumpTo(i);
+    }else{
+      s.onclick=null; s.title="";
+    }
+    if(i===S.idx) s.classList.add("cur");
+  });
+  if(!S.practice) $("liveScore").textContent="解答 "+S.answers.filter(a=>a!==-1).length+"/"+S.pool.length;
+  $("flagBtn").hidden=S.practice;
+  updateQHeadBtns();
+  $("kbHint").textContent=S.practice
+    ? "キーボード: 1〜4 で解答 / Enter で次へ / B ブックマーク"
+    : "キーボード: 1〜4 で解答 / F 見直し / B ブックマーク";
+  window.scrollTo(0,0);
+}
+function jumpTo(i){
+  if(i===S.idx||i<0||i>=S.pool.length) return;
+  S.idx=i; sfx.click(); renderQ();
+}
+function updateQHeadBtns(){
+  const q=S.pool[S.idx];
+  $("bmBtn").classList.toggle("on",isBm(q.id));
+  $("flagBtn").classList.toggle("flag-on",!!S.flags[S.idx]);
+}
+function toggleFlag(){
+  if(S.practice) return;
+  S.flags[S.idx]=!S.flags[S.idx]; sfx.click(); renderQ();
+}
+function toggleBmBtn(){
+  const q=S.pool[S.idx];
+  toggleBm(q.id); sfx.click(); updateQHeadBtns();
+}
+function confirmFinish(){
+  const un=S.answers.filter(a=>a===-1).length;
+  const fl=S.flags.filter(Boolean).length;
+  if(!un&&!fl){ finish(); return; }
+  $("confirmText").innerHTML=`未回答 <span class="cnt-line">${un}問</span>・要見直し <span class="cnt-line">${fl}問</span> があります。<br>このまま採点して結果を見ますか？`;
+  $("confirmBg").hidden=false;
+}
+function pick(i){
+  const q=S.pool[S.idx];
+  const btns=[...document.querySelectorAll("#opts .opt")];
+  if(S.practice){
+    if(S.answered) return;
+    S.answered=true; S.answers[S.idx]=i;
+    btns.forEach((b,bi)=>{
+      b.disabled=true;
+      if(bi===q.a){ b.classList.add("correct"); b.querySelector(".fb").textContent="✓ 正解"; }
+      else if(bi===i){ b.classList.add("wrong"); b.querySelector(".fb").textContent="✕ 不正解"; }
+      else b.classList.add("dim");
+    });
+    const ok=i===q.a;
+    if(ok){ S.correct++; sfx.ok(); if(S.modeKey==="review"){ unmarkWrong(q.id); S.runFixed++; } else if(S.modeKey==="bm"){ unmarkBm(q.id); S.runFixed++; } }
+    else { sfx.ng(); if(S.modeKey!=="bm"){ markWrong(q.id); S.runWrong++; } }
+    try{ if(navigator.vibrate) navigator.vibrate(ok?20:[60,40,60]); }catch(e){}
+    $("segs").children[S.idx].classList.remove("cur");
+    $("segs").children[S.idx].classList.add(ok?"ok":"ng");
+    $("liveScore").textContent="正解 "+S.correct;
+    $("expBox").innerHTML=`<div class="judge ${ok?"ok":"ng"}" role="status"><span class="j-mark">${ok?"○":"×"}</span><span>${ok?"正解！":"不正解…"}<span class="j-sub">${ok?"その調子で次へ進もう":"正解は緑の選択肢をチェック"}</span></span></div><div class="exp-head"><span class="tape">解説</span><span class="term">${esc(q.t)}</span></div><p>${esc(q.exp)}</p>`;
+    $("expBox").hidden=false;
+    $("nextBtn").disabled=false;
+    if(window.matchMedia("(max-width: 920px)").matches){
+      setTimeout(()=>{ try{ $("expBox").scrollIntoView({behavior:"smooth",block:"nearest"}); }catch(e){} },60);
+    }else{
+      $("nextBtn").focus();
+    }
+  }else{
+    if(S.answers[S.idx]===i) S.answers[S.idx]=-1; else S.answers[S.idx]=i;
+    btns.forEach((b,bi)=>b.classList.toggle("picked",bi===S.answers[S.idx]));
+    sfx.click();
+    $("liveScore").textContent="解答 "+S.answers.filter(a=>a!==-1).length+"/"+S.pool.length;
+    $("liveScore").style.display="";
+  }
+}
+function nextQ(){
+  if(S.practice && !S.answered) return;
+  if(!S.practice){
+    const seg=$("segs").children[S.idx];
+    seg.classList.remove("cur");
+    seg.classList.add(S.answers[S.idx]!==-1?"ok":"ng");
+  }
+  if(S.idx<S.pool.length-1){ S.idx++; renderQ(); }
+  else if(!S.practice){ confirmFinish(); }
+  else finish();
+}
+function finish(){
+  clearInterval(S.timer);
+  $("confirmBg").hidden=true;
+  S.lastTime=fmtTime(Date.now()-S.t0);
+  const total=S.pool.length;
+  let score=0;
+  S.pool.forEach((q,i)=>{ if(S.answers[i]===q.a) score++; });
+  const pct=Math.round(score/total*100);
+  S.lastWrong=S.pool.filter((q,i)=>S.answers[i]!==q.a);
+  if(!S.practice){ S.lastWrong.forEach(q=>markWrong(q.id)); S.runWrong=S.lastWrong.length; }
+  const st=$("stamp"); const pass=pct>=PASS;
+  st.textContent=pass?"合 格":"再挑戦";
+  st.className="stamp "+(pass?"pass":"fail");
+  st.style.animation="none"; void st.offsetWidth; st.style.animation="";
+  sfx.stamp();
+  $("scoreDen").textContent="/"+total+"問";
+  countUp($("scoreNum"),score,800);
+  countUp($("pctNum"),pct,800,v=>v+"%");
+  $("resultMsg").textContent=
+    pct===100?"満点!見事です。":
+    pct>=90?"高得点。この調子で本番へ臨みましょう。":
+    pct>=PASS?"合格ライン到達です。苦手分野を固めれば盤石。":
+    pct>=50?"あと一歩。間違えた問題を解き直しましょう。":
+    "まずは解説付きの演習で基礎固めから。";
+  $("resultMeta").textContent=`${MODE_INFO[S.modeKey]} ・ 所要時間 ${S.lastTime} ・ 正解率${PASS}%で合格`+(S.timedOut?" ・ 時間切れ":"");
+  let note="";
+  if(S.runWrong) note+=`ミス箱に ${S.runWrong} 問を追加しました。`;
+  if(S.runFixed) note+=` 復習で ${S.runFixed} 問をクリアしました。`;
+  if(!S.runWrong&&!S.runFixed) note="";
+  $("boxNote").textContent=note+(S.modeKey==="bm"?` (ブックマーク残: ${(store.bookmarks||[]).length}問)`:` (ミス箱の残: ${store.wrongIds.length}問)`);
+  const per={};
+  S.pool.forEach((q,i)=>{ per[q.c]=per[q.c]||{t:0,ok:0}; per[q.c].t++; if(S.answers[i]===q.a) per[q.c].ok++; });
+  $("barList").innerHTML=Object.keys(per).map(k=>{
+    const p=per[k], w=Math.round(p.ok/p.t*100);
+    const col=w>=PASS?"var(--green)":w>=50?"var(--amber)":"var(--red)";
+    return `<div class="bar-row"><span>${CATS[k].name}</span><div class="bar"><i data-w="${w}" style="background:${col}"></i></div><span class="bar-num">${p.ok}/${p.t}</span></div>`;
+  }).join("");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    document.querySelectorAll("#barList i").forEach(el=>el.style.width=el.dataset.w+"%");
+  }));
+  const n=S.lastWrong.length;
+  $("retryWrongBtn").textContent=n?`間違えた${n}問を解き直す ▶`:"全問正解!";
+  $("retryWrongBtn").disabled=!n;
+  $("reviewBtn").style.display=n?"":"none";
+  store.best=Math.max(store.best||0,pct);
+  store.history.push({t:Date.now(),pct,score,total});
+  store.history=store.history.slice(-12);
+  try{
+    const d=new Date(), k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    store.days=store.days||{}; store.days[k]=(store.days[k]||0)+1;
+    const ks=Object.keys(store.days).sort().slice(-60);
+    store.days=Object.fromEntries(ks.map(x=>[x,store.days[x]]));
+  }catch(e){}
+  saveStore(store); renderStreak();
+  show("scr-result");
+}
+function dayKeyOff(off){
+  const d=new Date(); d.setDate(d.getDate()-off);
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+function renderStreak(){
+  const days=store.days||{};
+  let n=0;
+  if(!days[dayKeyOff(0)]&&days[dayKeyOff(1)]){ n=0; for(let i=1;days[dayKeyOff(i)];i++) n++; }
+  else{ for(let i=0;days[dayKeyOff(i)];i++) n++; }
+  const el=$("streakChip");
+  if(n>=2){ el.textContent=`🔥 ${n}日連続`; el.hidden=false; }
+  else el.hidden=true;
+}
+function countUp(el,target,dur,fmt){
+  fmt=fmt||(v=>v);
+  const t0=performance.now();
+  (function f(t){ const p=Math.min(1,(t-t0)/dur); el.textContent=fmt(Math.round(target*p)); if(p<1) requestAnimationFrame(f); })(t0);
+}
+
+/* ================= 答案レビュー ================= */
+function renderReview(){
+  const wrong=S.pool.map((q,i)=>({q,sel:S.answers[i]})).filter(x=>x.sel!==x.q.a);
+  $("rvList").innerHTML=wrong.map(({q,sel})=>{
+    const opts=q.o.map((o,i)=>{
+      let cls="",tag="";
+      if(i===q.a){cls="ok";tag=`<span class="tag">正解</span>`;}
+      if(sel===-1&&i===q.a) tag+=`<span class="tag" style="background:var(--amber)">未回答</span>`;
+      if(i===sel&&sel!==q.a){cls+=" my";tag+=`<span class="tag">あなたの回答</span>`;}
+      return `<div class="rv-opt ${cls}">${tag}<span>${esc(o)}</span></div>`;
+    }).join("");
+    return `<div class="rv-card">
+      <div class="q-head"><span class="cat-chip cat-${CATS[q.c].color}">${CATS[q.c].name}</span><span class="term">${esc(q.t)}</span></div>
+      <h3 class="q-text">${esc(q.q)}</h3>${opts}
+      <div class="exp"><div class="exp-head"><span class="tape">解説</span></div><p>${esc(q.exp)}</p></div>
+    </div>`;
+  }).join("");
+  $("rvRetryBtn").textContent=`この${wrong.length}問を解き直す ▶`;
+  show("scr-review");
+}
+
+/* ================= イベント ================= */
+$("nextBtn").addEventListener("click",nextQ);
+$("quitBtn").addEventListener("click",()=>{
+  if(confirm("演習を中止してホームに戻りますか?")){ clearInterval(S.timer); $("confirmBg").hidden=true; goHome(); }
+});
+$("retryWrongBtn").addEventListener("click",()=>{
+  if(S.lastWrong.length) startQuiz(S.lastWrong,true,S.modeKey==="review"?"review":S.modeKey);
+});
+$("rvRetryBtn").addEventListener("click",()=>{
+  if(S.lastWrong.length) startQuiz(S.lastWrong,true,S.modeKey==="review"?"review":S.modeKey);
+});
+$("reviewBtn").addEventListener("click",renderReview);
+$("rvBackBtn").addEventListener("click",()=>show("scr-result"));
+$("homeBtn").addEventListener("click",goHome);
+function goHome(){ $("confirmBg").hidden=true; buildStart(); renderStreak(); show("scr-start"); }
+$("muteBtn").addEventListener("click",()=>{
+  store.muted=!store.muted; saveStore(store);
+  $("muteBtn").textContent=store.muted?"♪ なし":"♪ あり";
+});
+$("bmBtn").addEventListener("click",toggleBmBtn);
+$("flagBtn").addEventListener("click",toggleFlag);
+$("confirmBack").addEventListener("click",()=>{ $("confirmBg").hidden=true; });
+$("confirmGo").addEventListener("click",()=>{ $("confirmBg").hidden=true; finish(); });
+document.addEventListener("keydown",e=>{
+  if(!$("confirmBg").hidden){
+    if(e.key==="Escape") $("confirmBg").hidden=true;
+    if(e.key==="Enter"){ $("confirmBg").hidden=true; finish(); }
+    return;
+  }
+  if(!$("scr-quiz").classList.contains("active")) return;
+  if(["1","2","3","4"].includes(e.key)) pick(+e.key-1);
+  if((e.key==="f"||e.key==="F")&&!S.practice) toggleFlag();
+  if(e.key==="b"||e.key==="B") toggleBmBtn();
+  if(e.key==="Enter"&&!$("nextBtn").disabled) nextQ();
+});
+
+/* ================= 初期化 ================= */
+(function init(){
+  $("muteBtn").textContent=store.muted?"♪ なし":"♪ あり";
+  buildStart(); renderStreak();
+})();
+</script>
+</body>
+</html>
